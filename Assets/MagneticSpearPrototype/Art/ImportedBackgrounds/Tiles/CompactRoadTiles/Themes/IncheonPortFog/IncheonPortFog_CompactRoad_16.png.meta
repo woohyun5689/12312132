@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: 96113f2b28ceead449a938062bdbb085
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5483984938576038341
+    second: IncheonPortFog_CompactRoad_16_0
+  - first:
+      213: -5227037711538627086
+    second: IncheonPortFog_CompactRoad_16_01
+  - first:
+      213: -3948958607243811853
+    second: IncheonPortFog_CompactRoad_16_02
+  - first:
+      213: -2366999734921912659
+    second: IncheonPortFog_CompactRoad_16_03
+  - first:
+      213: -3783653912695370985
+    second: IncheonPortFog_CompactRoad_16_04
+  - first:
+      213: -1510397108238671487
+    second: IncheonPortFog_CompactRoad_16_05
+  - first:
+      213: 2678171316551647497
+    second: IncheonPortFog_CompactRoad_16_06
+  - first:
+      213: -3273480330205608144
+    second: IncheonPortFog_CompactRoad_16_07
+  - first:
+      213: 8597451722145770384
+    second: IncheonPortFog_CompactRoad_16_08
+  - first:
+      213: 409336937615681410
+    second: IncheonPortFog_CompactRoad_16_09
+  - first:
+      213: 5929995497577844878
+    second: IncheonPortFog_CompactRoad_16_10
+  - first:
+      213: 1972021365906784662
+    second: IncheonPortFog_CompactRoad_16_11
+  - first:
+      213: -7677319332310031642
+    second: IncheonPortFog_CompactRoad_16_12
+  - first:
+      213: 7839887712874831816
+    second: IncheonPortFog_CompactRoad_16_13
+  - first:
+      213: -2862669323732398380
+    second: IncheonPortFog_CompactRoad_16_14
+  - first:
+      213: 7435224775476662624
+    second: IncheonPortFog_CompactRoad_16_15
+  - first:
+      213: 4078710793660825466
+    second: IncheonPortFog_CompactRoad_16_16
+  - first:
+      213: 1288401279312852408
+    second: IncheonPortFog_CompactRoad_16_17
+  - first:
+      213: 1683511022094795916
+    second: IncheonPortFog_CompactRoad_16_18
+  - first:
+      213: 288235140387699839
+    second: IncheonPortFog_CompactRoad_16_19
+  - first:
+      213: 4041786430621496146
+    second: IncheonPortFog_CompactRoad_16_20
+  - first:
+      213: 5602305176110434434
+    second: IncheonPortFog_CompactRoad_16_21
+  - first:
+      213: 1747145826035594337
+    second: IncheonPortFog_CompactRoad_16_22
+  - first:
+      213: 5242614791694645019
+    second: IncheonPortFog_CompactRoad_16_23
+  - first:
+      213: -1427289854277123659
+    second: IncheonPortFog_CompactRoad_16_24
+  - first:
+      213: 5502556159015826026
+    second: IncheonPortFog_CompactRoad_16_25
+  - first:
+      213: -3807879337045353817
+    second: IncheonPortFog_CompactRoad_16_26
+  - first:
+      213: -8040397553405722138
+    second: IncheonPortFog_CompactRoad_16_27
+  - first:
+      213: 2837336054809531269
+    second: IncheonPortFog_CompactRoad_16_28
+  - first:
+      213: -4735235699640818670
+    second: IncheonPortFog_CompactRoad_16_29
+  - first:
+      213: 5498020002118105356
+    second: IncheonPortFog_CompactRoad_16_30
+  - first:
+      213: 5024070089951463747
+    second: IncheonPortFog_CompactRoad_16_31
+  - first:
+      213: 4430420577201156835
+    second: IncheonPortFog_CompactRoad_16_32
+  - first:
+      213: -5803802154399101678
+    second: IncheonPortFog_CompactRoad_16_33
+  - first:
+      213: 7598345695600006299
+    second: IncheonPortFog_CompactRoad_16_34
+  - first:
+      213: 8134578176261816668
+    second: IncheonPortFog_CompactRoad_16_35
+  - first:
+      213: 8914297292103230828
+    second: IncheonPortFog_CompactRoad_16_36
+  - first:
+      213: 9091436896084523386
+    second: IncheonPortFog_CompactRoad_16_37
+  - first:
+      213: 3205023702182439487
+    second: IncheonPortFog_CompactRoad_16_38
+  - first:
+      213: 8628923036003953048
+    second: IncheonPortFog_CompactRoad_16_39
+  - first:
+      213: -53247008597413186
+    second: IncheonPortFog_CompactRoad_16_40
+  - first:
+      213: 430363972912546667
+    second: IncheonPortFog_CompactRoad_16_41
+  - first:
+      213: -7999389374329702931
+    second: IncheonPortFog_CompactRoad_16_42
+  - first:
+      213: -4047133729084929613
+    second: IncheonPortFog_CompactRoad_16_43
+  - first:
+      213: -3311865676519706980
+    second: IncheonPortFog_CompactRoad_16_44
+  - first:
+      213: -5614475333972930458
+    second: IncheonPortFog_CompactRoad_16_45
+  - first:
+      213: -9024066769916321124
+    second: IncheonPortFog_CompactRoad_16_46
+  - first:
+      213: 7720298293055782905
+    second: IncheonPortFog_CompactRoad_16_47
+  - first:
+      213: 6340808470823529030
+    second: IncheonPortFog_CompactRoad_16_48
+  - first:
+      213: -7904115058029147333
+    second: IncheonPortFog_CompactRoad_16_49
+  - first:
+      213: -3630173018327537276
+    second: IncheonPortFog_CompactRoad_16_50
+  - first:
+      213: -8993645434164564483
+    second: IncheonPortFog_CompactRoad_16_51
+  - first:
+      213: -8827801419948271282
+    second: IncheonPortFog_CompactRoad_16_52
+  - first:
+      213: 2355806311608051521
+    second: IncheonPortFog_CompactRoad_16_53
+  - first:
+      213: -4954216512064650447
+    second: IncheonPortFog_CompactRoad_16_54
+  - first:
+      213: -3019717422333549871
+    second: IncheonPortFog_CompactRoad_16_55
+  - first:
+      213: 665086198097589130
+    second: IncheonPortFog_CompactRoad_16_56
+  - first:
+      213: -4134111750011667062
+    second: IncheonPortFog_CompactRoad_16_57
+  - first:
+      213: 6245755274296472909
+    second: IncheonPortFog_CompactRoad_16_58
+  - first:
+      213: 4480284724597077289
+    second: IncheonPortFog_CompactRoad_16_59
+  - first:
+      213: 2835740989777044214
+    second: IncheonPortFog_CompactRoad_16_60
+  - first:
+      213: -1638495781128559613
+    second: IncheonPortFog_CompactRoad_16_61
+  - first:
+      213: 4865512137766478765
+    second: IncheonPortFog_CompactRoad_16_62
+  - first:
+      213: -3387163973712191342
+    second: IncheonPortFog_CompactRoad_16_63
+  - first:
+      213: -3245162942981339259
+    second: IncheonPortFog_CompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd5b2835e4d577b0800000000000000
+      internalID: -5227037711538627086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3e286b11b7239c0800000000000000
+      internalID: -3948958607243811853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae1980384ab62fd0800000000000000
+      internalID: -2366999734921912659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b86c420d2cd7bc0800000000000000
+      internalID: -3783653912695370985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18128ad15ddf90be0800000000000000
+      internalID: -1510397108238671487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90183b27f96ca2520800000000000000
+      internalID: 2678171316551647497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037cddabbf24292d0800000000000000
+      internalID: -3273480330205608144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09ba1104ac8405770800000000000000
+      internalID: 8597451722145770384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2876708a6c14ea500800000000000000
+      internalID: 409336937615681410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e801bc09c739b4250800000000000000
+      internalID: 5929995497577844878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691ca5cebf60e5b10800000000000000
+      internalID: 1972021365906784662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2eb625ebea47590800000000000000
+      internalID: -7677319332310031642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf9adc5650eccc60800000000000000
+      internalID: 7839887712874831816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dec589ca61c548d0800000000000000
+      internalID: -2862669323732398380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061587f2a893f2760800000000000000
+      internalID: 7435224775476662624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f74bd5bdd7a9830800000000000000
+      internalID: 4078710793660825466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5f995232251e110800000000000000
+      internalID: 1288401279312852408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c844a6fda580d5710800000000000000
+      internalID: 1683511022094795916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cf7924554000400800000000000000
+      internalID: 288235140387699839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2533037285f471830800000000000000
+      internalID: 4041786430621496146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288056910e26fbd40800000000000000
+      internalID: 5602305176110434434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16478ab3fdb1f3810800000000000000
+      internalID: 1747145826035594337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17fa21606281c840800000000000000
+      internalID: 5242614791694645019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b10b4c807f313ce0800000000000000
+      internalID: -1427289854277123659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a62b6ce3ca10d5c40800000000000000
+      internalID: 5502556159015826026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa9cdffae1b72bc0800000000000000
+      internalID: -3807879337045353817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e105586605ca6090800000000000000
+      internalID: -8040397553405722138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5839457eb1e306720800000000000000
+      internalID: 2837336054809531269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21429233830194eb0800000000000000
+      internalID: -4735235699640818670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09fd3aef04ec4c40800000000000000
+      internalID: 5498020002118105356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349c83ec02519b540800000000000000
+      internalID: 5024070089951463747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2f7a5aa040c7d30800000000000000
+      internalID: 4430420577201156835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d0560c0b0c47fa0800000000000000
+      internalID: -5803802154399101678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b945bd2072fb27960800000000000000
+      internalID: 7598345695600006299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c510bb1a0c3d3e070800000000000000
+      internalID: 8134578176261816668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c652a0e3822f5bb70800000000000000
+      internalID: 8914297292103230828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a797ff040b54b2e70800000000000000
+      internalID: 9091436896084523386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3aaa4183188a7c20800000000000000
+      internalID: 3205023702182439487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899633388c710c770800000000000000
+      internalID: 8628923036003953048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2f237b024d24ff0800000000000000
+      internalID: -53247008597413186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b630491d0c5f8f500800000000000000
+      internalID: 430363972912546667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de53b032fb57cf090800000000000000
+      internalID: -7999389374329702931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b90467e051b5d7c0800000000000000
+      internalID: -4047133729084929613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9eeb37d6b3e902d0800000000000000
+      internalID: -3311865676519706980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660d9563e606512b0800000000000000
+      internalID: -5614475333972930458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c922bb5951314c280800000000000000
+      internalID: -9024066769916321124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fff4a5c462042b60800000000000000
+      internalID: 7720298293055782905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a693c85b31ff750800000000000000
+      internalID: 6340808470823529030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b4b568b31fe4290800000000000000
+      internalID: -7904115058029147333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48921619fd80f9dc0800000000000000
+      internalID: -3630173018327537276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfdaec4c027203380800000000000000
+      internalID: -8993645434164564483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e495b4851695d7580800000000000000
+      internalID: -8827801419948271282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147650bdb5181b020800000000000000
+      internalID: 2355806311608051521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1330302b4561f3bb0800000000000000
+      internalID: -4954216512064650447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d220c7e00fc716d0800000000000000
+      internalID: -3019717422333549871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a833f969f5cda3900800000000000000
+      internalID: 665086198097589130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d39ce444fa0a6c0800000000000000
+      internalID: -4134111750011667062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45b67e94516da650800000000000000
+      internalID: 6245755274296472909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925b73e283b2d2e30800000000000000
+      internalID: 4480284724597077289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2eca2e7639a5720800000000000000
+      internalID: 2835740989777044214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3042bd7a4c4e249e0800000000000000
+      internalID: -1638495781128559613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da32cedb285c58340800000000000000
+      internalID: 4865512137766478765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29062e6df406ef0d0800000000000000
+      internalID: -3387163973712191342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IncheonPortFog_CompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58706593f7dd6f2d0800000000000000
+      internalID: -3245162942981339259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IncheonPortFog_CompactRoad_16_0: 5483984938576038341
+      IncheonPortFog_CompactRoad_16_01: -5227037711538627086
+      IncheonPortFog_CompactRoad_16_02: -3948958607243811853
+      IncheonPortFog_CompactRoad_16_03: -2366999734921912659
+      IncheonPortFog_CompactRoad_16_04: -3783653912695370985
+      IncheonPortFog_CompactRoad_16_05: -1510397108238671487
+      IncheonPortFog_CompactRoad_16_06: 2678171316551647497
+      IncheonPortFog_CompactRoad_16_07: -3273480330205608144
+      IncheonPortFog_CompactRoad_16_08: 8597451722145770384
+      IncheonPortFog_CompactRoad_16_09: 409336937615681410
+      IncheonPortFog_CompactRoad_16_10: 5929995497577844878
+      IncheonPortFog_CompactRoad_16_11: 1972021365906784662
+      IncheonPortFog_CompactRoad_16_12: -7677319332310031642
+      IncheonPortFog_CompactRoad_16_13: 7839887712874831816
+      IncheonPortFog_CompactRoad_16_14: -2862669323732398380
+      IncheonPortFog_CompactRoad_16_15: 7435224775476662624
+      IncheonPortFog_CompactRoad_16_16: 4078710793660825466
+      IncheonPortFog_CompactRoad_16_17: 1288401279312852408
+      IncheonPortFog_CompactRoad_16_18: 1683511022094795916
+      IncheonPortFog_CompactRoad_16_19: 288235140387699839
+      IncheonPortFog_CompactRoad_16_20: 4041786430621496146
+      IncheonPortFog_CompactRoad_16_21: 5602305176110434434
+      IncheonPortFog_CompactRoad_16_22: 1747145826035594337
+      IncheonPortFog_CompactRoad_16_23: 5242614791694645019
+      IncheonPortFog_CompactRoad_16_24: -1427289854277123659
+      IncheonPortFog_CompactRoad_16_25: 5502556159015826026
+      IncheonPortFog_CompactRoad_16_26: -3807879337045353817
+      IncheonPortFog_CompactRoad_16_27: -8040397553405722138
+      IncheonPortFog_CompactRoad_16_28: 2837336054809531269
+      IncheonPortFog_CompactRoad_16_29: -4735235699640818670
+      IncheonPortFog_CompactRoad_16_30: 5498020002118105356
+      IncheonPortFog_CompactRoad_16_31: 5024070089951463747
+      IncheonPortFog_CompactRoad_16_32: 4430420577201156835
+      IncheonPortFog_CompactRoad_16_33: -5803802154399101678
+      IncheonPortFog_CompactRoad_16_34: 7598345695600006299
+      IncheonPortFog_CompactRoad_16_35: 8134578176261816668
+      IncheonPortFog_CompactRoad_16_36: 8914297292103230828
+      IncheonPortFog_CompactRoad_16_37: 9091436896084523386
+      IncheonPortFog_CompactRoad_16_38: 3205023702182439487
+      IncheonPortFog_CompactRoad_16_39: 8628923036003953048
+      IncheonPortFog_CompactRoad_16_40: -53247008597413186
+      IncheonPortFog_CompactRoad_16_41: 430363972912546667
+      IncheonPortFog_CompactRoad_16_42: -7999389374329702931
+      IncheonPortFog_CompactRoad_16_43: -4047133729084929613
+      IncheonPortFog_CompactRoad_16_44: -3311865676519706980
+      IncheonPortFog_CompactRoad_16_45: -5614475333972930458
+      IncheonPortFog_CompactRoad_16_46: -9024066769916321124
+      IncheonPortFog_CompactRoad_16_47: 7720298293055782905
+      IncheonPortFog_CompactRoad_16_48: 6340808470823529030
+      IncheonPortFog_CompactRoad_16_49: -7904115058029147333
+      IncheonPortFog_CompactRoad_16_50: -3630173018327537276
+      IncheonPortFog_CompactRoad_16_51: -8993645434164564483
+      IncheonPortFog_CompactRoad_16_52: -8827801419948271282
+      IncheonPortFog_CompactRoad_16_53: 2355806311608051521
+      IncheonPortFog_CompactRoad_16_54: -4954216512064650447
+      IncheonPortFog_CompactRoad_16_55: -3019717422333549871
+      IncheonPortFog_CompactRoad_16_56: 665086198097589130
+      IncheonPortFog_CompactRoad_16_57: -4134111750011667062
+      IncheonPortFog_CompactRoad_16_58: 6245755274296472909
+      IncheonPortFog_CompactRoad_16_59: 4480284724597077289
+      IncheonPortFog_CompactRoad_16_60: 2835740989777044214
+      IncheonPortFog_CompactRoad_16_61: -1638495781128559613
+      IncheonPortFog_CompactRoad_16_62: 4865512137766478765
+      IncheonPortFog_CompactRoad_16_63: -3387163973712191342
+      IncheonPortFog_CompactRoad_16_64: -3245162942981339259
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

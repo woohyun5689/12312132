@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: 01d4750e48b8ea149b7a5d54b79cedad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4918938334990818378
+    second: SeoulRain_CompactRoad_16_0
+  - first:
+      213: 5519727365517595989
+    second: SeoulRain_CompactRoad_16_01
+  - first:
+      213: 895948395832416074
+    second: SeoulRain_CompactRoad_16_02
+  - first:
+      213: -3483333874616359357
+    second: SeoulRain_CompactRoad_16_03
+  - first:
+      213: -8012415989526729919
+    second: SeoulRain_CompactRoad_16_04
+  - first:
+      213: -7585551262091828853
+    second: SeoulRain_CompactRoad_16_05
+  - first:
+      213: 4949156835477987037
+    second: SeoulRain_CompactRoad_16_06
+  - first:
+      213: -3777982585182143498
+    second: SeoulRain_CompactRoad_16_07
+  - first:
+      213: -3222094261756903931
+    second: SeoulRain_CompactRoad_16_08
+  - first:
+      213: 3691028845801053454
+    second: SeoulRain_CompactRoad_16_09
+  - first:
+      213: 2833702421455891831
+    second: SeoulRain_CompactRoad_16_10
+  - first:
+      213: 5673192657650678156
+    second: SeoulRain_CompactRoad_16_11
+  - first:
+      213: -2219328405255128980
+    second: SeoulRain_CompactRoad_16_12
+  - first:
+      213: -5013273292931456415
+    second: SeoulRain_CompactRoad_16_13
+  - first:
+      213: -6838474472476131841
+    second: SeoulRain_CompactRoad_16_14
+  - first:
+      213: 8136025133262949198
+    second: SeoulRain_CompactRoad_16_15
+  - first:
+      213: -8021413878742524564
+    second: SeoulRain_CompactRoad_16_16
+  - first:
+      213: -7775753432614984879
+    second: SeoulRain_CompactRoad_16_17
+  - first:
+      213: -7726839223787773696
+    second: SeoulRain_CompactRoad_16_18
+  - first:
+      213: -8663611282146046757
+    second: SeoulRain_CompactRoad_16_19
+  - first:
+      213: -5826793872557611853
+    second: SeoulRain_CompactRoad_16_20
+  - first:
+      213: 2381886489338594166
+    second: SeoulRain_CompactRoad_16_21
+  - first:
+      213: -2213298880274210371
+    second: SeoulRain_CompactRoad_16_22
+  - first:
+      213: -6934500013082692239
+    second: SeoulRain_CompactRoad_16_23
+  - first:
+      213: 2402289233136391224
+    second: SeoulRain_CompactRoad_16_24
+  - first:
+      213: 1214227556913401967
+    second: SeoulRain_CompactRoad_16_25
+  - first:
+      213: -7427336564737134609
+    second: SeoulRain_CompactRoad_16_26
+  - first:
+      213: -1567868491563322431
+    second: SeoulRain_CompactRoad_16_27
+  - first:
+      213: 5087079610817364190
+    second: SeoulRain_CompactRoad_16_28
+  - first:
+      213: 4393897766261668791
+    second: SeoulRain_CompactRoad_16_29
+  - first:
+      213: 1459307274539679478
+    second: SeoulRain_CompactRoad_16_30
+  - first:
+      213: -5224999438221600645
+    second: SeoulRain_CompactRoad_16_31
+  - first:
+      213: -4178621384463991590
+    second: SeoulRain_CompactRoad_16_32
+  - first:
+      213: 8359569940196968398
+    second: SeoulRain_CompactRoad_16_33
+  - first:
+      213: 7900588315487066135
+    second: SeoulRain_CompactRoad_16_34
+  - first:
+      213: -436022620469996967
+    second: SeoulRain_CompactRoad_16_35
+  - first:
+      213: -4034457603670789270
+    second: SeoulRain_CompactRoad_16_36
+  - first:
+      213: 4642964281681241181
+    second: SeoulRain_CompactRoad_16_37
+  - first:
+      213: 7773975422279797074
+    second: SeoulRain_CompactRoad_16_38
+  - first:
+      213: 4722932274869827566
+    second: SeoulRain_CompactRoad_16_39
+  - first:
+      213: 7436368015450242032
+    second: SeoulRain_CompactRoad_16_40
+  - first:
+      213: 2970578356763932693
+    second: SeoulRain_CompactRoad_16_41
+  - first:
+      213: 8737577633454394625
+    second: SeoulRain_CompactRoad_16_42
+  - first:
+      213: 940699738739998982
+    second: SeoulRain_CompactRoad_16_43
+  - first:
+      213: -8390716285018562716
+    second: SeoulRain_CompactRoad_16_44
+  - first:
+      213: 8629432246192596322
+    second: SeoulRain_CompactRoad_16_45
+  - first:
+      213: 3731150533672480554
+    second: SeoulRain_CompactRoad_16_46
+  - first:
+      213: -2047358948942623704
+    second: SeoulRain_CompactRoad_16_47
+  - first:
+      213: 6111582207815018817
+    second: SeoulRain_CompactRoad_16_48
+  - first:
+      213: -6990801905192165141
+    second: SeoulRain_CompactRoad_16_49
+  - first:
+      213: 2993546250809764900
+    second: SeoulRain_CompactRoad_16_50
+  - first:
+      213: 879483434160806136
+    second: SeoulRain_CompactRoad_16_51
+  - first:
+      213: -8179316783422471822
+    second: SeoulRain_CompactRoad_16_52
+  - first:
+      213: 4770522570380791885
+    second: SeoulRain_CompactRoad_16_53
+  - first:
+      213: -4042102866498671640
+    second: SeoulRain_CompactRoad_16_54
+  - first:
+      213: -3894681277541186572
+    second: SeoulRain_CompactRoad_16_55
+  - first:
+      213: -7535966063395595792
+    second: SeoulRain_CompactRoad_16_56
+  - first:
+      213: -5478380793284782480
+    second: SeoulRain_CompactRoad_16_57
+  - first:
+      213: -8240567164890476275
+    second: SeoulRain_CompactRoad_16_58
+  - first:
+      213: -4944954090638150545
+    second: SeoulRain_CompactRoad_16_59
+  - first:
+      213: -6466164176329429043
+    second: SeoulRain_CompactRoad_16_60
+  - first:
+      213: 3315239491794458673
+    second: SeoulRain_CompactRoad_16_61
+  - first:
+      213: 1408869588263448446
+    second: SeoulRain_CompactRoad_16_62
+  - first:
+      213: -3229244891233606064
+    second: SeoulRain_CompactRoad_16_63
+  - first:
+      213: -3028225351736938699
+    second: SeoulRain_CompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555ddae4bc20a9c40800000000000000
+      internalID: 5519727365517595989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a471caea15c0f6c00800000000000000
+      internalID: 895948395832416074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3462869eb46b8afc0800000000000000
+      internalID: -3483333874616359357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b699feb1e2ec090800000000000000
+      internalID: -8012415989526729919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81208d2155bab690800000000000000
+      internalID: -7585551262091828853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde9c5c8befeea440800000000000000
+      internalID: 4949156835477987037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb3b9afad8e19bc0800000000000000
+      internalID: -3777982585182143498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50eb72f1752d843d0800000000000000
+      internalID: -3222094261756903931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d11b9ed2b293330800000000000000
+      internalID: 3691028845801053454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77dea06b655535720800000000000000
+      internalID: 2833702421455891831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c897f9d0aaa3bbe40800000000000000
+      internalID: 5673192657650678156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6875dce29c5331e0800000000000000
+      internalID: -2219328405255128980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1622ed460864d6ab0800000000000000
+      internalID: -5013273292931456415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffdbb76f2bbd811a0800000000000000
+      internalID: -6838474472476131841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bc9cf80c7f8e070800000000000000
+      internalID: 8136025133262949198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6dd92993963ea090800000000000000
+      internalID: -8021413878742524564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153a5f36379f61490800000000000000
+      internalID: -7775753432614984879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001239d1aa0c4c490800000000000000
+      internalID: -7726839223787773696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc4e9fc07ba4c780800000000000000
+      internalID: -8663611282146046757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4e7c638d1132fa0800000000000000
+      internalID: -5826793872557611853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673445c64292e0120800000000000000
+      internalID: 2381886489338594166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db16c7b1568c841e0800000000000000
+      internalID: -2213298880274210371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175b3498af4b3cf90800000000000000
+      internalID: -6934500013082692239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83417d46455a65120800000000000000
+      internalID: 2402289233136391224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60505e978dc9d010800000000000000
+      internalID: 1214227556913401967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fefa29ffebccce890800000000000000
+      internalID: -7427336564737134609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c337d1f9efcd3ae0800000000000000
+      internalID: -1567868491563322431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed0c6ea14ffe89640800000000000000
+      internalID: 5087079610817364190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bbb8611db24afc30800000000000000
+      internalID: 4393897766261668791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6feb4150c30804410800000000000000
+      internalID: 1459307274539679478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b789f25b1b21d77b0800000000000000
+      internalID: -5224999438221600645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc3c287dfd8206c0800000000000000
+      internalID: -4178621384463991590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec74978d198230470800000000000000
+      internalID: 8359569940196968398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718553db63784ad60800000000000000
+      internalID: 7900588315487066135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952d9d0acbfe2f9f0800000000000000
+      internalID: -436022620469996967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6334d75f2ab208c0800000000000000
+      internalID: -4034457603670789270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54ef6a2a6f1f6040800000000000000
+      internalID: 4642964281681241181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259ca915575b2eb60800000000000000
+      internalID: 7773975422279797074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7f7dd71e93b8140800000000000000
+      internalID: 4722932274869827566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fbfcfb7f49433760800000000000000
+      internalID: 7436368015450242032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518b064d64d993920800000000000000
+      internalID: 2970578356763932693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d827f509c124970800000000000000
+      internalID: 8737577633454394625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60186e7ad690e0d00800000000000000
+      internalID: 940699738739998982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f1264aeff2e8b80800000000000000
+      internalID: -8390716285018562716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2656c9f38e6e1c770800000000000000
+      internalID: 8629432246192596322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fae0354a5b7c330800000000000000
+      internalID: 3731150533672480554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82cce8022e15693e0800000000000000
+      internalID: -2047358948942623704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149696033a3b0d450800000000000000
+      internalID: 6111582207815018817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0a5e1c4beabfe90800000000000000
+      internalID: -6990801905192165141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ce73264763b8920800000000000000
+      internalID: 2993546250809764900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8defe068d843c00800000000000000
+      internalID: 879483434160806136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27186baa8ba3d7e80800000000000000
+      internalID: -8179316783422471822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d40d780a00d443240800000000000000
+      internalID: 4770522570380791885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb22c0ebd097e7c0800000000000000
+      internalID: -4042102866498671640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f30bc2530053f9c0800000000000000
+      internalID: -3894681277541186572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f918e7eaceda6790800000000000000
+      internalID: -7535966063395595792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07610f7b1b1e8f3b0800000000000000
+      internalID: -5478380793284782480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0194fce2df93ad80800000000000000
+      internalID: -8240567164890476275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64f5ec347eff5bb0800000000000000
+      internalID: -4944954090638150545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf278ad0f19346a0800000000000000
+      internalID: -6466164176329429043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13851cdb0c8120e20800000000000000
+      internalID: 3315239491794458673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f2b4f0d6f4d8310800000000000000
+      internalID: 1408869588263448446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056a64571ea6f23d0800000000000000
+      internalID: -3229244891233606064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeoulRain_CompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f23e9361599f5d0800000000000000
+      internalID: -3028225351736938699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SeoulRain_CompactRoad_16_0: -4918938334990818378
+      SeoulRain_CompactRoad_16_01: 5519727365517595989
+      SeoulRain_CompactRoad_16_02: 895948395832416074
+      SeoulRain_CompactRoad_16_03: -3483333874616359357
+      SeoulRain_CompactRoad_16_04: -8012415989526729919
+      SeoulRain_CompactRoad_16_05: -7585551262091828853
+      SeoulRain_CompactRoad_16_06: 4949156835477987037
+      SeoulRain_CompactRoad_16_07: -3777982585182143498
+      SeoulRain_CompactRoad_16_08: -3222094261756903931
+      SeoulRain_CompactRoad_16_09: 3691028845801053454
+      SeoulRain_CompactRoad_16_10: 2833702421455891831
+      SeoulRain_CompactRoad_16_11: 5673192657650678156
+      SeoulRain_CompactRoad_16_12: -2219328405255128980
+      SeoulRain_CompactRoad_16_13: -5013273292931456415
+      SeoulRain_CompactRoad_16_14: -6838474472476131841
+      SeoulRain_CompactRoad_16_15: 8136025133262949198
+      SeoulRain_CompactRoad_16_16: -8021413878742524564
+      SeoulRain_CompactRoad_16_17: -7775753432614984879
+      SeoulRain_CompactRoad_16_18: -7726839223787773696
+      SeoulRain_CompactRoad_16_19: -8663611282146046757
+      SeoulRain_CompactRoad_16_20: -5826793872557611853
+      SeoulRain_CompactRoad_16_21: 2381886489338594166
+      SeoulRain_CompactRoad_16_22: -2213298880274210371
+      SeoulRain_CompactRoad_16_23: -6934500013082692239
+      SeoulRain_CompactRoad_16_24: 2402289233136391224
+      SeoulRain_CompactRoad_16_25: 1214227556913401967
+      SeoulRain_CompactRoad_16_26: -7427336564737134609
+      SeoulRain_CompactRoad_16_27: -1567868491563322431
+      SeoulRain_CompactRoad_16_28: 5087079610817364190
+      SeoulRain_CompactRoad_16_29: 4393897766261668791
+      SeoulRain_CompactRoad_16_30: 1459307274539679478
+      SeoulRain_CompactRoad_16_31: -5224999438221600645
+      SeoulRain_CompactRoad_16_32: -4178621384463991590
+      SeoulRain_CompactRoad_16_33: 8359569940196968398
+      SeoulRain_CompactRoad_16_34: 7900588315487066135
+      SeoulRain_CompactRoad_16_35: -436022620469996967
+      SeoulRain_CompactRoad_16_36: -4034457603670789270
+      SeoulRain_CompactRoad_16_37: 4642964281681241181
+      SeoulRain_CompactRoad_16_38: 7773975422279797074
+      SeoulRain_CompactRoad_16_39: 4722932274869827566
+      SeoulRain_CompactRoad_16_40: 7436368015450242032
+      SeoulRain_CompactRoad_16_41: 2970578356763932693
+      SeoulRain_CompactRoad_16_42: 8737577633454394625
+      SeoulRain_CompactRoad_16_43: 940699738739998982
+      SeoulRain_CompactRoad_16_44: -8390716285018562716
+      SeoulRain_CompactRoad_16_45: 8629432246192596322
+      SeoulRain_CompactRoad_16_46: 3731150533672480554
+      SeoulRain_CompactRoad_16_47: -2047358948942623704
+      SeoulRain_CompactRoad_16_48: 6111582207815018817
+      SeoulRain_CompactRoad_16_49: -6990801905192165141
+      SeoulRain_CompactRoad_16_50: 2993546250809764900
+      SeoulRain_CompactRoad_16_51: 879483434160806136
+      SeoulRain_CompactRoad_16_52: -8179316783422471822
+      SeoulRain_CompactRoad_16_53: 4770522570380791885
+      SeoulRain_CompactRoad_16_54: -4042102866498671640
+      SeoulRain_CompactRoad_16_55: -3894681277541186572
+      SeoulRain_CompactRoad_16_56: -7535966063395595792
+      SeoulRain_CompactRoad_16_57: -5478380793284782480
+      SeoulRain_CompactRoad_16_58: -8240567164890476275
+      SeoulRain_CompactRoad_16_59: -4944954090638150545
+      SeoulRain_CompactRoad_16_60: -6466164176329429043
+      SeoulRain_CompactRoad_16_61: 3315239491794458673
+      SeoulRain_CompactRoad_16_62: 1408869588263448446
+      SeoulRain_CompactRoad_16_63: -3229244891233606064
+      SeoulRain_CompactRoad_16_64: -3028225351736938699
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5476192294322407340
+MonoBehaviour:
+  m_ObjectHideFlags: 8
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
+  m_Name: SpringVillage Road Rule Tile (Override)
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.RuleTile
+  m_DefaultSprite: {fileID: 6077666380721613374, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  m_DefaultGameObject: {fileID: 0}
+  m_DefaultColliderType: 0
+  m_TilingRules:
+  - m_Id: 1
+    m_Sprites:
+    - {fileID: -3347207515673895902, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000010000000200000002000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    - {x: 0, y: -1, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 2
+    m_Sprites:
+    - {fileID: 6064470737118273541, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000020000000100000002000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    - {x: 0, y: -1, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 3
+    m_Sprites:
+    - {fileID: -1428693340572010526, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000020000000100000001000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    - {x: 0, y: -1, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 4
+    m_Sprites:
+    - {fileID: 2353484976340809000, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 02000000010000000200000001000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    - {x: 0, y: -1, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 5
+    m_Sprites:
+    - {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    - {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    - {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    - {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    - {fileID: -484733846968560767, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 1
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 020000000100000001000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 6
+    m_Sprites:
+    - {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 020000000200000002000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    - {x: -1, y: 0, z: 0}
+    - {x: 1, y: 0, z: 0}
+    m_RuleTransform: 0
+  - m_Id: 7
+    m_Sprites:
+    - {fileID: 6077666380721613374, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+    m_GameObject: {fileID: 0}
+    m_MinAnimationSpeed: 1
+    m_MaxAnimationSpeed: 1
+    m_PerlinScale: 0.22
+    m_Output: 0
+    m_ColliderType: 0
+    m_RandomTransform: 0
+    m_Scroll: {x: 0.5, y: 0.5}
+    m_Neighbors: 01000000
+    m_NeighborPositions:
+    - {x: 0, y: 1, z: 0}
+    m_RuleTransform: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c779848d9dd029409ca676b49e10a18, type: 3}
+  m_Name: SeoulRain_RoadRuleOverrideTile
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.RuleOverrideTile
+  m_Tile: {fileID: 11400000, guid: 4c9343c6462755b49afdadca8b9f5148, type: 2}
+  m_Sprites:
+  - m_OriginalSprite: {fileID: -7697714030963846323, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 8960449364721852985, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 320971074829924315, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -484733846968560767, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 4079169113871282254, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -2957886677533446928, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -5910937297694690925, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 4443670040932206040, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -5420644214137028885, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 6077666380721613374, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -4086351317259359004, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -1484539234090862931, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 7068997620849544449, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -7374306555070621444, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -7535594140999005792, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 8453839386755980118, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 8067683792132526181, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -1428693340572010526, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -4346540006323142932, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 2353484976340809000, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -5742055537322049598, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 6064470737118273541, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 8492751783404020749, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -3347207515673895902, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 3536349204040470706, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -1188113887639926472, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -7180370100962419977, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: 4393260056261827114, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: -387841106502796802, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -5055639691798053467, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  - m_OriginalSprite: {fileID: 7791626802176874558, guid: 197f9f0bbf999994ba50d8de17e8beba, type: 3}
+    m_OverrideSprite: {fileID: -8066061823478611324, guid: a78d6e128b1790940b591d155c66679b, type: 3}
+  m_GameObjects: []
+  m_InstanceTile: {fileID: -5476192294322407340}

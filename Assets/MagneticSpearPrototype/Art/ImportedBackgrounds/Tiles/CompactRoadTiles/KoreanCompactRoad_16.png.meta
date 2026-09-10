@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: ad6bf6fd1d5a190499014a92402f446d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5387578222634223175
+    second: KoreanCompactRoad_16_0
+  - first:
+      213: 2120921993601148112
+    second: KoreanCompactRoad_16_01
+  - first:
+      213: 5334879017122560583
+    second: KoreanCompactRoad_16_02
+  - first:
+      213: -2844947607303661148
+    second: KoreanCompactRoad_16_03
+  - first:
+      213: 9180703534320792882
+    second: KoreanCompactRoad_16_04
+  - first:
+      213: 485160631648570435
+    second: KoreanCompactRoad_16_05
+  - first:
+      213: 4406666932988608320
+    second: KoreanCompactRoad_16_06
+  - first:
+      213: 4834836382831810797
+    second: KoreanCompactRoad_16_07
+  - first:
+      213: 8779947333883829387
+    second: KoreanCompactRoad_16_08
+  - first:
+      213: 1888597808745307126
+    second: KoreanCompactRoad_16_09
+  - first:
+      213: 1737038001792667850
+    second: KoreanCompactRoad_16_10
+  - first:
+      213: -4942430316275029066
+    second: KoreanCompactRoad_16_11
+  - first:
+      213: -5827828036734276971
+    second: KoreanCompactRoad_16_12
+  - first:
+      213: -8759463882869947907
+    second: KoreanCompactRoad_16_13
+  - first:
+      213: -5090474335151820235
+    second: KoreanCompactRoad_16_14
+  - first:
+      213: 6104817177047502536
+    second: KoreanCompactRoad_16_15
+  - first:
+      213: -3753098856315306465
+    second: KoreanCompactRoad_16_16
+  - first:
+      213: 5244646094443036476
+    second: KoreanCompactRoad_16_17
+  - first:
+      213: 8020579402544672604
+    second: KoreanCompactRoad_16_18
+  - first:
+      213: 5198257148488147763
+    second: KoreanCompactRoad_16_19
+  - first:
+      213: -6998434981631350905
+    second: KoreanCompactRoad_16_20
+  - first:
+      213: -111718849336249643
+    second: KoreanCompactRoad_16_21
+  - first:
+      213: -337551755957090227
+    second: KoreanCompactRoad_16_22
+  - first:
+      213: -3614518496903943607
+    second: KoreanCompactRoad_16_23
+  - first:
+      213: 8903209276842394102
+    second: KoreanCompactRoad_16_24
+  - first:
+      213: 6704629615944560087
+    second: KoreanCompactRoad_16_25
+  - first:
+      213: 4511697526062672953
+    second: KoreanCompactRoad_16_26
+  - first:
+      213: 5289456016249186971
+    second: KoreanCompactRoad_16_27
+  - first:
+      213: -2183153763539506006
+    second: KoreanCompactRoad_16_28
+  - first:
+      213: 3225569704082592027
+    second: KoreanCompactRoad_16_29
+  - first:
+      213: -1112073592967280515
+    second: KoreanCompactRoad_16_30
+  - first:
+      213: 407147747749146746
+    second: KoreanCompactRoad_16_31
+  - first:
+      213: 2402662694879500491
+    second: KoreanCompactRoad_16_32
+  - first:
+      213: -315103388496813503
+    second: KoreanCompactRoad_16_33
+  - first:
+      213: -7644835485894653184
+    second: KoreanCompactRoad_16_34
+  - first:
+      213: 8281298121118631956
+    second: KoreanCompactRoad_16_35
+  - first:
+      213: 8451713075638708587
+    second: KoreanCompactRoad_16_36
+  - first:
+      213: -1423853822555092974
+    second: KoreanCompactRoad_16_37
+  - first:
+      213: 5043141794775939153
+    second: KoreanCompactRoad_16_38
+  - first:
+      213: -4109805821373837997
+    second: KoreanCompactRoad_16_39
+  - first:
+      213: 8766377972009507135
+    second: KoreanCompactRoad_16_40
+  - first:
+      213: 2539203010993858970
+    second: KoreanCompactRoad_16_41
+  - first:
+      213: -8341159025632893463
+    second: KoreanCompactRoad_16_42
+  - first:
+      213: 3432103594223477822
+    second: KoreanCompactRoad_16_43
+  - first:
+      213: -156784126987903289
+    second: KoreanCompactRoad_16_44
+  - first:
+      213: -4721870445975594589
+    second: KoreanCompactRoad_16_45
+  - first:
+      213: 4903158189568549251
+    second: KoreanCompactRoad_16_46
+  - first:
+      213: -584170400642226400
+    second: KoreanCompactRoad_16_47
+  - first:
+      213: -3204991827623603165
+    second: KoreanCompactRoad_16_48
+  - first:
+      213: 8973347903753731219
+    second: KoreanCompactRoad_16_49
+  - first:
+      213: -3271101536201268395
+    second: KoreanCompactRoad_16_50
+  - first:
+      213: -163323275849454286
+    second: KoreanCompactRoad_16_51
+  - first:
+      213: 1893721940806762863
+    second: KoreanCompactRoad_16_52
+  - first:
+      213: 1001247848087503513
+    second: KoreanCompactRoad_16_53
+  - first:
+      213: -1418790559755648914
+    second: KoreanCompactRoad_16_54
+  - first:
+      213: -4363704255560499791
+    second: KoreanCompactRoad_16_55
+  - first:
+      213: -7124442464125398350
+    second: KoreanCompactRoad_16_56
+  - first:
+      213: 3743350843767707756
+    second: KoreanCompactRoad_16_57
+  - first:
+      213: -832195164310284042
+    second: KoreanCompactRoad_16_58
+  - first:
+      213: 4680444141528848375
+    second: KoreanCompactRoad_16_59
+  - first:
+      213: -8641512635777657731
+    second: KoreanCompactRoad_16_60
+  - first:
+      213: -6575168280624829
+    second: KoreanCompactRoad_16_61
+  - first:
+      213: 5598185700561110726
+    second: KoreanCompactRoad_16_62
+  - first:
+      213: -1704541452104896837
+    second: KoreanCompactRoad_16_63
+  - first:
+      213: -3717407883142449205
+    second: KoreanCompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4e8e8e0570f6d10800000000000000
+      internalID: 2120921993601148112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a764f533c490a40800000000000000
+      internalID: 5334879017122560583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9511e6937b488d0800000000000000
+      internalID: -2844947607303661148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2353d571939686f70800000000000000
+      internalID: 9180703534320792882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34cca642603abb600800000000000000
+      internalID: 485160631648570435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ffe306a30a72d30800000000000000
+      internalID: 4406666932988608320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de813d9f21ac81340800000000000000
+      internalID: 4834836382831810797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c98cef493a8d970800000000000000
+      internalID: 8779947333883829387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb58d963b5a53a10800000000000000
+      internalID: 1888597808745307126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0d4320cd23b1810800000000000000
+      internalID: 1737038001792667850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb2e4f30d5f86bb0800000000000000
+      internalID: -4942430316275029066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a246a17456f1fa0800000000000000
+      internalID: -5827828036734276971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df14ca61202207680800000000000000
+      internalID: -8759463882869947907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532780b00900b59b0800000000000000
+      internalID: -5090474335151820235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce8e98b0eaa8b450800000000000000
+      internalID: 6104817177047502536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1eb66699705aebc0800000000000000
+      internalID: -3753098856315306465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fbae7e5d9b8c840800000000000000
+      internalID: 5244646094443036476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f6d75c872de4f60800000000000000
+      internalID: 8020579402544672604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33365c2c55be32840800000000000000
+      internalID: 5198257148488147763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7872238a67090ee90800000000000000
+      internalID: -6998434981631350905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2f8966c48137ef0800000000000000
+      internalID: -111718849336249643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d484ed46776c05bf0800000000000000
+      internalID: -337551755957090227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a26fdd396a6ddc0800000000000000
+      internalID: -3614518496903943607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f147238aad8e8b70800000000000000
+      internalID: 8903209276842394102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd60f0fc11ab0d50800000000000000
+      internalID: 6704629615944560087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c69f6fef4cc9e30800000000000000
+      internalID: 4511697526062672953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ae597d83ce76940800000000000000
+      internalID: 5289456016249186971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aacab2a0831e3b1e0800000000000000
+      internalID: -2183153763539506006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b11da1a5e8683cc20800000000000000
+      internalID: 3225569704082592027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78c71f85fe1190f0800000000000000
+      internalID: -1112073592967280515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7030bb28ba76a500800000000000000
+      internalID: 407147747749146746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8106bbdf8f75120800000000000000
+      internalID: 2402662694879500491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142202d332780abf0800000000000000
+      internalID: -315103388496813503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00bc2f031a618e590800000000000000
+      internalID: -7644835485894653184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418c264d3c41de270800000000000000
+      internalID: 8281298121118631956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6928f063448a4570800000000000000
+      internalID: 8451713075638708587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21885860e747d3ce0800000000000000
+      internalID: -1423853822555092974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158bb8d1eb6dcf540800000000000000
+      internalID: 5043141794775939153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35d0e21516907f6c0800000000000000
+      internalID: -4109805821373837997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f399f6cb15e68a970800000000000000
+      internalID: 8766377972009507135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9924ea6faf0d3320800000000000000
+      internalID: 2539203010993858970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5ab1e3f004e3c80800000000000000
+      internalID: -8341159025632893463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34280ee80841af20800000000000000
+      internalID: 3432103594223477822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce577ccaadf2ddf0800000000000000
+      internalID: -156784126987903289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a99530d8db887eb0800000000000000
+      internalID: -4721870445975594589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381e7c635648b0440800000000000000
+      internalID: 4903158189568549251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0272c6d9d1c94e7f0800000000000000
+      internalID: -584170400642226400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 324177ed9e49583d0800000000000000
+      internalID: -3204991827623603165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cbc39206cb78c70800000000000000
+      internalID: 8973347903753731219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5532d7edb76ba92d0800000000000000
+      internalID: -3271101536201268395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23da07f8852cbbdf0800000000000000
+      internalID: -163323275849454286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f618621621ad74a10800000000000000
+      internalID: 1893721940806762863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992416dec9525ed00800000000000000
+      internalID: 1001247848087503513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e604613c0817f4ce0800000000000000
+      internalID: -1418790559755648914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bdb47679120173c0800000000000000
+      internalID: -4363704255560499791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2d8176355e02d90800000000000000
+      internalID: -7124442464125398350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68de6062cd03f330800000000000000
+      internalID: 3743350843767707756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f8dc7f38e27374f0800000000000000
+      internalID: -832195164310284042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f792ee062744f040800000000000000
+      internalID: 4680444141528848375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d745c6eda0e231880800000000000000
+      internalID: -8641512635777657731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3418b465be3a8eff0800000000000000
+      internalID: -6575168280624829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6cd94fb30c0bd40800000000000000
+      internalID: 5598185700561110726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbeeb5294904858e0800000000000000
+      internalID: -1704541452104896837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7be08d93d196cc0800000000000000
+      internalID: -3717407883142449205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KoreanCompactRoad_16_0: 5387578222634223175
+      KoreanCompactRoad_16_01: 2120921993601148112
+      KoreanCompactRoad_16_02: 5334879017122560583
+      KoreanCompactRoad_16_03: -2844947607303661148
+      KoreanCompactRoad_16_04: 9180703534320792882
+      KoreanCompactRoad_16_05: 485160631648570435
+      KoreanCompactRoad_16_06: 4406666932988608320
+      KoreanCompactRoad_16_07: 4834836382831810797
+      KoreanCompactRoad_16_08: 8779947333883829387
+      KoreanCompactRoad_16_09: 1888597808745307126
+      KoreanCompactRoad_16_10: 1737038001792667850
+      KoreanCompactRoad_16_11: -4942430316275029066
+      KoreanCompactRoad_16_12: -5827828036734276971
+      KoreanCompactRoad_16_13: -8759463882869947907
+      KoreanCompactRoad_16_14: -5090474335151820235
+      KoreanCompactRoad_16_15: 6104817177047502536
+      KoreanCompactRoad_16_16: -3753098856315306465
+      KoreanCompactRoad_16_17: 5244646094443036476
+      KoreanCompactRoad_16_18: 8020579402544672604
+      KoreanCompactRoad_16_19: 5198257148488147763
+      KoreanCompactRoad_16_20: -6998434981631350905
+      KoreanCompactRoad_16_21: -111718849336249643
+      KoreanCompactRoad_16_22: -337551755957090227
+      KoreanCompactRoad_16_23: -3614518496903943607
+      KoreanCompactRoad_16_24: 8903209276842394102
+      KoreanCompactRoad_16_25: 6704629615944560087
+      KoreanCompactRoad_16_26: 4511697526062672953
+      KoreanCompactRoad_16_27: 5289456016249186971
+      KoreanCompactRoad_16_28: -2183153763539506006
+      KoreanCompactRoad_16_29: 3225569704082592027
+      KoreanCompactRoad_16_30: -1112073592967280515
+      KoreanCompactRoad_16_31: 407147747749146746
+      KoreanCompactRoad_16_32: 2402662694879500491
+      KoreanCompactRoad_16_33: -315103388496813503
+      KoreanCompactRoad_16_34: -7644835485894653184
+      KoreanCompactRoad_16_35: 8281298121118631956
+      KoreanCompactRoad_16_36: 8451713075638708587
+      KoreanCompactRoad_16_37: -1423853822555092974
+      KoreanCompactRoad_16_38: 5043141794775939153
+      KoreanCompactRoad_16_39: -4109805821373837997
+      KoreanCompactRoad_16_40: 8766377972009507135
+      KoreanCompactRoad_16_41: 2539203010993858970
+      KoreanCompactRoad_16_42: -8341159025632893463
+      KoreanCompactRoad_16_43: 3432103594223477822
+      KoreanCompactRoad_16_44: -156784126987903289
+      KoreanCompactRoad_16_45: -4721870445975594589
+      KoreanCompactRoad_16_46: 4903158189568549251
+      KoreanCompactRoad_16_47: -584170400642226400
+      KoreanCompactRoad_16_48: -3204991827623603165
+      KoreanCompactRoad_16_49: 8973347903753731219
+      KoreanCompactRoad_16_50: -3271101536201268395
+      KoreanCompactRoad_16_51: -163323275849454286
+      KoreanCompactRoad_16_52: 1893721940806762863
+      KoreanCompactRoad_16_53: 1001247848087503513
+      KoreanCompactRoad_16_54: -1418790559755648914
+      KoreanCompactRoad_16_55: -4363704255560499791
+      KoreanCompactRoad_16_56: -7124442464125398350
+      KoreanCompactRoad_16_57: 3743350843767707756
+      KoreanCompactRoad_16_58: -832195164310284042
+      KoreanCompactRoad_16_59: 4680444141528848375
+      KoreanCompactRoad_16_60: -8641512635777657731
+      KoreanCompactRoad_16_61: -6575168280624829
+      KoreanCompactRoad_16_62: 5598185700561110726
+      KoreanCompactRoad_16_63: -1704541452104896837
+      KoreanCompactRoad_16_64: -3717407883142449205
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

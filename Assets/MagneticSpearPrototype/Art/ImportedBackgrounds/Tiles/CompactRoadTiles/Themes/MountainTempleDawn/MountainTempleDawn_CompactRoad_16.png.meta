@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: 9f976f53ec6b0a8489db506bb24c4b53
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1136534866765344801
+    second: MountainTempleDawn_CompactRoad_16_0
+  - first:
+      213: -699670070142825587
+    second: MountainTempleDawn_CompactRoad_16_01
+  - first:
+      213: 1619424959256721430
+    second: MountainTempleDawn_CompactRoad_16_02
+  - first:
+      213: 3573723010175293459
+    second: MountainTempleDawn_CompactRoad_16_03
+  - first:
+      213: 3210878442300286044
+    second: MountainTempleDawn_CompactRoad_16_04
+  - first:
+      213: -5985383078986430520
+    second: MountainTempleDawn_CompactRoad_16_05
+  - first:
+      213: -1529781039289333680
+    second: MountainTempleDawn_CompactRoad_16_06
+  - first:
+      213: 8360064386636001926
+    second: MountainTempleDawn_CompactRoad_16_07
+  - first:
+      213: -1458160692608777777
+    second: MountainTempleDawn_CompactRoad_16_08
+  - first:
+      213: -2916648109591110101
+    second: MountainTempleDawn_CompactRoad_16_09
+  - first:
+      213: 4387497031980557896
+    second: MountainTempleDawn_CompactRoad_16_10
+  - first:
+      213: -7765068445191547365
+    second: MountainTempleDawn_CompactRoad_16_11
+  - first:
+      213: -7517126621412323580
+    second: MountainTempleDawn_CompactRoad_16_12
+  - first:
+      213: -7928824137019253710
+    second: MountainTempleDawn_CompactRoad_16_13
+  - first:
+      213: 6819779097160844859
+    second: MountainTempleDawn_CompactRoad_16_14
+  - first:
+      213: -3852917144980273547
+    second: MountainTempleDawn_CompactRoad_16_15
+  - first:
+      213: 780672443686600359
+    second: MountainTempleDawn_CompactRoad_16_16
+  - first:
+      213: 817800493830655670
+    second: MountainTempleDawn_CompactRoad_16_17
+  - first:
+      213: -1687061855062189000
+    second: MountainTempleDawn_CompactRoad_16_18
+  - first:
+      213: -2363922402790385148
+    second: MountainTempleDawn_CompactRoad_16_19
+  - first:
+      213: -7091552008290849139
+    second: MountainTempleDawn_CompactRoad_16_20
+  - first:
+      213: 6703519697970838342
+    second: MountainTempleDawn_CompactRoad_16_21
+  - first:
+      213: 1597818440899062672
+    second: MountainTempleDawn_CompactRoad_16_22
+  - first:
+      213: -110257321916204674
+    second: MountainTempleDawn_CompactRoad_16_23
+  - first:
+      213: -7622380009413040688
+    second: MountainTempleDawn_CompactRoad_16_24
+  - first:
+      213: 5631809365662691172
+    second: MountainTempleDawn_CompactRoad_16_25
+  - first:
+      213: 8514560715648368775
+    second: MountainTempleDawn_CompactRoad_16_26
+  - first:
+      213: 6308616359120457441
+    second: MountainTempleDawn_CompactRoad_16_27
+  - first:
+      213: 8604903056546914796
+    second: MountainTempleDawn_CompactRoad_16_28
+  - first:
+      213: -60316427028732171
+    second: MountainTempleDawn_CompactRoad_16_29
+  - first:
+      213: -5711814372831891802
+    second: MountainTempleDawn_CompactRoad_16_30
+  - first:
+      213: -7677008065399137364
+    second: MountainTempleDawn_CompactRoad_16_31
+  - first:
+      213: 385450465091416164
+    second: MountainTempleDawn_CompactRoad_16_32
+  - first:
+      213: 2773029714864932841
+    second: MountainTempleDawn_CompactRoad_16_33
+  - first:
+      213: 4981492985756254015
+    second: MountainTempleDawn_CompactRoad_16_34
+  - first:
+      213: -3408579811205817162
+    second: MountainTempleDawn_CompactRoad_16_35
+  - first:
+      213: 1596960826751558037
+    second: MountainTempleDawn_CompactRoad_16_36
+  - first:
+      213: 2563896032219604909
+    second: MountainTempleDawn_CompactRoad_16_37
+  - first:
+      213: -5702572659837776705
+    second: MountainTempleDawn_CompactRoad_16_38
+  - first:
+      213: -672061504189485008
+    second: MountainTempleDawn_CompactRoad_16_39
+  - first:
+      213: -5831057480718321343
+    second: MountainTempleDawn_CompactRoad_16_40
+  - first:
+      213: 5871402487871518690
+    second: MountainTempleDawn_CompactRoad_16_41
+  - first:
+      213: 2520302686351514634
+    second: MountainTempleDawn_CompactRoad_16_42
+  - first:
+      213: 6201179322645233498
+    second: MountainTempleDawn_CompactRoad_16_43
+  - first:
+      213: 2377514395347289594
+    second: MountainTempleDawn_CompactRoad_16_44
+  - first:
+      213: -5510431025071980221
+    second: MountainTempleDawn_CompactRoad_16_45
+  - first:
+      213: -3639962512471122583
+    second: MountainTempleDawn_CompactRoad_16_46
+  - first:
+      213: -7893436941553767206
+    second: MountainTempleDawn_CompactRoad_16_47
+  - first:
+      213: 3737143871308643669
+    second: MountainTempleDawn_CompactRoad_16_48
+  - first:
+      213: -4073864203780840444
+    second: MountainTempleDawn_CompactRoad_16_49
+  - first:
+      213: -734434211870988243
+    second: MountainTempleDawn_CompactRoad_16_50
+  - first:
+      213: -735780325465092962
+    second: MountainTempleDawn_CompactRoad_16_51
+  - first:
+      213: -3671610670189784439
+    second: MountainTempleDawn_CompactRoad_16_52
+  - first:
+      213: -2300189568697400572
+    second: MountainTempleDawn_CompactRoad_16_53
+  - first:
+      213: -6276779105709431535
+    second: MountainTempleDawn_CompactRoad_16_54
+  - first:
+      213: -1021901549512381249
+    second: MountainTempleDawn_CompactRoad_16_55
+  - first:
+      213: 3197345137251507923
+    second: MountainTempleDawn_CompactRoad_16_56
+  - first:
+      213: 7223135255216671968
+    second: MountainTempleDawn_CompactRoad_16_57
+  - first:
+      213: 1074800170639855701
+    second: MountainTempleDawn_CompactRoad_16_58
+  - first:
+      213: 1313683901046383051
+    second: MountainTempleDawn_CompactRoad_16_59
+  - first:
+      213: 9112170733100318932
+    second: MountainTempleDawn_CompactRoad_16_60
+  - first:
+      213: 8561664296507193191
+    second: MountainTempleDawn_CompactRoad_16_61
+  - first:
+      213: -2938753142571236663
+    second: MountainTempleDawn_CompactRoad_16_62
+  - first:
+      213: 5643271586400653809
+    second: MountainTempleDawn_CompactRoad_16_63
+  - first:
+      213: -3484020516867315560
+    second: MountainTempleDawn_CompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b0a2937c54a46f0800000000000000
+      internalID: -699670070142825587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618f5ec9b6a597610800000000000000
+      internalID: 1619424959256721430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3185323b42a689130800000000000000
+      internalID: 3573723010175293459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54a44a6ee45f8c20800000000000000
+      internalID: 3210878442300286044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c741643dc5afeca0800000000000000
+      internalID: -5985383078986430520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0580809ff3025cae0800000000000000
+      internalID: -1529781039289333680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68235d0244ae40470800000000000000
+      internalID: 8360064386636001926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1cd93639293cbe0800000000000000
+      internalID: -1458160692608777777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ed1055ffbf587d0800000000000000
+      internalID: -2916648109591110101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 846284cfd4583ec30800000000000000
+      internalID: 4387497031980557896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1653c3e36fec3490800000000000000
+      internalID: -7765068445191547365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f061f4a2dcda790800000000000000
+      internalID: -7517126621412323580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c9c62c47827f190800000000000000
+      internalID: -7928824137019253710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3608e4c4f8b4ae50800000000000000
+      internalID: 6819779097160844859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57640703540b78ac0800000000000000
+      internalID: -3852917144980273547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae30eb837185da00800000000000000
+      internalID: 780672443686600359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be4aeb5739695b00800000000000000
+      internalID: 817800493830655670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c18e66e2a5698e0800000000000000
+      internalID: -1687061855062189000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a57196919a13fd0800000000000000
+      internalID: -2363922402790385148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ead97650fb59d90800000000000000
+      internalID: -7091552008290849139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bb26606afa70d50800000000000000
+      internalID: 6703519697970838342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b6b5908679c2610800000000000000
+      internalID: 1597818440899062672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e797c45cc89487ef0800000000000000
+      internalID: -110257321916204674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5a5eb34cdd73690800000000000000
+      internalID: -7622380009413040688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46fea0b87c4382e40800000000000000
+      internalID: 5631809365662691172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78087badbdbc92670800000000000000
+      internalID: 8514560715648368775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eec7957725bc8750800000000000000
+      internalID: 6308616359120457441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce1e62c3db1ca6770800000000000000
+      internalID: 8604903056546914796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6e4d87786b92ff0800000000000000
+      internalID: -60316427028732171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae6264271f8bb0b0800000000000000
+      internalID: -5711814372831891802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab531cc6d9c57590800000000000000
+      internalID: -7677008065399137364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4607842e725695500800000000000000
+      internalID: 385450465091416164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7802265d7cb7620800000000000000
+      internalID: 2773029714864932841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ff91b3a71d12540800000000000000
+      internalID: 4981492985756254015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc528c98ba42b0d0800000000000000
+      internalID: -3408579811205817162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591adbe296b892610800000000000000
+      internalID: 1596960826751558037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7ab717bd9c49320800000000000000
+      internalID: 2563896032219604909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcc38021646cd0b0800000000000000
+      internalID: -5702572659837776705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03032976f9b5ca6f0800000000000000
+      internalID: -672061504189485008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14976e49d1ce31fa0800000000000000
+      internalID: -5831057480718321343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e73de664796b7150800000000000000
+      internalID: 5871402487871518690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0cd17aa0f9e9f220800000000000000
+      internalID: 2520302686351514634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f34ca1db30f0650800000000000000
+      internalID: 6201179322645233498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af58d07feb0aef020800000000000000
+      internalID: 2377514395347289594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3410b4f9d240783b0800000000000000
+      internalID: -5510431025071980221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d9b6851614c7dc0800000000000000
+      internalID: -3639962512471122583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcedb14ce0e47290800000000000000
+      internalID: -7893436941553767206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55d31ebfc800dd330800000000000000
+      internalID: 3737143871308643669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404a676471ab677c0800000000000000
+      internalID: -4073864203780840444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28298ab9f3cec5f0800000000000000
+      internalID: -734434211870988243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c8eeb31bbf9c5f0800000000000000
+      internalID: -735780325465092962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982ddc96c81db0dc0800000000000000
+      internalID: -3671610670189784439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4038bb136c51410e0800000000000000
+      internalID: -2300189568697400572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115689eb8a664e8a0800000000000000
+      internalID: -6276779105709431535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbca4e974f971d1f0800000000000000
+      internalID: -1021901549512381249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ded23a46704f5c20800000000000000
+      internalID: 3197345137251507923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec4acbae3bbd3460800000000000000
+      internalID: 7223135255216671968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55094878f057aee00800000000000000
+      internalID: 1074800170639855701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1e40d3c842b3210800000000000000
+      internalID: 1313683901046383051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0c72fd00fe47e70800000000000000
+      internalID: 9112170733100318932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767b477e05421d670800000000000000
+      internalID: 8561664296507193191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c28a7646937737d0800000000000000
+      internalID: -2938753142571236663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f15776cb9de05e40800000000000000
+      internalID: 5643271586400653809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MountainTempleDawn_CompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89863fd8cc546afc0800000000000000
+      internalID: -3484020516867315560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MountainTempleDawn_CompactRoad_16_0: -1136534866765344801
+      MountainTempleDawn_CompactRoad_16_01: -699670070142825587
+      MountainTempleDawn_CompactRoad_16_02: 1619424959256721430
+      MountainTempleDawn_CompactRoad_16_03: 3573723010175293459
+      MountainTempleDawn_CompactRoad_16_04: 3210878442300286044
+      MountainTempleDawn_CompactRoad_16_05: -5985383078986430520
+      MountainTempleDawn_CompactRoad_16_06: -1529781039289333680
+      MountainTempleDawn_CompactRoad_16_07: 8360064386636001926
+      MountainTempleDawn_CompactRoad_16_08: -1458160692608777777
+      MountainTempleDawn_CompactRoad_16_09: -2916648109591110101
+      MountainTempleDawn_CompactRoad_16_10: 4387497031980557896
+      MountainTempleDawn_CompactRoad_16_11: -7765068445191547365
+      MountainTempleDawn_CompactRoad_16_12: -7517126621412323580
+      MountainTempleDawn_CompactRoad_16_13: -7928824137019253710
+      MountainTempleDawn_CompactRoad_16_14: 6819779097160844859
+      MountainTempleDawn_CompactRoad_16_15: -3852917144980273547
+      MountainTempleDawn_CompactRoad_16_16: 780672443686600359
+      MountainTempleDawn_CompactRoad_16_17: 817800493830655670
+      MountainTempleDawn_CompactRoad_16_18: -1687061855062189000
+      MountainTempleDawn_CompactRoad_16_19: -2363922402790385148
+      MountainTempleDawn_CompactRoad_16_20: -7091552008290849139
+      MountainTempleDawn_CompactRoad_16_21: 6703519697970838342
+      MountainTempleDawn_CompactRoad_16_22: 1597818440899062672
+      MountainTempleDawn_CompactRoad_16_23: -110257321916204674
+      MountainTempleDawn_CompactRoad_16_24: -7622380009413040688
+      MountainTempleDawn_CompactRoad_16_25: 5631809365662691172
+      MountainTempleDawn_CompactRoad_16_26: 8514560715648368775
+      MountainTempleDawn_CompactRoad_16_27: 6308616359120457441
+      MountainTempleDawn_CompactRoad_16_28: 8604903056546914796
+      MountainTempleDawn_CompactRoad_16_29: -60316427028732171
+      MountainTempleDawn_CompactRoad_16_30: -5711814372831891802
+      MountainTempleDawn_CompactRoad_16_31: -7677008065399137364
+      MountainTempleDawn_CompactRoad_16_32: 385450465091416164
+      MountainTempleDawn_CompactRoad_16_33: 2773029714864932841
+      MountainTempleDawn_CompactRoad_16_34: 4981492985756254015
+      MountainTempleDawn_CompactRoad_16_35: -3408579811205817162
+      MountainTempleDawn_CompactRoad_16_36: 1596960826751558037
+      MountainTempleDawn_CompactRoad_16_37: 2563896032219604909
+      MountainTempleDawn_CompactRoad_16_38: -5702572659837776705
+      MountainTempleDawn_CompactRoad_16_39: -672061504189485008
+      MountainTempleDawn_CompactRoad_16_40: -5831057480718321343
+      MountainTempleDawn_CompactRoad_16_41: 5871402487871518690
+      MountainTempleDawn_CompactRoad_16_42: 2520302686351514634
+      MountainTempleDawn_CompactRoad_16_43: 6201179322645233498
+      MountainTempleDawn_CompactRoad_16_44: 2377514395347289594
+      MountainTempleDawn_CompactRoad_16_45: -5510431025071980221
+      MountainTempleDawn_CompactRoad_16_46: -3639962512471122583
+      MountainTempleDawn_CompactRoad_16_47: -7893436941553767206
+      MountainTempleDawn_CompactRoad_16_48: 3737143871308643669
+      MountainTempleDawn_CompactRoad_16_49: -4073864203780840444
+      MountainTempleDawn_CompactRoad_16_50: -734434211870988243
+      MountainTempleDawn_CompactRoad_16_51: -735780325465092962
+      MountainTempleDawn_CompactRoad_16_52: -3671610670189784439
+      MountainTempleDawn_CompactRoad_16_53: -2300189568697400572
+      MountainTempleDawn_CompactRoad_16_54: -6276779105709431535
+      MountainTempleDawn_CompactRoad_16_55: -1021901549512381249
+      MountainTempleDawn_CompactRoad_16_56: 3197345137251507923
+      MountainTempleDawn_CompactRoad_16_57: 7223135255216671968
+      MountainTempleDawn_CompactRoad_16_58: 1074800170639855701
+      MountainTempleDawn_CompactRoad_16_59: 1313683901046383051
+      MountainTempleDawn_CompactRoad_16_60: 9112170733100318932
+      MountainTempleDawn_CompactRoad_16_61: 8561664296507193191
+      MountainTempleDawn_CompactRoad_16_62: -2938753142571236663
+      MountainTempleDawn_CompactRoad_16_63: 5643271586400653809
+      MountainTempleDawn_CompactRoad_16_64: -3484020516867315560
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

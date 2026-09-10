@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: 99f0aed70102bdf4a8299ea160a4af37
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2861564317188386240
+    second: SnowyHillside_CompactRoad_16_0
+  - first:
+      213: 8733836756814365217
+    second: SnowyHillside_CompactRoad_16_01
+  - first:
+      213: -3640062246056376539
+    second: SnowyHillside_CompactRoad_16_02
+  - first:
+      213: 5879183523598025289
+    second: SnowyHillside_CompactRoad_16_03
+  - first:
+      213: -3981539897339447794
+    second: SnowyHillside_CompactRoad_16_04
+  - first:
+      213: -7055209498088143249
+    second: SnowyHillside_CompactRoad_16_05
+  - first:
+      213: -7868221735598620761
+    second: SnowyHillside_CompactRoad_16_06
+  - first:
+      213: -3117536672749372013
+    second: SnowyHillside_CompactRoad_16_07
+  - first:
+      213: 8914395806598642300
+    second: SnowyHillside_CompactRoad_16_08
+  - first:
+      213: 4598243174050244756
+    second: SnowyHillside_CompactRoad_16_09
+  - first:
+      213: -2722601208328845424
+    second: SnowyHillside_CompactRoad_16_10
+  - first:
+      213: -8492975592935354290
+    second: SnowyHillside_CompactRoad_16_11
+  - first:
+      213: -8820161163862761963
+    second: SnowyHillside_CompactRoad_16_12
+  - first:
+      213: -113864667681105729
+    second: SnowyHillside_CompactRoad_16_13
+  - first:
+      213: 2063725590318892282
+    second: SnowyHillside_CompactRoad_16_14
+  - first:
+      213: 17901418544411770
+    second: SnowyHillside_CompactRoad_16_15
+  - first:
+      213: 2059316194369169311
+    second: SnowyHillside_CompactRoad_16_16
+  - first:
+      213: 8583159679525026524
+    second: SnowyHillside_CompactRoad_16_17
+  - first:
+      213: -5213859245785221563
+    second: SnowyHillside_CompactRoad_16_18
+  - first:
+      213: 4120353913130076753
+    second: SnowyHillside_CompactRoad_16_19
+  - first:
+      213: -748696452514903241
+    second: SnowyHillside_CompactRoad_16_20
+  - first:
+      213: -5466659842207430310
+    second: SnowyHillside_CompactRoad_16_21
+  - first:
+      213: -3723170515413294230
+    second: SnowyHillside_CompactRoad_16_22
+  - first:
+      213: 7310663465905949570
+    second: SnowyHillside_CompactRoad_16_23
+  - first:
+      213: 8123634338858125453
+    second: SnowyHillside_CompactRoad_16_24
+  - first:
+      213: 34096136241490843
+    second: SnowyHillside_CompactRoad_16_25
+  - first:
+      213: 4633687961617997317
+    second: SnowyHillside_CompactRoad_16_26
+  - first:
+      213: 2516399631942523353
+    second: SnowyHillside_CompactRoad_16_27
+  - first:
+      213: -9212305631391830810
+    second: SnowyHillside_CompactRoad_16_28
+  - first:
+      213: 8370237199967919177
+    second: SnowyHillside_CompactRoad_16_29
+  - first:
+      213: 1942023785105454550
+    second: SnowyHillside_CompactRoad_16_30
+  - first:
+      213: -624541786763526971
+    second: SnowyHillside_CompactRoad_16_31
+  - first:
+      213: 7664754005831722544
+    second: SnowyHillside_CompactRoad_16_32
+  - first:
+      213: 1993047263251423501
+    second: SnowyHillside_CompactRoad_16_33
+  - first:
+      213: -7832210721877748267
+    second: SnowyHillside_CompactRoad_16_34
+  - first:
+      213: 7743189643735094779
+    second: SnowyHillside_CompactRoad_16_35
+  - first:
+      213: 6577304366649303497
+    second: SnowyHillside_CompactRoad_16_36
+  - first:
+      213: 3227788717979567418
+    second: SnowyHillside_CompactRoad_16_37
+  - first:
+      213: -6453246140893635305
+    second: SnowyHillside_CompactRoad_16_38
+  - first:
+      213: -2291069336754426113
+    second: SnowyHillside_CompactRoad_16_39
+  - first:
+      213: -5636911921423101679
+    second: SnowyHillside_CompactRoad_16_40
+  - first:
+      213: 6500182025095571833
+    second: SnowyHillside_CompactRoad_16_41
+  - first:
+      213: 2012154075236243277
+    second: SnowyHillside_CompactRoad_16_42
+  - first:
+      213: -5374420082517823993
+    second: SnowyHillside_CompactRoad_16_43
+  - first:
+      213: 1326680918402773992
+    second: SnowyHillside_CompactRoad_16_44
+  - first:
+      213: 2389974557963407042
+    second: SnowyHillside_CompactRoad_16_45
+  - first:
+      213: -3169289254717148323
+    second: SnowyHillside_CompactRoad_16_46
+  - first:
+      213: -2396938454726160230
+    second: SnowyHillside_CompactRoad_16_47
+  - first:
+      213: 1801997910861486060
+    second: SnowyHillside_CompactRoad_16_48
+  - first:
+      213: 8003119919613107728
+    second: SnowyHillside_CompactRoad_16_49
+  - first:
+      213: 5845054594084605534
+    second: SnowyHillside_CompactRoad_16_50
+  - first:
+      213: -6846103222066779363
+    second: SnowyHillside_CompactRoad_16_51
+  - first:
+      213: 8281978533942763983
+    second: SnowyHillside_CompactRoad_16_52
+  - first:
+      213: 6098836347660217114
+    second: SnowyHillside_CompactRoad_16_53
+  - first:
+      213: -8496111254758596844
+    second: SnowyHillside_CompactRoad_16_54
+  - first:
+      213: 6240140081316998805
+    second: SnowyHillside_CompactRoad_16_55
+  - first:
+      213: -2243222624046400389
+    second: SnowyHillside_CompactRoad_16_56
+  - first:
+      213: -6596938560952256020
+    second: SnowyHillside_CompactRoad_16_57
+  - first:
+      213: -6222074633450952644
+    second: SnowyHillside_CompactRoad_16_58
+  - first:
+      213: 7068420144139773275
+    second: SnowyHillside_CompactRoad_16_59
+  - first:
+      213: 5295201160191925147
+    second: SnowyHillside_CompactRoad_16_60
+  - first:
+      213: 886737763914804741
+    second: SnowyHillside_CompactRoad_16_61
+  - first:
+      213: 8530905549056636911
+    second: SnowyHillside_CompactRoad_16_62
+  - first:
+      213: -485203059681328081
+    second: SnowyHillside_CompactRoad_16_63
+  - first:
+      213: 2238823938642298768
+    second: SnowyHillside_CompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1228b28a142d43970800000000000000
+      internalID: 8733836756814365217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527cf7f4ca6eb7dc0800000000000000
+      internalID: -3640062246056376539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 942c365f34e079150800000000000000
+      internalID: 5879183523598025289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e067908fe8abeb8c0800000000000000
+      internalID: -3981539897339447794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f668e72775cd61e90800000000000000
+      internalID: -7055209498088143249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aff2a3e4067ec290800000000000000
+      internalID: -7868221735598620761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d358ed9e84cb4d0800000000000000
+      internalID: -3117536672749372013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a3b8f61cb46bb70800000000000000
+      internalID: 8914395806598642300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4982124edcd30df30800000000000000
+      internalID: 4598243174050244756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097828040a0673ad0800000000000000
+      internalID: -2722601208328845424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40960922b3e22a80800000000000000
+      internalID: -8492975592935354290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e9346172e789580800000000000000
+      internalID: -8820161163862761963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8566220b87b6ef0800000000000000
+      internalID: -113864667681105729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af447d48d73d3ac10800000000000000
+      internalID: 2063725590318892282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a74b05dce399f3000800000000000000
+      internalID: 17901418544411770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9765950b29249c10800000000000000
+      internalID: 2059316194369169311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cda7b84c0428d1770800000000000000
+      internalID: 8583159679525026524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546f512e3a6a4a7b0800000000000000
+      internalID: -5213859245785221563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a420dad007e2930800000000000000
+      internalID: 4120353913130076753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b014f0b881c95f0800000000000000
+      internalID: -748696452514903241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59455d46d58224b0800000000000000
+      internalID: -5466659842207430310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6325967424a45cc0800000000000000
+      internalID: -3723170515413294230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b00cd40b1b47560800000000000000
+      internalID: 7310663465905949570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88cdcce362fcb070800000000000000
+      internalID: 8123634338858125453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b23e85142297000800000000000000
+      internalID: 34096136241490843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e9e3896aa2e4040800000000000000
+      internalID: 4633687961617997317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d99bdef12c0ce220800000000000000
+      internalID: 2516399631942523353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec2f8e46d0572080800000000000000
+      internalID: -9212305631391830810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c19ddc26e092470800000000000000
+      internalID: 8370237199967919177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d5f190e75473fa10800000000000000
+      internalID: 1942023785105454550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc729ccd8e2557f0800000000000000
+      internalID: -624541786763526971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0362a50a82dae5a60800000000000000
+      internalID: 7664754005831722544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d016aa22de9b8ab10800000000000000
+      internalID: 1993047263251423501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5987468d56e4390800000000000000
+      internalID: -7832210721877748267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5505fa4f5557b60800000000000000
+      internalID: 7743189643735094779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1e1c13977474b50800000000000000
+      internalID: 6577304366649303497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a358f29ccb86bcc20800000000000000
+      internalID: 3227788717979567418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ddfdb53d67176a0800000000000000
+      internalID: -6453246140893635305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe66faa39c7430e0800000000000000
+      internalID: -2291069336754426113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111596d197aa5c1b0800000000000000
+      internalID: -5636911921423101679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9796335cc19453a50800000000000000
+      internalID: 6500182025095571833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d479fc7787b9ceb10800000000000000
+      internalID: 2012154075236243277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70eaccbe8693a65b0800000000000000
+      internalID: -5374420082517823993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3bfa72441596210800000000000000
+      internalID: 1326680918402773992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce41a5a235ea2120800000000000000
+      internalID: 2389974557963407042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d533f16e63c6404d0800000000000000
+      internalID: -3169289254717148323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a90d299cc2d5cbed0800000000000000
+      internalID: -2396938454726160230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce715e27d8bf10910800000000000000
+      internalID: 1801997910861486060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e546f1a2bc01f60800000000000000
+      internalID: 8003119919613107728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e8d255f2ecd1150800000000000000
+      internalID: 5845054594084605534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b6d094461cdf0a0800000000000000
+      internalID: -6846103222066779363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1a119c89f7fe270800000000000000
+      internalID: 8281978533942763983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b278d585b63a450800000000000000
+      internalID: 6098836347660217114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f5aeff3dfb71a80800000000000000
+      internalID: -8496111254758596844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59ea39f975e699650800000000000000
+      internalID: 6240140081316998805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c389598e87ed0e0800000000000000
+      internalID: -2243222624046400389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce93d55b457f274a0800000000000000
+      internalID: -6596938560952256020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38ef2b3610c6a9a0800000000000000
+      internalID: -6222074633450952644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55aaa6cba2181260800000000000000
+      internalID: 7068420144139773275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bd97766655c7940800000000000000
+      internalID: 5295201160191925147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ee0135c435e4c00800000000000000
+      internalID: 886737763914804741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7fdefe56dd36670800000000000000
+      internalID: 8530905549056636911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2403cf43663449f0800000000000000
+      internalID: -485203059681328081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnowyHillside_CompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0974a69a286e11f10800000000000000
+      internalID: 2238823938642298768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SnowyHillside_CompactRoad_16_0: -2861564317188386240
+      SnowyHillside_CompactRoad_16_01: 8733836756814365217
+      SnowyHillside_CompactRoad_16_02: -3640062246056376539
+      SnowyHillside_CompactRoad_16_03: 5879183523598025289
+      SnowyHillside_CompactRoad_16_04: -3981539897339447794
+      SnowyHillside_CompactRoad_16_05: -7055209498088143249
+      SnowyHillside_CompactRoad_16_06: -7868221735598620761
+      SnowyHillside_CompactRoad_16_07: -3117536672749372013
+      SnowyHillside_CompactRoad_16_08: 8914395806598642300
+      SnowyHillside_CompactRoad_16_09: 4598243174050244756
+      SnowyHillside_CompactRoad_16_10: -2722601208328845424
+      SnowyHillside_CompactRoad_16_11: -8492975592935354290
+      SnowyHillside_CompactRoad_16_12: -8820161163862761963
+      SnowyHillside_CompactRoad_16_13: -113864667681105729
+      SnowyHillside_CompactRoad_16_14: 2063725590318892282
+      SnowyHillside_CompactRoad_16_15: 17901418544411770
+      SnowyHillside_CompactRoad_16_16: 2059316194369169311
+      SnowyHillside_CompactRoad_16_17: 8583159679525026524
+      SnowyHillside_CompactRoad_16_18: -5213859245785221563
+      SnowyHillside_CompactRoad_16_19: 4120353913130076753
+      SnowyHillside_CompactRoad_16_20: -748696452514903241
+      SnowyHillside_CompactRoad_16_21: -5466659842207430310
+      SnowyHillside_CompactRoad_16_22: -3723170515413294230
+      SnowyHillside_CompactRoad_16_23: 7310663465905949570
+      SnowyHillside_CompactRoad_16_24: 8123634338858125453
+      SnowyHillside_CompactRoad_16_25: 34096136241490843
+      SnowyHillside_CompactRoad_16_26: 4633687961617997317
+      SnowyHillside_CompactRoad_16_27: 2516399631942523353
+      SnowyHillside_CompactRoad_16_28: -9212305631391830810
+      SnowyHillside_CompactRoad_16_29: 8370237199967919177
+      SnowyHillside_CompactRoad_16_30: 1942023785105454550
+      SnowyHillside_CompactRoad_16_31: -624541786763526971
+      SnowyHillside_CompactRoad_16_32: 7664754005831722544
+      SnowyHillside_CompactRoad_16_33: 1993047263251423501
+      SnowyHillside_CompactRoad_16_34: -7832210721877748267
+      SnowyHillside_CompactRoad_16_35: 7743189643735094779
+      SnowyHillside_CompactRoad_16_36: 6577304366649303497
+      SnowyHillside_CompactRoad_16_37: 3227788717979567418
+      SnowyHillside_CompactRoad_16_38: -6453246140893635305
+      SnowyHillside_CompactRoad_16_39: -2291069336754426113
+      SnowyHillside_CompactRoad_16_40: -5636911921423101679
+      SnowyHillside_CompactRoad_16_41: 6500182025095571833
+      SnowyHillside_CompactRoad_16_42: 2012154075236243277
+      SnowyHillside_CompactRoad_16_43: -5374420082517823993
+      SnowyHillside_CompactRoad_16_44: 1326680918402773992
+      SnowyHillside_CompactRoad_16_45: 2389974557963407042
+      SnowyHillside_CompactRoad_16_46: -3169289254717148323
+      SnowyHillside_CompactRoad_16_47: -2396938454726160230
+      SnowyHillside_CompactRoad_16_48: 1801997910861486060
+      SnowyHillside_CompactRoad_16_49: 8003119919613107728
+      SnowyHillside_CompactRoad_16_50: 5845054594084605534
+      SnowyHillside_CompactRoad_16_51: -6846103222066779363
+      SnowyHillside_CompactRoad_16_52: 8281978533942763983
+      SnowyHillside_CompactRoad_16_53: 6098836347660217114
+      SnowyHillside_CompactRoad_16_54: -8496111254758596844
+      SnowyHillside_CompactRoad_16_55: 6240140081316998805
+      SnowyHillside_CompactRoad_16_56: -2243222624046400389
+      SnowyHillside_CompactRoad_16_57: -6596938560952256020
+      SnowyHillside_CompactRoad_16_58: -6222074633450952644
+      SnowyHillside_CompactRoad_16_59: 7068420144139773275
+      SnowyHillside_CompactRoad_16_60: 5295201160191925147
+      SnowyHillside_CompactRoad_16_61: 886737763914804741
+      SnowyHillside_CompactRoad_16_62: 8530905549056636911
+      SnowyHillside_CompactRoad_16_63: -485203059681328081
+      SnowyHillside_CompactRoad_16_64: 2238823938642298768
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

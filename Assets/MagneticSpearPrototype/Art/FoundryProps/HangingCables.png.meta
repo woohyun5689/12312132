@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 5f8e65c31419788488cba32fbe330d1a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7916105380633782572
+    second: HangingCables_0
+  - first:
+      213: 8630035126846359901
+    second: HangingCables_1
+  - first:
+      213: -4455672839605405689
+    second: HangingCables_2
+  - first:
+      213: -4496751616049815353
+    second: HangingCables_3
+  - first:
+      213: -370889616611515571
+    second: HangingCables_4
+  - first:
+      213: 3748919857977369132
+    second: HangingCables_5
+  - first:
+      213: 324317041798586407
+    second: HangingCables_6
+  - first:
+      213: 816281717571171235
+    second: HangingCables_7
+  - first:
+      213: 7423984243108597245
+    second: HangingCables_8
+  - first:
+      213: -3589743429494906534
+    second: HangingCables_9
+  - first:
+      213: -4155493315221973144
+    second: HangingCables_10
+  - first:
+      213: 203710182616760700
+    second: HangingCables_11
+  - first:
+      213: 3403295834084248574
+    second: HangingCables_12
+  - first:
+      213: -8477534352222465419
+    second: HangingCables_13
+  - first:
+      213: -8812743474299088508
+    second: HangingCables_14
+  - first:
+      213: 5602126476965860263
+    second: HangingCables_15
+  - first:
+      213: -683148010686505760
+    second: HangingCables_16
+  - first:
+      213: 9027076547561608769
+    second: HangingCables_17
+  - first:
+      213: -6279476019398562425
+    second: HangingCables_18
+  - first:
+      213: -6390460789578883571
+    second: HangingCables_19
+  - first:
+      213: -4277044694298642553
+    second: HangingCables_20
+  - first:
+      213: -7268028474841017148
+    second: HangingCables_21
+  - first:
+      213: -1869785865496725197
+    second: HangingCables_22
+  - first:
+      213: -1834477558963567416
+    second: HangingCables_23
+  - first:
+      213: 3662732050642505296
+    second: HangingCables_24
+  - first:
+      213: 7832279245163264284
+    second: HangingCables_25
+  - first:
+      213: -2459692536584278663
+    second: HangingCables_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.7578125}
+  spritePixelsToUnits: 218.33334
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HangingCables_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 2019
+        height: 645
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c292c3107e7abdd60800000000000000
+      internalID: 7916105380633782572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 673
+        width: 167
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5902d6593b04c770800000000000000
+      internalID: 8630035126846359901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_2
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 575
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708b6f7d8254a22c0800000000000000
+      internalID: -4455672839605405689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_3
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 591
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0ef22ea345891c0800000000000000
+      internalID: -4496751616049815353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_4
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 175
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d436df6dbd55adaf0800000000000000
+      internalID: -370889616611515571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_5
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 159
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c22262a8fb6d60430800000000000000
+      internalID: 3748919857977369132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_6
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 160
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 720a20791a4308400800000000000000
+      internalID: 324317041798586407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_7
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 127
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3b974b5e3045b00800000000000000
+      internalID: 816281717571171235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_8
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 125
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfdc59cc55a470760800000000000000
+      internalID: 7423984243108597245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_9
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 131
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51e922ce5bae2ec0800000000000000
+      internalID: -3589743429494906534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_10
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 111
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8671fa7b8d8b456c0800000000000000
+      internalID: -4155493315221973144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_11
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 110
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c718000f459b3d200800000000000000
+      internalID: 203710182616760700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_12
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 101
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb8828978fea3f20800000000000000
+      internalID: 3403295834084248574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_13
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 109
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572db9c2c6fb95a80800000000000000
+      internalID: -8477534352222465419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_14
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 110
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481d2c58088d2b580800000000000000
+      internalID: -8812743474299088508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_15
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 111
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a35c567950cebd40800000000000000
+      internalID: 5602126476965860263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_16
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 98
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ec1406f088f486f0800000000000000
+      internalID: -683148010686505760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_17
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 97
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1465ba1ea4e964d70800000000000000
+      internalID: 9027076547561608769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_18
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 97
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d2a2894d1dad8a0800000000000000
+      internalID: -6279476019398562425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_19
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 94
+        width: 47
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e961e15c58057a0800000000000000
+      internalID: -6390460789578883571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_20
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 113
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7873cd3e282e4a4c0800000000000000
+      internalID: -4277044694298642553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_21
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 113
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c45dab1c96c22b90800000000000000
+      internalID: -7268028474841017148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_22
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 95
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339750179af2d06e0800000000000000
+      internalID: -1869785865496725197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_23
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 95
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c40d8d2160aa86e0800000000000000
+      internalID: -1834477558963567416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_24
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 95
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e0cf1e463a4d230800000000000000
+      internalID: 3662732050642505296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_25
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 96
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19fe9de978d1bc60800000000000000
+      internalID: 7832279245163264284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HangingCables_26
+      rect:
+        serializedVersion: 2
+        x: 1368
+        y: 95
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97de6348baa6dddd0800000000000000
+      internalID: -2459692536584278663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HangingCables_0: 7916105380633782572
+      HangingCables_1: 8630035126846359901
+      HangingCables_10: -4155493315221973144
+      HangingCables_11: 203710182616760700
+      HangingCables_12: 3403295834084248574
+      HangingCables_13: -8477534352222465419
+      HangingCables_14: -8812743474299088508
+      HangingCables_15: 5602126476965860263
+      HangingCables_16: -683148010686505760
+      HangingCables_17: 9027076547561608769
+      HangingCables_18: -6279476019398562425
+      HangingCables_19: -6390460789578883571
+      HangingCables_2: -4455672839605405689
+      HangingCables_20: -4277044694298642553
+      HangingCables_21: -7268028474841017148
+      HangingCables_22: -1869785865496725197
+      HangingCables_23: -1834477558963567416
+      HangingCables_24: 3662732050642505296
+      HangingCables_25: 7832279245163264284
+      HangingCables_26: -2459692536584278663
+      HangingCables_3: -4496751616049815353
+      HangingCables_4: -370889616611515571
+      HangingCables_5: 3748919857977369132
+      HangingCables_6: 324317041798586407
+      HangingCables_7: 816281717571171235
+      HangingCables_8: 7423984243108597245
+      HangingCables_9: -3589743429494906534
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

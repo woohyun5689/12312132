@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: RuleTileTerrain
+  m_Shader: {fileID: 4800000, guid: f63be114c879c1c47842cb406f74057a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _FOUNDRYINTERIORPIXELMATCH_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FoundryPanelTex:
+        m_Texture: {fileID: 2800000, guid: d29c6a6e4406d34439129a2b769bbea8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - PixelSnap: 0
+    - _BackgroundContrast: 1
+    - _Brightness: 0
+    - _Emission: 0
+    - _EmissionThreshold: 0.75
+    - _EnableExternalAlpha: 0
+    - _Exposure: 0.65
+    - _Fog: 0
+    - _FoundryContinuousPanels: 1
+    - _FoundryInteriorPixelMatch: 1
+    - _Lift: 0
+    - _LuminanceCeiling: 0.3
+    - _Saturation: 0.75
+    - _ShadowStrength: 0.2
+    - _SurfaceDetail: 0
+    - _SurfacePixelsPerUnit: 16
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
+    - _FogColor: {r: 0.2, g: 0.25, b: 0.27, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShadowTint: {r: 0.085, g: 0.095, b: 0.1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

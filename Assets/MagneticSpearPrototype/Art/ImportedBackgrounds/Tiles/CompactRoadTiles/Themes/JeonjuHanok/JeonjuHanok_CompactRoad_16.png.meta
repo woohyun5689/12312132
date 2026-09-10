@@ -1,0 +1,1798 @@
+fileFormatVersion: 2
+guid: 2f51d71f3c2a9a1439cf095ff57a096a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6777311569281066095
+    second: JeonjuHanok_CompactRoad_16_0
+  - first:
+      213: 583957188509844750
+    second: JeonjuHanok_CompactRoad_16_01
+  - first:
+      213: -3957244581176961201
+    second: JeonjuHanok_CompactRoad_16_02
+  - first:
+      213: -3707237464260011687
+    second: JeonjuHanok_CompactRoad_16_03
+  - first:
+      213: 2400145384247567885
+    second: JeonjuHanok_CompactRoad_16_04
+  - first:
+      213: -1057368456826623137
+    second: JeonjuHanok_CompactRoad_16_05
+  - first:
+      213: -497200006591194023
+    second: JeonjuHanok_CompactRoad_16_06
+  - first:
+      213: -8354611067207495606
+    second: JeonjuHanok_CompactRoad_16_07
+  - first:
+      213: -3058659222488533948
+    second: JeonjuHanok_CompactRoad_16_08
+  - first:
+      213: -2840664917670752665
+    second: JeonjuHanok_CompactRoad_16_09
+  - first:
+      213: -3585451930085198391
+    second: JeonjuHanok_CompactRoad_16_10
+  - first:
+      213: -5558686026448840746
+    second: JeonjuHanok_CompactRoad_16_11
+  - first:
+      213: 3870022100902707686
+    second: JeonjuHanok_CompactRoad_16_12
+  - first:
+      213: 6899150209523896708
+    second: JeonjuHanok_CompactRoad_16_13
+  - first:
+      213: -4059745903130922161
+    second: JeonjuHanok_CompactRoad_16_14
+  - first:
+      213: -2378385361905794882
+    second: JeonjuHanok_CompactRoad_16_15
+  - first:
+      213: -4781917215340858392
+    second: JeonjuHanok_CompactRoad_16_16
+  - first:
+      213: -3460677295069547767
+    second: JeonjuHanok_CompactRoad_16_17
+  - first:
+      213: 6708735155210293261
+    second: JeonjuHanok_CompactRoad_16_18
+  - first:
+      213: -6598342996626235541
+    second: JeonjuHanok_CompactRoad_16_19
+  - first:
+      213: -3277094677263981943
+    second: JeonjuHanok_CompactRoad_16_20
+  - first:
+      213: 587195898933047002
+    second: JeonjuHanok_CompactRoad_16_21
+  - first:
+      213: -3066748210078274471
+    second: JeonjuHanok_CompactRoad_16_22
+  - first:
+      213: 4659641375235965419
+    second: JeonjuHanok_CompactRoad_16_23
+  - first:
+      213: -9129236210430168948
+    second: JeonjuHanok_CompactRoad_16_24
+  - first:
+      213: 6848150209512695942
+    second: JeonjuHanok_CompactRoad_16_25
+  - first:
+      213: 4995754483000884451
+    second: JeonjuHanok_CompactRoad_16_26
+  - first:
+      213: 5560270352799204275
+    second: JeonjuHanok_CompactRoad_16_27
+  - first:
+      213: 1778493410728120179
+    second: JeonjuHanok_CompactRoad_16_28
+  - first:
+      213: 7903642234339146907
+    second: JeonjuHanok_CompactRoad_16_29
+  - first:
+      213: 5213751112032763523
+    second: JeonjuHanok_CompactRoad_16_30
+  - first:
+      213: 8515189687246708323
+    second: JeonjuHanok_CompactRoad_16_31
+  - first:
+      213: 5819116208276962395
+    second: JeonjuHanok_CompactRoad_16_32
+  - first:
+      213: -8283512684018160790
+    second: JeonjuHanok_CompactRoad_16_33
+  - first:
+      213: -8526206249974337848
+    second: JeonjuHanok_CompactRoad_16_34
+  - first:
+      213: -4621828156866246993
+    second: JeonjuHanok_CompactRoad_16_35
+  - first:
+      213: -2019128777934034886
+    second: JeonjuHanok_CompactRoad_16_36
+  - first:
+      213: -7821395714517460653
+    second: JeonjuHanok_CompactRoad_16_37
+  - first:
+      213: 6432036111076018898
+    second: JeonjuHanok_CompactRoad_16_38
+  - first:
+      213: -6776089393761035157
+    second: JeonjuHanok_CompactRoad_16_39
+  - first:
+      213: -7537165159327353848
+    second: JeonjuHanok_CompactRoad_16_40
+  - first:
+      213: -8099417029894553904
+    second: JeonjuHanok_CompactRoad_16_41
+  - first:
+      213: -1752769173817170364
+    second: JeonjuHanok_CompactRoad_16_42
+  - first:
+      213: 2193807722948889686
+    second: JeonjuHanok_CompactRoad_16_43
+  - first:
+      213: -7166295831347701725
+    second: JeonjuHanok_CompactRoad_16_44
+  - first:
+      213: 2581695422484535800
+    second: JeonjuHanok_CompactRoad_16_45
+  - first:
+      213: -4498188883851178731
+    second: JeonjuHanok_CompactRoad_16_46
+  - first:
+      213: -8945989719135824480
+    second: JeonjuHanok_CompactRoad_16_47
+  - first:
+      213: 4641544185482226738
+    second: JeonjuHanok_CompactRoad_16_48
+  - first:
+      213: -5168714889450431111
+    second: JeonjuHanok_CompactRoad_16_49
+  - first:
+      213: 3736886480025980099
+    second: JeonjuHanok_CompactRoad_16_50
+  - first:
+      213: -6238515200765534002
+    second: JeonjuHanok_CompactRoad_16_51
+  - first:
+      213: 8794240330640078956
+    second: JeonjuHanok_CompactRoad_16_52
+  - first:
+      213: 1645624628485105263
+    second: JeonjuHanok_CompactRoad_16_53
+  - first:
+      213: -3671529786224116779
+    second: JeonjuHanok_CompactRoad_16_54
+  - first:
+      213: -4466347922477349043
+    second: JeonjuHanok_CompactRoad_16_55
+  - first:
+      213: 1929406675684507248
+    second: JeonjuHanok_CompactRoad_16_56
+  - first:
+      213: -6773366703953529979
+    second: JeonjuHanok_CompactRoad_16_57
+  - first:
+      213: -1893619716649920894
+    second: JeonjuHanok_CompactRoad_16_58
+  - first:
+      213: 531213747795052738
+    second: JeonjuHanok_CompactRoad_16_59
+  - first:
+      213: 4492928947269372542
+    second: JeonjuHanok_CompactRoad_16_60
+  - first:
+      213: -4088556680250635560
+    second: JeonjuHanok_CompactRoad_16_61
+  - first:
+      213: 4433603701112984607
+    second: JeonjuHanok_CompactRoad_16_62
+  - first:
+      213: -2127339780896225048
+    second: JeonjuHanok_CompactRoad_16_63
+  - first:
+      213: -8046076452737882859
+    second: JeonjuHanok_CompactRoad_16_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e054a2118f1aa1800800000000000000
+      internalID: 583957188509844750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_02
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f479b91150b0519c0800000000000000
+      internalID: -3957244581176961201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_03
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95913c40b2f3d8cc0800000000000000
+      internalID: -3707237464260011687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_04
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06ae5da2870f4120800000000000000
+      internalID: 2400145384247567885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b652e9df87351f0800000000000000
+      internalID: -1057368456826623137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_06
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c5fc07a379919f0800000000000000
+      internalID: -497200006591194023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_07
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40dc8ebf757e0c80800000000000000
+      internalID: -8354611067207495606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_08
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 112
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444399284a57d85d0800000000000000
+      internalID: -3058659222488533948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_09
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e0250de4ee398d0800000000000000
+      internalID: -2840664917670752665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_10
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c57804577aed3ec0800000000000000
+      internalID: -3585451930085198391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_11
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7d69792849bd2b0800000000000000
+      internalID: -5558686026448840746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e18735b89415b530800000000000000
+      internalID: 3870022100902707686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481dbb2ff84bebf50800000000000000
+      internalID: 6899150209523896708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_14
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43b88d4c92e8a7c0800000000000000
+      internalID: -4059745903130922161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_15
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0cd945d174efed0800000000000000
+      internalID: -2378385361905794882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_16
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 96
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3784ad0a733adb0800000000000000
+      internalID: -4781917215340858392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903be19e55439ffc0800000000000000
+      internalID: -3460677295069547767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_18
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d001c7a44173a1d50800000000000000
+      internalID: 6708735155210293261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6f18eb010afd64a0800000000000000
+      internalID: -6598342996626235541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9826b5af0cb6582d0800000000000000
+      internalID: -3277094677263981943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade68791f83262800800000000000000
+      internalID: 587195898933047002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_22
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c28b250c8b075d0800000000000000
+      internalID: -3066748210078274471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_23
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be107a7942f5aa040800000000000000
+      internalID: 4659641375235965419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_24
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 80
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c803dae09007e4180800000000000000
+      internalID: -9129236210430168948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688658e1554890f50800000000000000
+      internalID: 6848150209512695942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec3550db3c745540800000000000000
+      internalID: 4995754483000884451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b38bb12d6c0a2d40800000000000000
+      internalID: 5560270352799204275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_28
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f82dd855a7ea810800000000000000
+      internalID: 1778493410728120179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c3f81acb06fad60800000000000000
+      internalID: 7903642234339146907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_30
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38eb2044307fa5840800000000000000
+      internalID: 5213751112032763523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_31
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36ed867b7e70c2670800000000000000
+      internalID: 8515189687246708323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cf0154c57a1c050800000000000000
+      internalID: 5819116208276962395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ba7a01a1d0b0d80800000000000000
+      internalID: -8283512684018160790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce6094e694dca980800000000000000
+      internalID: -8526206249974337848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6c61167c7fbdfb0800000000000000
+      internalID: -4621828156866246993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a382973031d9af3e0800000000000000
+      internalID: -2019128777934034886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3599c648902d47390800000000000000
+      internalID: -7821395714517460653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_38
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dacb2fb3ce234950800000000000000
+      internalID: 6432036111076018898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_39
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6cd49ef89e76f1a0800000000000000
+      internalID: -6776089393761035157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_40
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 48
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804b7d0a83c966790800000000000000
+      internalID: -7537165159327353848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0deb265bf17199f80800000000000000
+      internalID: -8099417029894553904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_42
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4466f5519b9eca7e0800000000000000
+      internalID: -1752769173817170364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_43
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c80ef2088f17e10800000000000000
+      internalID: 2193807722948889686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_44
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3285829f8e33c8c90800000000000000
+      internalID: -7166295831347701725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_45
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9517fee4604d320800000000000000
+      internalID: 2581695422484535800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_46
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d8075ea093391c0800000000000000
+      internalID: -4498188883851178731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_47
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5dc929fb579d380800000000000000
+      internalID: -8945989719135824480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_48
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ca2f048d31a6040800000000000000
+      internalID: 4641544185482226738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97dd80d61390548b0800000000000000
+      internalID: -5168714889450431111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_50
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cc88e764761cd330800000000000000
+      internalID: 3736886480025980099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_51
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0ee7c5a775c69a0800000000000000
+      internalID: -6238515200765534002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_52
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c683731acfa6b0a70800000000000000
+      internalID: 8794240330640078956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_53
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f662d7671ee66d610800000000000000
+      internalID: 1645624628485105263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_54
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db78ddac1b1c0dc0800000000000000
+      internalID: -3671529786224116779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_55
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d470f6d6a385402c0800000000000000
+      internalID: -4466347922477349043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_56
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e317b2621a6ca10800000000000000
+      internalID: 1929406675684507248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583346d9eda2002a0800000000000000
+      internalID: -6773366703953529979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286d76986e288b5e0800000000000000
+      internalID: -1893619716649920894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_59
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8c021d6104f5700800000000000000
+      internalID: 531213747795052738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_60
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a8f0fa2171a5e30800000000000000
+      internalID: 4492928947269372542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da4c958c578247c0800000000000000
+      internalID: -4088556680250635560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_62
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1452bf6313578d30800000000000000
+      internalID: 4433603701112984607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_63
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e88f1b8dbb2a72e0800000000000000
+      internalID: -2127339780896225048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JeonjuHanok_CompactRoad_16_64
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5156cee9818965090800000000000000
+      internalID: -8046076452737882859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      JeonjuHanok_CompactRoad_16_0: 6777311569281066095
+      JeonjuHanok_CompactRoad_16_01: 583957188509844750
+      JeonjuHanok_CompactRoad_16_02: -3957244581176961201
+      JeonjuHanok_CompactRoad_16_03: -3707237464260011687
+      JeonjuHanok_CompactRoad_16_04: 2400145384247567885
+      JeonjuHanok_CompactRoad_16_05: -1057368456826623137
+      JeonjuHanok_CompactRoad_16_06: -497200006591194023
+      JeonjuHanok_CompactRoad_16_07: -8354611067207495606
+      JeonjuHanok_CompactRoad_16_08: -3058659222488533948
+      JeonjuHanok_CompactRoad_16_09: -2840664917670752665
+      JeonjuHanok_CompactRoad_16_10: -3585451930085198391
+      JeonjuHanok_CompactRoad_16_11: -5558686026448840746
+      JeonjuHanok_CompactRoad_16_12: 3870022100902707686
+      JeonjuHanok_CompactRoad_16_13: 6899150209523896708
+      JeonjuHanok_CompactRoad_16_14: -4059745903130922161
+      JeonjuHanok_CompactRoad_16_15: -2378385361905794882
+      JeonjuHanok_CompactRoad_16_16: -4781917215340858392
+      JeonjuHanok_CompactRoad_16_17: -3460677295069547767
+      JeonjuHanok_CompactRoad_16_18: 6708735155210293261
+      JeonjuHanok_CompactRoad_16_19: -6598342996626235541
+      JeonjuHanok_CompactRoad_16_20: -3277094677263981943
+      JeonjuHanok_CompactRoad_16_21: 587195898933047002
+      JeonjuHanok_CompactRoad_16_22: -3066748210078274471
+      JeonjuHanok_CompactRoad_16_23: 4659641375235965419
+      JeonjuHanok_CompactRoad_16_24: -9129236210430168948
+      JeonjuHanok_CompactRoad_16_25: 6848150209512695942
+      JeonjuHanok_CompactRoad_16_26: 4995754483000884451
+      JeonjuHanok_CompactRoad_16_27: 5560270352799204275
+      JeonjuHanok_CompactRoad_16_28: 1778493410728120179
+      JeonjuHanok_CompactRoad_16_29: 7903642234339146907
+      JeonjuHanok_CompactRoad_16_30: 5213751112032763523
+      JeonjuHanok_CompactRoad_16_31: 8515189687246708323
+      JeonjuHanok_CompactRoad_16_32: 5819116208276962395
+      JeonjuHanok_CompactRoad_16_33: -8283512684018160790
+      JeonjuHanok_CompactRoad_16_34: -8526206249974337848
+      JeonjuHanok_CompactRoad_16_35: -4621828156866246993
+      JeonjuHanok_CompactRoad_16_36: -2019128777934034886
+      JeonjuHanok_CompactRoad_16_37: -7821395714517460653
+      JeonjuHanok_CompactRoad_16_38: 6432036111076018898
+      JeonjuHanok_CompactRoad_16_39: -6776089393761035157
+      JeonjuHanok_CompactRoad_16_40: -7537165159327353848
+      JeonjuHanok_CompactRoad_16_41: -8099417029894553904
+      JeonjuHanok_CompactRoad_16_42: -1752769173817170364
+      JeonjuHanok_CompactRoad_16_43: 2193807722948889686
+      JeonjuHanok_CompactRoad_16_44: -7166295831347701725
+      JeonjuHanok_CompactRoad_16_45: 2581695422484535800
+      JeonjuHanok_CompactRoad_16_46: -4498188883851178731
+      JeonjuHanok_CompactRoad_16_47: -8945989719135824480
+      JeonjuHanok_CompactRoad_16_48: 4641544185482226738
+      JeonjuHanok_CompactRoad_16_49: -5168714889450431111
+      JeonjuHanok_CompactRoad_16_50: 3736886480025980099
+      JeonjuHanok_CompactRoad_16_51: -6238515200765534002
+      JeonjuHanok_CompactRoad_16_52: 8794240330640078956
+      JeonjuHanok_CompactRoad_16_53: 1645624628485105263
+      JeonjuHanok_CompactRoad_16_54: -3671529786224116779
+      JeonjuHanok_CompactRoad_16_55: -4466347922477349043
+      JeonjuHanok_CompactRoad_16_56: 1929406675684507248
+      JeonjuHanok_CompactRoad_16_57: -6773366703953529979
+      JeonjuHanok_CompactRoad_16_58: -1893619716649920894
+      JeonjuHanok_CompactRoad_16_59: 531213747795052738
+      JeonjuHanok_CompactRoad_16_60: 4492928947269372542
+      JeonjuHanok_CompactRoad_16_61: -4088556680250635560
+      JeonjuHanok_CompactRoad_16_62: 4433603701112984607
+      JeonjuHanok_CompactRoad_16_63: -2127339780896225048
+      JeonjuHanok_CompactRoad_16_64: -8046076452737882859
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

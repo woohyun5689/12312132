@@ -1,0 +1,1352 @@
+fileFormatVersion: 2
+guid: bbbb0da5ed6d53a47a3bc0c77f66f5fb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1218350112793536155
+    second: KoreanCompactRoad_AllMasksPreview2x_0
+  - first:
+      213: 1553191379345461579
+    second: KoreanCompactRoad_AllMasksPreview2x_1
+  - first:
+      213: -7458853606194158438
+    second: KoreanCompactRoad_AllMasksPreview2x_2
+  - first:
+      213: -8232489943083919826
+    second: KoreanCompactRoad_AllMasksPreview2x_3
+  - first:
+      213: -3668589457075564301
+    second: KoreanCompactRoad_AllMasksPreview2x_4
+  - first:
+      213: -6754240536004871882
+    second: KoreanCompactRoad_AllMasksPreview2x_5
+  - first:
+      213: 3897369517878790950
+    second: KoreanCompactRoad_AllMasksPreview2x_6
+  - first:
+      213: -6802474440718248343
+    second: KoreanCompactRoad_AllMasksPreview2x_7
+  - first:
+      213: 2182335985480565194
+    second: KoreanCompactRoad_AllMasksPreview2x_8
+  - first:
+      213: -5653663279631518805
+    second: KoreanCompactRoad_AllMasksPreview2x_9
+  - first:
+      213: 7923595476387384031
+    second: KoreanCompactRoad_AllMasksPreview2x_10
+  - first:
+      213: 5514920962301899659
+    second: KoreanCompactRoad_AllMasksPreview2x_11
+  - first:
+      213: 6617198951926011024
+    second: KoreanCompactRoad_AllMasksPreview2x_12
+  - first:
+      213: 4555034467186450453
+    second: KoreanCompactRoad_AllMasksPreview2x_13
+  - first:
+      213: 2911987567662382058
+    second: KoreanCompactRoad_AllMasksPreview2x_14
+  - first:
+      213: 8544842430171989497
+    second: KoreanCompactRoad_AllMasksPreview2x_15
+  - first:
+      213: 4191385185002618738
+    second: KoreanCompactRoad_AllMasksPreview2x_16
+  - first:
+      213: -8974031774351693097
+    second: KoreanCompactRoad_AllMasksPreview2x_17
+  - first:
+      213: -3434546463079779632
+    second: KoreanCompactRoad_AllMasksPreview2x_18
+  - first:
+      213: -1070905829434955510
+    second: KoreanCompactRoad_AllMasksPreview2x_19
+  - first:
+      213: 2624188902422830974
+    second: KoreanCompactRoad_AllMasksPreview2x_20
+  - first:
+      213: -4801731569209224046
+    second: KoreanCompactRoad_AllMasksPreview2x_21
+  - first:
+      213: -9177086602778376185
+    second: KoreanCompactRoad_AllMasksPreview2x_22
+  - first:
+      213: 7502942855064216171
+    second: KoreanCompactRoad_AllMasksPreview2x_23
+  - first:
+      213: -9172864596357495067
+    second: KoreanCompactRoad_AllMasksPreview2x_24
+  - first:
+      213: -743687238384926250
+    second: KoreanCompactRoad_AllMasksPreview2x_25
+  - first:
+      213: -496287513888112091
+    second: KoreanCompactRoad_AllMasksPreview2x_26
+  - first:
+      213: 1686788856334953740
+    second: KoreanCompactRoad_AllMasksPreview2x_27
+  - first:
+      213: -1500998105020499018
+    second: KoreanCompactRoad_AllMasksPreview2x_28
+  - first:
+      213: -8705414764602250602
+    second: KoreanCompactRoad_AllMasksPreview2x_29
+  - first:
+      213: -5313155477405021747
+    second: KoreanCompactRoad_AllMasksPreview2x_30
+  - first:
+      213: -4967617367168173314
+    second: KoreanCompactRoad_AllMasksPreview2x_31
+  - first:
+      213: -4905499639019917531
+    second: KoreanCompactRoad_AllMasksPreview2x_32
+  - first:
+      213: -377063800895485026
+    second: KoreanCompactRoad_AllMasksPreview2x_33
+  - first:
+      213: -6441611980815590102
+    second: KoreanCompactRoad_AllMasksPreview2x_34
+  - first:
+      213: -4762537137415055239
+    second: KoreanCompactRoad_AllMasksPreview2x_35
+  - first:
+      213: 6170436327386948635
+    second: KoreanCompactRoad_AllMasksPreview2x_36
+  - first:
+      213: 6100160912762248211
+    second: KoreanCompactRoad_AllMasksPreview2x_37
+  - first:
+      213: 6343854355369097412
+    second: KoreanCompactRoad_AllMasksPreview2x_38
+  - first:
+      213: 6604914259378534162
+    second: KoreanCompactRoad_AllMasksPreview2x_39
+  - first:
+      213: 3737683725392132807
+    second: KoreanCompactRoad_AllMasksPreview2x_40
+  - first:
+      213: -4683297634498828515
+    second: KoreanCompactRoad_AllMasksPreview2x_41
+  - first:
+      213: -2603809042954901564
+    second: KoreanCompactRoad_AllMasksPreview2x_42
+  - first:
+      213: -4000127112748408518
+    second: KoreanCompactRoad_AllMasksPreview2x_43
+  - first:
+      213: 9044318141898960305
+    second: KoreanCompactRoad_AllMasksPreview2x_44
+  - first:
+      213: 2463458875052678138
+    second: KoreanCompactRoad_AllMasksPreview2x_45
+  - first:
+      213: -6762526600921694958
+    second: KoreanCompactRoad_AllMasksPreview2x_46
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 671
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96ad15f8f278e010800000000000000
+      internalID: 1218350112793536155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 671
+        width: 34
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41d512945b0e8510800000000000000
+      internalID: 1553191379345461579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_2
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 671
+        width: 66
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94e723f924dc7890800000000000000
+      internalID: -7458853606194158438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_3
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 671
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26d18da30250cd80800000000000000
+      internalID: -8232489943083919826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_4
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 671
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f09448635d861dc0800000000000000
+      internalID: -3668589457075564301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_5
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 639
+        width: 34
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639b2eb940e1442a0800000000000000
+      internalID: -6754240536004871882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_6
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 639
+        width: 34
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bc9976dec361630800000000000000
+      internalID: 3897369517878790950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_7
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 639
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96690578981c891a0800000000000000
+      internalID: -6802474440718248343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 511
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac10f1b2407394e10800000000000000
+      internalID: 2182335985480565194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_9
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 511
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3b4e993372a81b0800000000000000
+      internalID: -5653663279631518805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_10
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 511
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda46f1da1446fd60800000000000000
+      internalID: 7923595476387384031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_11
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 511
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b833c5a556fe88c40800000000000000
+      internalID: 5514920962301899659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_12
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 511
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09413a9236305db50800000000000000
+      internalID: 6617198951926011024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_13
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 543
+        width: 66
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5102f4cd6bbb63f30800000000000000
+      internalID: 4555034467186450453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_14
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 543
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aebbed0b345796820800000000000000
+      internalID: 2911987567662382058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_15
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 543
+        width: 98
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f54610fae0659670800000000000000
+      internalID: 8544842430171989497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 415
+        width: 97
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f7aec6e9aca2a30800000000000000
+      internalID: 4191385185002618738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_17
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 415
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dae2bec5a5d57380800000000000000
+      internalID: -8974031774351693097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_18
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 383
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d23e87503a0650d0800000000000000
+      internalID: -3434546463079779632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_19
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 383
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0962a072d06321f0800000000000000
+      internalID: -1070905829434955510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_20
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 383
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f5f6837edfa6420800000000000000
+      internalID: 2624188902422830974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_21
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 383
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29451861492dc5db0800000000000000
+      internalID: -4801731569209224046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_22
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 383
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70806686b5074a080800000000000000
+      internalID: -9177086602778376185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_23
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 383
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62682e36cecf1860800000000000000
+      internalID: 7502942855064216171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 255
+        width: 97
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6ca51ef3073b080800000000000000
+      internalID: -9172864596357495067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_25
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 255
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1431c9564eda5f0800000000000000
+      internalID: -743687238384926250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_26
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 255
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522cc34b225dc19f0800000000000000
+      internalID: -496287513888112091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_27
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 255
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0daee0278da86710800000000000000
+      internalID: 1686788856334953740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_28
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 255
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbf7b51d226b2be0800000000000000
+      internalID: -1500998105020499018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_29
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 255
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a21751567203780800000000000000
+      internalID: -8705414764602250602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_30
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 255
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc94adc5e31e346b0800000000000000
+      internalID: -5313155477405021747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_31
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 255
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa31e9f25a7f0bb0800000000000000
+      internalID: -4967617367168173314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 97
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f296a911a2cebb0800000000000000
+      internalID: -4905499639019917531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_33
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 127
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b47f9887664caf0800000000000000
+      internalID: -377063800895485026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_34
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 159
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d1696580cca96a0800000000000000
+      internalID: -6441611980815590102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_35
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 159
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97815ced4b118edb0800000000000000
+      internalID: -4762537137415055239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_36
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 159
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14a01bb52bc1a550800000000000000
+      internalID: 6170436327386948635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_37
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 127
+        width: 66
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31c9ae5b70028a450800000000000000
+      internalID: 6100160912762248211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_38
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 127
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c8f69ecce5e90850800000000000000
+      internalID: 6343854355369097412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_39
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 127
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2177b2a468e59ab50800000000000000
+      internalID: 6604914259378534162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 97
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cab1ce8b8beed330800000000000000
+      internalID: 3737683725392132807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_41
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 0
+        width: 98
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1725465d95910fb0800000000000000
+      internalID: -4683297634498828515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_42
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c729b398796ddbd0800000000000000
+      internalID: -2603809042954901564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_43
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 0
+        width: 98
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31e834a591bc78c0800000000000000
+      internalID: -4000127112748408518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_44
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 0
+        width: 98
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd22836e6fd38d70800000000000000
+      internalID: 9044318141898960305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_45
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 0
+        width: 98
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb5c4e7bc6ff2220800000000000000
+      internalID: 2463458875052678138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KoreanCompactRoad_AllMasksPreview2x_46
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 0
+        width: 98
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21dbee7c2eda622a0800000000000000
+      internalID: -6762526600921694958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KoreanCompactRoad_AllMasksPreview2x_0: 1218350112793536155
+      KoreanCompactRoad_AllMasksPreview2x_1: 1553191379345461579
+      KoreanCompactRoad_AllMasksPreview2x_10: 7923595476387384031
+      KoreanCompactRoad_AllMasksPreview2x_11: 5514920962301899659
+      KoreanCompactRoad_AllMasksPreview2x_12: 6617198951926011024
+      KoreanCompactRoad_AllMasksPreview2x_13: 4555034467186450453
+      KoreanCompactRoad_AllMasksPreview2x_14: 2911987567662382058
+      KoreanCompactRoad_AllMasksPreview2x_15: 8544842430171989497
+      KoreanCompactRoad_AllMasksPreview2x_16: 4191385185002618738
+      KoreanCompactRoad_AllMasksPreview2x_17: -8974031774351693097
+      KoreanCompactRoad_AllMasksPreview2x_18: -3434546463079779632
+      KoreanCompactRoad_AllMasksPreview2x_19: -1070905829434955510
+      KoreanCompactRoad_AllMasksPreview2x_2: -7458853606194158438
+      KoreanCompactRoad_AllMasksPreview2x_20: 2624188902422830974
+      KoreanCompactRoad_AllMasksPreview2x_21: -4801731569209224046
+      KoreanCompactRoad_AllMasksPreview2x_22: -9177086602778376185
+      KoreanCompactRoad_AllMasksPreview2x_23: 7502942855064216171
+      KoreanCompactRoad_AllMasksPreview2x_24: -9172864596357495067
+      KoreanCompactRoad_AllMasksPreview2x_25: -743687238384926250
+      KoreanCompactRoad_AllMasksPreview2x_26: -496287513888112091
+      KoreanCompactRoad_AllMasksPreview2x_27: 1686788856334953740
+      KoreanCompactRoad_AllMasksPreview2x_28: -1500998105020499018
+      KoreanCompactRoad_AllMasksPreview2x_29: -8705414764602250602
+      KoreanCompactRoad_AllMasksPreview2x_3: -8232489943083919826
+      KoreanCompactRoad_AllMasksPreview2x_30: -5313155477405021747
+      KoreanCompactRoad_AllMasksPreview2x_31: -4967617367168173314
+      KoreanCompactRoad_AllMasksPreview2x_32: -4905499639019917531
+      KoreanCompactRoad_AllMasksPreview2x_33: -377063800895485026
+      KoreanCompactRoad_AllMasksPreview2x_34: -6441611980815590102
+      KoreanCompactRoad_AllMasksPreview2x_35: -4762537137415055239
+      KoreanCompactRoad_AllMasksPreview2x_36: 6170436327386948635
+      KoreanCompactRoad_AllMasksPreview2x_37: 6100160912762248211
+      KoreanCompactRoad_AllMasksPreview2x_38: 6343854355369097412
+      KoreanCompactRoad_AllMasksPreview2x_39: 6604914259378534162
+      KoreanCompactRoad_AllMasksPreview2x_4: -3668589457075564301
+      KoreanCompactRoad_AllMasksPreview2x_40: 3737683725392132807
+      KoreanCompactRoad_AllMasksPreview2x_41: -4683297634498828515
+      KoreanCompactRoad_AllMasksPreview2x_42: -2603809042954901564
+      KoreanCompactRoad_AllMasksPreview2x_43: -4000127112748408518
+      KoreanCompactRoad_AllMasksPreview2x_44: 9044318141898960305
+      KoreanCompactRoad_AllMasksPreview2x_45: 2463458875052678138
+      KoreanCompactRoad_AllMasksPreview2x_46: -6762526600921694958
+      KoreanCompactRoad_AllMasksPreview2x_5: -6754240536004871882
+      KoreanCompactRoad_AllMasksPreview2x_6: 3897369517878790950
+      KoreanCompactRoad_AllMasksPreview2x_7: -6802474440718248343
+      KoreanCompactRoad_AllMasksPreview2x_8: 2182335985480565194
+      KoreanCompactRoad_AllMasksPreview2x_9: -5653663279631518805
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,900 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52af63ab9c8b00a4c921ea4f5d7be4c3, type: 3}
+  m_Name: CharacterLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::MagneticSpearPrototype.ReviewedCharacterLibrary
+  sprites:
+  - {fileID: 21300000, guid: 2cf7e1616431166449d74ff98c8eab53, type: 3}
+  - {fileID: 21300000, guid: 8d146e7e7a57a2941b8d271bf3d60044, type: 3}
+  - {fileID: 21300000, guid: 8808da37035911b4196888761239adb9, type: 3}
+  - {fileID: 21300000, guid: 015e7d0c04c74e54d981b19f113f5e43, type: 3}
+  - {fileID: 21300000, guid: bf7db5935fb943746bfd01308062dc40, type: 3}
+  - {fileID: 21300000, guid: 5d7e19d04e638d24d8dc6b3f3ed8746f, type: 3}
+  - {fileID: 21300000, guid: 9ae009f69f47b0c42b839f9313bb6e41, type: 3}
+  - {fileID: 21300000, guid: 22b84498f53b482498662f96137316de, type: 3}
+  - {fileID: 21300000, guid: 78d9f1f6dffb19a49977df6516db8e97, type: 3}
+  - {fileID: 21300000, guid: 0fa6cd27c1c83b541b5bd551c36caeac, type: 3}
+  - {fileID: 21300000, guid: 3e60ea7b31c1a1f42a012eb94455802f, type: 3}
+  - {fileID: 21300000, guid: ae8661112e1ad47418b786ee24b9503c, type: 3}
+  - {fileID: 21300000, guid: 218607dd85b52b446a4bbaa14f32076f, type: 3}
+  - {fileID: 21300000, guid: 1fd1f0d63ba31ca42bc4c8b608f8c60d, type: 3}
+  - {fileID: 21300000, guid: a5d9a67da53e20642b361cd559bf1ab9, type: 3}
+  - {fileID: 21300000, guid: d4f0003c1ff1a4945a6660336dd9c659, type: 3}
+  - {fileID: 21300000, guid: 0a22cd28283557f44a5152831b0da52a, type: 3}
+  - {fileID: 21300000, guid: ded4be38bff15aa4c97f376eb8f2e177, type: 3}
+  - {fileID: 21300000, guid: 3d100c0c34472c545bf9e1a43771afb3, type: 3}
+  - {fileID: 21300000, guid: c2d384186cf2f9a4fa612308b583cc51, type: 3}
+  - {fileID: 21300000, guid: cd216ad1566358c4f9a4829f9ee2dc20, type: 3}
+  - {fileID: 21300000, guid: de4f255074f30fe40b398b8417e4b338, type: 3}
+  - {fileID: 21300000, guid: 2bdef4c4083e59a43b42903434b34f62, type: 3}
+  - {fileID: 21300000, guid: 17d67f28e86bfb04390450b3c010a2f2, type: 3}
+  - {fileID: 21300000, guid: 881ff9ce5c6a30c42a5be294d629b7f3, type: 3}
+  - {fileID: 21300000, guid: dc624e0b79da8f84faa46a636a36336b, type: 3}
+  - {fileID: 21300000, guid: 158e42baf8738034c8b215896aa47480, type: 3}
+  - {fileID: 21300000, guid: 7b3de14dc5a163d44ae4dc5983636dd6, type: 3}
+  - {fileID: 21300000, guid: 335dd7b73334cfe479b636fc2b6b56e7, type: 3}
+  - {fileID: 21300000, guid: 71bd54290938ae845ba1225e15ec4b4b, type: 3}
+  - {fileID: 21300000, guid: cd2c29ec21302a94aa8885d20ca900ff, type: 3}
+  - {fileID: 21300000, guid: 0b4cb3b121726144abb40966193b6e28, type: 3}
+  - {fileID: 21300000, guid: 35c7dc5eac7e7714eb12764bc8a4119c, type: 3}
+  - {fileID: 21300000, guid: a1551b824434f894f930193337e7f98e, type: 3}
+  - {fileID: 21300000, guid: cd475cb73e58ba14bba05a40561dabfe, type: 3}
+  - {fileID: 21300000, guid: 52548c94c0ef76b44a15eb93813b1c35, type: 3}
+  - {fileID: 21300000, guid: d4f3556175645904baa1a73c4c595e98, type: 3}
+  - {fileID: 21300000, guid: e3b184e3784d51846927ed9ff14a3a35, type: 3}
+  - {fileID: 21300000, guid: 65e162b7e0866b644b5a928ac53a617d, type: 3}
+  - {fileID: 21300000, guid: 581ada4aad8623c4ebd7c9fe5f810382, type: 3}
+  - {fileID: 21300000, guid: 9ca65242d3bb75f4b9a964e3097add95, type: 3}
+  - {fileID: 21300000, guid: 21e1be9cbb344dc48a018abd8e678411, type: 3}
+  - {fileID: 21300000, guid: c05e7a2b9fb46604e9b7288ed2bd6c21, type: 3}
+  - {fileID: 21300000, guid: 773cf663ad4f7d24ebd1ee3dd5f07ed4, type: 3}
+  - {fileID: 21300000, guid: c1a1c49265672b04692d9d03c124e1da, type: 3}
+  - {fileID: 21300000, guid: 86ec4c6c11080ae4397bc8d92b821b09, type: 3}
+  - {fileID: 21300000, guid: 45df930f27a9df3419443bd402f5fa48, type: 3}
+  - {fileID: 21300000, guid: 6750c2abac988644cad4f394bdf1ee91, type: 3}
+  - {fileID: 21300000, guid: 40cc31295b09bf3429a76392782d217d, type: 3}
+  - {fileID: 21300000, guid: 1794fd151873a6b41bbdee90dc69738e, type: 3}
+  - {fileID: 21300000, guid: 29eb9be611eed264587bb37125cf7c1c, type: 3}
+  - {fileID: 21300000, guid: a2af8d007ea95e94fadce290b39fdbff, type: 3}
+  - {fileID: 21300000, guid: d80147865446b2646ae7bc7649c96944, type: 3}
+  - {fileID: 21300000, guid: 89ca67f629f78a14c8c295731c5c1662, type: 3}
+  - {fileID: 21300000, guid: 95251b8ddcaf3e942a92afa8ee2b955b, type: 3}
+  - {fileID: 21300000, guid: 37e89500a78e13d4ab27915ca8d925ec, type: 3}
+  - {fileID: 21300000, guid: d4b63ee2eaabbc34a86a1427f1f764ce, type: 3}
+  - {fileID: 21300000, guid: 216466529852598469be160484a2151a, type: 3}
+  - {fileID: 21300000, guid: e8efe1176934dca4bb42f21b1498f639, type: 3}
+  - {fileID: 21300000, guid: d61d0a2140c10d849afafec2c434929f, type: 3}
+  - {fileID: 21300000, guid: 2bdbc87ba84fa4040ba12554c22fc661, type: 3}
+  - {fileID: 21300000, guid: 73d050b8bd761364c8eb8c9ac25bf562, type: 3}
+  - {fileID: 21300000, guid: 659e2667f99dd0147a56f62a6c48db19, type: 3}
+  - {fileID: 21300000, guid: 3d71867b3b2082f4480c969585dcaf9a, type: 3}
+  - {fileID: 21300000, guid: 6f6b1e81a93e5f54f9328c95bf94cd6d, type: 3}
+  - {fileID: 21300000, guid: 971c0eef1590ece46b33e6865b6bbf74, type: 3}
+  - {fileID: 21300000, guid: 67a901c3db33ed54cadba2c3afb691a0, type: 3}
+  - {fileID: 21300000, guid: 2e26db09b841fa2479941a7b96bb1c44, type: 3}
+  - {fileID: 21300000, guid: c5d4248cb7a6528419c1fc901e33c5c6, type: 3}
+  - {fileID: 21300000, guid: a4b27c62df5043546adec5411a57806d, type: 3}
+  - {fileID: 21300000, guid: a507392ff1fdff84395d8ad9a4544b88, type: 3}
+  - {fileID: 21300000, guid: 57caaa09b5bc8ce4591ba84d5e85fc9e, type: 3}
+  - {fileID: 21300000, guid: 96652a848ab296f4c93334f8e46d589e, type: 3}
+  - {fileID: 21300000, guid: 601b005dfb648394eacb98d55bcd5a97, type: 3}
+  - {fileID: 21300000, guid: d32313c8c444a01428a80cf26f11fcbe, type: 3}
+  - {fileID: 21300000, guid: ccc4c8f08895b1d478ca969105b89cb2, type: 3}
+  - {fileID: 21300000, guid: e27c83ba94f5f304f959cf719e220a41, type: 3}
+  - {fileID: 21300000, guid: 2843ef09cf5e0754b82e937ae79cc2c9, type: 3}
+  - {fileID: 21300000, guid: 3cf955fefcebab940a5a9128fa51cb18, type: 3}
+  - {fileID: 21300000, guid: 10af98f4a3b9adc4b8cafab16eb66124, type: 3}
+  - {fileID: 21300000, guid: 5ec73bd992dbaf548b618a732cd13e18, type: 3}
+  - {fileID: 21300000, guid: 3dbe26dfb332eb74ea21935c7282462f, type: 3}
+  - {fileID: 21300000, guid: e1e5f474ad8125e44b03b81d048caa1b, type: 3}
+  - {fileID: 21300000, guid: 00a6996da5309524285e7cacbe4a7a6e, type: 3}
+  - {fileID: 21300000, guid: f24152a32d5ba25408cb52ed7fa9ca04, type: 3}
+  - {fileID: 21300000, guid: b854dcaa490f50c40a5861acea5724a7, type: 3}
+  - {fileID: 21300000, guid: 8ebd147e801460149b4e92197e011abb, type: 3}
+  - {fileID: 21300000, guid: cf089633285b98842a31ef8a1cd411aa, type: 3}
+  - {fileID: 21300000, guid: 9a6bd1e9bf144cf48880696fbb4b4028, type: 3}
+  - {fileID: 21300000, guid: f4df84597191c7b40abaaf8fbdfb43e3, type: 3}
+  - {fileID: 21300000, guid: f86c55e9fe3d0054bbb4d5cdfae0916d, type: 3}
+  - {fileID: 21300000, guid: 02565064635256243bf710d9c12f44e0, type: 3}
+  - {fileID: 21300000, guid: cf6a14446696bf54a87f264a4664c626, type: 3}
+  - {fileID: 21300000, guid: 5ca409063e8e7254f8817cf286bccea0, type: 3}
+  - {fileID: 21300000, guid: 189ed36dfdb6af545ad91f18224df1b2, type: 3}
+  - {fileID: 21300000, guid: 4d5d29b9a3d1aa548bafb027aca26214, type: 3}
+  - {fileID: 21300000, guid: 6f9da494e2785884e8664dbb3dcdd220, type: 3}
+  - {fileID: 21300000, guid: a09b60f8e8e46bf4ba0e9ef9f4d2ea72, type: 3}
+  - {fileID: 21300000, guid: 35b633e1e17090647b125d54dd290320, type: 3}
+  - {fileID: 21300000, guid: a321a55955e99e842ac1c92364ab18a0, type: 3}
+  - {fileID: 21300000, guid: 865c9b5c0363edc40b04630a7bde7615, type: 3}
+  - {fileID: 21300000, guid: eb0e9183698dea546bbe911ba89eb6fc, type: 3}
+  - {fileID: 21300000, guid: 0cf9ad0487f17ed45acdf67984d2c7f4, type: 3}
+  - {fileID: 21300000, guid: d8a194f8af4fbb042a06f47850dc24d0, type: 3}
+  - {fileID: 21300000, guid: 17fb5a2e7ed4c3348b6a9c3be7616032, type: 3}
+  - {fileID: 21300000, guid: f655a077b24345c4db39c92d3f2953f4, type: 3}
+  - {fileID: 21300000, guid: 8d207fa725eb8b04c850d753cbce2925, type: 3}
+  - {fileID: 21300000, guid: fffc82a5446cc3448814e7e678fbcfbe, type: 3}
+  - {fileID: 21300000, guid: 60cf2695719a7664695839097d95142c, type: 3}
+  - {fileID: 21300000, guid: cc9dac95865f6d249aae3a743594c24f, type: 3}
+  - {fileID: 21300000, guid: b0af4bc6346eae1468fc48750852908e, type: 3}
+  - {fileID: 21300000, guid: 2391b47e9bcf0524c841bf5c3784b7a2, type: 3}
+  - {fileID: 21300000, guid: 83e90b7673449ff4ab0092e653f3d7af, type: 3}
+  - {fileID: 21300000, guid: 49c3b9711a7fd3f4e83936e8a8f69697, type: 3}
+  - {fileID: 21300000, guid: 7e7111880dc4c5249ae8b56ec38e33ea, type: 3}
+  - {fileID: 21300000, guid: 36121e8648fd2b8498f7b6c4b8b75eb3, type: 3}
+  - {fileID: 21300000, guid: 9ab06d447a0ca6b409fe3c45a3fe8db0, type: 3}
+  - {fileID: 21300000, guid: 9345975812aaf2f4c82849317190c6ad, type: 3}
+  - {fileID: 21300000, guid: a037d7a3c0ee5d24f8e0c06e91ddf37b, type: 3}
+  - {fileID: 21300000, guid: 4b2202eca5791f8419f1d050135ac152, type: 3}
+  - {fileID: 21300000, guid: 528f3cf2e0b109d4b9f62a4d48bff984, type: 3}
+  - {fileID: 21300000, guid: f829a2bded9d06540ab459f94c508f7c, type: 3}
+  - {fileID: 21300000, guid: f8143cf04a4acbe4385c0422776daaf6, type: 3}
+  - {fileID: 21300000, guid: 95f3d394b91a24348aa2f267169c436e, type: 3}
+  - {fileID: 21300000, guid: aec55df7c22bed64485a93f750cdf28b, type: 3}
+  - {fileID: 21300000, guid: 63010585cb8e8fb4a8efea4a0c0b4c5b, type: 3}
+  - {fileID: 21300000, guid: 1c053bf40e67dcc429a87e2c567ea0dc, type: 3}
+  - {fileID: 21300000, guid: a4ea8dcb68d0f1643a23db2602192f4e, type: 3}
+  - {fileID: 21300000, guid: 818c12a2001a3274dbe1559ffb6ad57f, type: 3}
+  - {fileID: 21300000, guid: f6a679faf3c3e57428d6fd9e87cc160b, type: 3}
+  - {fileID: 21300000, guid: b2169d0df47fb4b47a94e20fc029b89f, type: 3}
+  - {fileID: 21300000, guid: 700cb98266f388c44ac62d6770287852, type: 3}
+  - {fileID: 21300000, guid: de32ee13e22a9764eabda3d358987c66, type: 3}
+  - {fileID: 21300000, guid: e70af4f58707acd47a4760ab5bc0baae, type: 3}
+  - {fileID: 21300000, guid: 3e4834b24062dca4faa8a83abc91b947, type: 3}
+  - {fileID: 21300000, guid: 8bb68431a8e3de844b622b002eb0e1ac, type: 3}
+  - {fileID: 21300000, guid: 23c6db92a0c02354c91bd2c0ffd69aa5, type: 3}
+  - {fileID: 21300000, guid: 2b85789d95f77dc4fa58b2a50350d48d, type: 3}
+  - {fileID: 21300000, guid: 20459f9f0d0159b44b535381e2ce03f9, type: 3}
+  - {fileID: 21300000, guid: f7074c4dca2274945aa63433fedf8358, type: 3}
+  - {fileID: 21300000, guid: a8e8ba1ecb6b90d45bb9c065744c8d83, type: 3}
+  - {fileID: 21300000, guid: ef821e6122d34d6489a0f5c4752f68e0, type: 3}
+  - {fileID: 21300000, guid: a9cb4c6650e94714691d18739c42d945, type: 3}
+  - {fileID: 21300000, guid: 0e93de4dbaa6a7e4183db0cc52b6a238, type: 3}
+  - {fileID: 21300000, guid: 4c5113301c4a43e45a9959a7c6daeea9, type: 3}
+  - {fileID: 21300000, guid: ec6085c1d3f175047b8d6dc254917242, type: 3}
+  - {fileID: 21300000, guid: c197e045a26838e45ae639ea232fe4df, type: 3}
+  - {fileID: 21300000, guid: cdfd98f8899286f4c9673d1dbf42d99c, type: 3}
+  - {fileID: 21300000, guid: 296c2138ec7e56a4b865ed0eee02ee21, type: 3}
+  - {fileID: 21300000, guid: c757ac82c9c9c7c4583d2d88a4510cdb, type: 3}
+  - {fileID: 21300000, guid: 42238cbdfbb89b940a461b0f2d911d89, type: 3}
+  - {fileID: 21300000, guid: 434d0278b3470fb4c8149d455ed3f1ea, type: 3}
+  - {fileID: 21300000, guid: 5583e6d7c5ecaec4a803ff7c41e547ee, type: 3}
+  - {fileID: 21300000, guid: 25eb9789dffeef849adb785e30148b0a, type: 3}
+  - {fileID: 21300000, guid: 0cda04b8162dc114ab9718963ebd38af, type: 3}
+  - {fileID: 21300000, guid: d5661187f13d2954d8e4f8682f785bd1, type: 3}
+  clips:
+  - id: dash_ground
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 2cf7e1616431166449d74ff98c8eab53, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 8d146e7e7a57a2941b8d271bf3d60044, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 8808da37035911b4196888761239adb9, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 015e7d0c04c74e54d981b19f113f5e43, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: bf7db5935fb943746bfd01308062dc40, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 5d7e19d04e638d24d8dc6b3f3ed8746f, type: 3}
+      durationSeconds: 0.06
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: dash_air
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 9ae009f69f47b0c42b839f9313bb6e41, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 22b84498f53b482498662f96137316de, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 78d9f1f6dffb19a49977df6516db8e97, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 0fa6cd27c1c83b541b5bd551c36caeac, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 3e60ea7b31c1a1f42a012eb94455802f, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: ae8661112e1ad47418b786ee24b9503c, type: 3}
+      durationSeconds: 0.06
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: wall_grab
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 218607dd85b52b446a4bbaa14f32076f, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: 0.78125, y: 0.65625}
+    - sprite: {fileID: 21300000, guid: 1fd1f0d63ba31ca42bc4c8b608f8c60d, type: 3}
+      durationSeconds: 0.045
+      hasHandAnchor: 1
+      handOffset: {x: 0.625, y: 0.640625}
+    - sprite: {fileID: 21300000, guid: a5d9a67da53e20642b361cd559bf1ab9, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 1
+      handOffset: {x: 0.578125, y: 0.6875}
+    - sprite: {fileID: 21300000, guid: d4f0003c1ff1a4945a6660336dd9c659, type: 3}
+      durationSeconds: 0.06
+      hasHandAnchor: 1
+      handOffset: {x: 0.46875, y: 0.71875}
+    - sprite: {fileID: 21300000, guid: 0a22cd28283557f44a5152831b0da52a, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 1
+      handOffset: {x: 0.46875, y: 0.609375}
+    - sprite: {fileID: 21300000, guid: ded4be38bff15aa4c97f376eb8f2e177, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.5, y: 0.625}
+  - id: wall_hold
+    loop: 1
+    alignmentMode: hand
+    frames:
+    - sprite: {fileID: 21300000, guid: 3d100c0c34472c545bf9e1a43771afb3, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: c2d384186cf2f9a4fa612308b583cc51, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: cd216ad1566358c4f9a4829f9ee2dc20, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: de4f255074f30fe40b398b8417e4b338, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 2bdef4c4083e59a43b42903434b34f62, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 17d67f28e86bfb04390450b3c010a2f2, type: 3}
+      durationSeconds: 0.13
+      hasHandAnchor: 1
+      handOffset: {x: 0, y: 0}
+  - id: wall_climb_up
+    loop: 1
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 881ff9ce5c6a30c42a5be294d629b7f3, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 1
+      handOffset: {x: 0.375, y: 1.03125}
+    - sprite: {fileID: 21300000, guid: dc624e0b79da8f84faa46a636a36336b, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 1
+      handOffset: {x: 0.5, y: 0.921875}
+    - sprite: {fileID: 21300000, guid: 158e42baf8738034c8b215896aa47480, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: 0.5, y: 0.78125}
+    - sprite: {fileID: 21300000, guid: 7b3de14dc5a163d44ae4dc5983636dd6, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 1
+      handOffset: {x: 0.453125, y: 0.796875}
+    - sprite: {fileID: 21300000, guid: 335dd7b73334cfe479b636fc2b6b56e7, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 1
+      handOffset: {x: 0.421875, y: 0.78125}
+    - sprite: {fileID: 21300000, guid: 71bd54290938ae845ba1225e15ec4b4b, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: 0.5, y: 0.9375}
+  - id: wall_climb_down
+    loop: 1
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: cd2c29ec21302a94aa8885d20ca900ff, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.328125, y: 0.921875}
+    - sprite: {fileID: 21300000, guid: 0b4cb3b121726144abb40966193b6e28, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.359375, y: 0.96875}
+    - sprite: {fileID: 21300000, guid: 35c7dc5eac7e7714eb12764bc8a4119c, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.34375, y: 1.0625}
+    - sprite: {fileID: 21300000, guid: a1551b824434f894f930193337e7f98e, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.34375, y: 1.015625}
+    - sprite: {fileID: 21300000, guid: cd475cb73e58ba14bba05a40561dabfe, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.296875, y: 1.09375}
+    - sprite: {fileID: 21300000, guid: 52548c94c0ef76b44a15eb93813b1c35, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.375, y: 0.984375}
+  - id: wall_slide
+    loop: 1
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: d4f3556175645904baa1a73c4c595e98, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.359375, y: 0.9375}
+    - sprite: {fileID: 21300000, guid: e3b184e3784d51846927ed9ff14a3a35, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.359375, y: 0.953125}
+    - sprite: {fileID: 21300000, guid: 65e162b7e0866b644b5a928ac53a617d, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.265625, y: 1.046875}
+    - sprite: {fileID: 21300000, guid: 581ada4aad8623c4ebd7c9fe5f810382, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.203125, y: 1.140625}
+    - sprite: {fileID: 21300000, guid: 9ca65242d3bb75f4b9a964e3097add95, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.25, y: 1.0625}
+    - sprite: {fileID: 21300000, guid: 21e1be9cbb344dc48a018abd8e678411, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 1
+      handOffset: {x: 0.296875, y: 0.921875}
+  - id: wall_kick
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: c05e7a2b9fb46604e9b7288ed2bd6c21, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 1
+      handOffset: {x: 0.375, y: 0.90625}
+    - sprite: {fileID: 21300000, guid: 773cf663ad4f7d24ebd1ee3dd5f07ed4, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: c1a1c49265672b04692d9d03c124e1da, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 86ec4c6c11080ae4397bc8d92b821b09, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 45df930f27a9df3419443bd402f5fa48, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 6750c2abac988644cad4f394bdf1ee91, type: 3}
+      durationSeconds: 0.09
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: hurt_ground
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 40cc31295b09bf3429a76392782d217d, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 1794fd151873a6b41bbdee90dc69738e, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 29eb9be611eed264587bb37125cf7c1c, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a2af8d007ea95e94fadce290b39fdbff, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d80147865446b2646ae7bc7649c96944, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 89ca67f629f78a14c8c295731c5c1662, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: hurt_air
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 95251b8ddcaf3e942a92afa8ee2b955b, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 37e89500a78e13d4ab27915ca8d925ec, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d4b63ee2eaabbc34a86a1427f1f764ce, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 216466529852598469be160484a2151a, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: e8efe1176934dca4bb42f21b1498f639, type: 3}
+      durationSeconds: 0.07
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d61d0a2140c10d849afafec2c434929f, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: knockback_ground
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 2bdbc87ba84fa4040ba12554c22fc661, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 73d050b8bd761364c8eb8c9ac25bf562, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 659e2667f99dd0147a56f62a6c48db19, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 3d71867b3b2082f4480c969585dcaf9a, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 6f6b1e81a93e5f54f9328c95bf94cd6d, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 971c0eef1590ece46b33e6865b6bbf74, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: knockback_air
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 67a901c3db33ed54cadba2c3afb691a0, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 2e26db09b841fa2479941a7b96bb1c44, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: c5d4248cb7a6528419c1fc901e33c5c6, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a4b27c62df5043546adec5411a57806d, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a507392ff1fdff84395d8ad9a4544b88, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 57caaa09b5bc8ce4591ba84d5e85fc9e, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: knockback_land
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 96652a848ab296f4c93334f8e46d589e, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 601b005dfb648394eacb98d55bcd5a97, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d32313c8c444a01428a80cf26f11fcbe, type: 3}
+      durationSeconds: 0.035
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: ccc4c8f08895b1d478ca969105b89cb2, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: e27c83ba94f5f304f959cf719e220a41, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 2843ef09cf5e0754b82e937ae79cc2c9, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: charge_ground
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 3cf955fefcebab940a5a9128fa51cb18, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 10af98f4a3b9adc4b8cafab16eb66124, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 5ec73bd992dbaf548b618a732cd13e18, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 3dbe26dfb332eb74ea21935c7282462f, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.484375, y: 1.84375}
+    - sprite: {fileID: 21300000, guid: e1e5f474ad8125e44b03b81d048caa1b, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.375, y: 1.953125}
+    - sprite: {fileID: 21300000, guid: 00a6996da5309524285e7cacbe4a7a6e, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.53125, y: 1.859375}
+  - id: charge_air
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: f24152a32d5ba25408cb52ed7fa9ca04, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: b854dcaa490f50c40a5861acea5724a7, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 8ebd147e801460149b4e92197e011abb, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.421875, y: 0.65625}
+    - sprite: {fileID: 21300000, guid: cf089633285b98842a31ef8a1cd411aa, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.546875, y: 0.859375}
+    - sprite: {fileID: 21300000, guid: 9a6bd1e9bf144cf48880696fbb4b4028, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.40625, y: 0.796875}
+    - sprite: {fileID: 21300000, guid: f4df84597191c7b40abaaf8fbdfb43e3, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 1
+      handOffset: {x: -0.640625, y: 0.78125}
+  - id: charge_cancel
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: f86c55e9fe3d0054bbb4d5cdfae0916d, type: 3}
+      durationSeconds: 0.045
+      hasHandAnchor: 1
+      handOffset: {x: -0.5, y: 1.875}
+    - sprite: {fileID: 21300000, guid: 02565064635256243bf710d9c12f44e0, type: 3}
+      durationSeconds: 0.045
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: cf6a14446696bf54a87f264a4664c626, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 5ca409063e8e7254f8817cf286bccea0, type: 3}
+      durationSeconds: 0.06
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 189ed36dfdb6af545ad91f18224df1b2, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 4d5d29b9a3d1aa548bafb027aca26214, type: 3}
+      durationSeconds: 0.1
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: heavy_ground
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 6f9da494e2785884e8664dbb3dcdd220, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a09b60f8e8e46bf4ba0e9ef9f4d2ea72, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 35b633e1e17090647b125d54dd290320, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a321a55955e99e842ac1c92364ab18a0, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 865c9b5c0363edc40b04630a7bde7615, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: eb0e9183698dea546bbe911ba89eb6fc, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: heavy_air
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 0cf9ad0487f17ed45acdf67984d2c7f4, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d8a194f8af4fbb042a06f47850dc24d0, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 17fb5a2e7ed4c3348b6a9c3be7616032, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: f655a077b24345c4db39c92d3f2953f4, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: 0.484375, y: 0.484375}
+    - sprite: {fileID: 21300000, guid: 8d207fa725eb8b04c850d753cbce2925, type: 3}
+      durationSeconds: 0.05
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: fffc82a5446cc3448814e7e678fbcfbe, type: 3}
+      durationSeconds: 0.08
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: air_attack_side
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 60cf2695719a7664695839097d95142c, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: cc9dac95865f6d249aae3a743594c24f, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: b0af4bc6346eae1468fc48750852908e, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 2391b47e9bcf0524c841bf5c3784b7a2, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 83e90b7673449ff4ab0092e653f3d7af, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 49c3b9711a7fd3f4e83936e8a8f69697, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: air_attack_up
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 7e7111880dc4c5249ae8b56ec38e33ea, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 36121e8648fd2b8498f7b6c4b8b75eb3, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: 0.453125, y: 0.703125}
+    - sprite: {fileID: 21300000, guid: 9ab06d447a0ca6b409fe3c45a3fe8db0, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: 0.34375, y: 0.84375}
+    - sprite: {fileID: 21300000, guid: 9345975812aaf2f4c82849317190c6ad, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: 0.09375, y: 0.90625}
+    - sprite: {fileID: 21300000, guid: a037d7a3c0ee5d24f8e0c06e91ddf37b, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 4b2202eca5791f8419f1d050135ac152, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: air_attack_down
+    loop: 0
+    alignmentMode: pelvis
+    frames:
+    - sprite: {fileID: 21300000, guid: 528f3cf2e0b109d4b9f62a4d48bff984, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 1
+      handOffset: {x: -0.390625, y: 0.625}
+    - sprite: {fileID: 21300000, guid: f829a2bded9d06540ab459f94c508f7c, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: f8143cf04a4acbe4385c0422776daaf6, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 95f3d394b91a24348aa2f267169c436e, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: aec55df7c22bed64485a93f750cdf28b, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 63010585cb8e8fb4a8efea4a0c0b4c5b, type: 3}
+      durationSeconds: 0.04
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: land_soft
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 1c053bf40e67dcc429a87e2c567ea0dc, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a4ea8dcb68d0f1643a23db2602192f4e, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 818c12a2001a3274dbe1559ffb6ad57f, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: f6a679faf3c3e57428d6fd9e87cc160b, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: b2169d0df47fb4b47a94e20fc029b89f, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 700cb98266f388c44ac62d6770287852, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: land_hard
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: de32ee13e22a9764eabda3d358987c66, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: e70af4f58707acd47a4760ab5bc0baae, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 3e4834b24062dca4faa8a83abc91b947, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 8bb68431a8e3de844b622b002eb0e1ac, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 23c6db92a0c02354c91bd2c0ffd69aa5, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 2b85789d95f77dc4fa58b2a50350d48d, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: land_attack
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 20459f9f0d0159b44b535381e2ce03f9, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: f7074c4dca2274945aa63433fedf8358, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a8e8ba1ecb6b90d45bb9c065744c8d83, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: ef821e6122d34d6489a0f5c4752f68e0, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: a9cb4c6650e94714691d18739c42d945, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 0e93de4dbaa6a7e4183db0cc52b6a238, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: land_dash
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 4c5113301c4a43e45a9959a7c6daeea9, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: ec6085c1d3f175047b8d6dc254917242, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: c197e045a26838e45ae639ea232fe4df, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: cdfd98f8899286f4c9673d1dbf42d99c, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 296c2138ec7e56a4b865ed0eee02ee21, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: c757ac82c9c9c7c4583d2d88a4510cdb, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+  - id: land_wall
+    loop: 0
+    alignmentMode: foot
+    frames:
+    - sprite: {fileID: 21300000, guid: 42238cbdfbb89b940a461b0f2d911d89, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 434d0278b3470fb4c8149d455ed3f1ea, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 5583e6d7c5ecaec4a803ff7c41e547ee, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 25eb9789dffeef849adb785e30148b0a, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: 0cda04b8162dc114ab9718963ebd38af, type: 3}
+      durationSeconds: 0.025
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
+    - sprite: {fileID: 21300000, guid: d5661187f13d2954d8e4f8682f785bd1, type: 3}
+      durationSeconds: 0.03
+      hasHandAnchor: 0
+      handOffset: {x: 0, y: 0}
