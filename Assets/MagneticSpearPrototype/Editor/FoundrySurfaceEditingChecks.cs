@@ -109,8 +109,12 @@ namespace MagneticSpearPrototype.Editor
                 var undoGeometry = FoundrySurfaceReadabilityPass.ReadCurrentGeometry(maps, starts); Build(undoGeometry, true);
                 Undo.FlushUndoRecordObjects(); Undo.CollapseUndoOperations(group);
                 int afterVertices = destination.vertexCount;
+                var sourceBeforeMeshUndo = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts);
                 Trace("before native Undo"); Undo.PerformUndo(); Trace("after native Undo");
                 Test("메시 내용 Undo는 이전 형상과 객체 정체성 복구", destination.vertexCount == beforeVertices && destination.GetInstanceID() == identity);
+                Test("메시 전용 Undo는 지형 소스 캐시를 변경하지 않음", !FoundrySurfaceReadabilityPass.RequiresTopologyRead(sourceBeforeMeshUndo,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), false) &&
+                    !FoundrySurfaceReadabilityPass.ShouldProcessTopology(undoGeometry.topologyHash, undoGeometry.topologyHash, false, false));
                 Undo.PerformRedo(); Trace("after native Redo");
                 Test("메시 내용 Redo는 최신 형상과 객체 정체성 복구", destination.vertexCount == afterVertices && destination.GetInstanceID() == identity && FoundrySurfaceReadabilityPass.CompareGeometry(undoGeometry, filters).passed);
                 // Restore the entire fixture transaction, including Unity's
@@ -149,6 +153,51 @@ namespace MagneticSpearPrototype.Editor
                 Test("메시만 Undo한 경우 저장·Play가 다시 생성하지 않음", !FoundrySurfaceReadabilityPass.ShouldProcessTopology("same", "same", true, false));
                 Test("리로드 첫 검사는 명시적으로 바인딩된 데이터 확인 가능", FoundrySurfaceReadabilityPass.ShouldProcessTopology(null, "loaded", false, true) &&
                     !FoundrySurfaceReadabilityPass.ShouldProcessTopology(null, "undo-only", false, false));
+                Test("씬 리로드 검증은 이전 지형 해시가 같아도 생략하지 않음", FoundrySurfaceReadabilityPass.ShouldProcessTopology("same", "same", false, true));
+
+                var placementGeometry = FoundrySurfaceReadabilityPass.ReadCurrentGeometry(maps, starts);
+                Build(placementGeometry);
+                bool coverageBeforeMove = FoundrySurfaceReadabilityPass.CompareGeometry(placementGeometry, filters).passed;
+                var placementBefore = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts, new[] { filter.transform });
+                var originalPlacement = filter.transform.position;
+                filter.transform.position += Vector3.right * .5f;
+                var placementAfter = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts, new[] { filter.transform });
+                Test("표면 Transform만 바뀌면 같은 타일 해시라도 어긋난 표시 검사", coverageBeforeMove && FoundrySurfaceReadabilityPass.RequiresTopologyRead(placementBefore, placementAfter, false) &&
+                    !FoundrySurfaceReadabilityPass.CompareGeometry(placementGeometry, filters).passed &&
+                    FoundrySurfaceReadabilityPass.ShouldProcessTopology(placementGeometry.topologyHash, placementGeometry.topologyHash, false, false, !placementBefore.SameSurfacePlacement(placementAfter)));
+                filter.transform.position = originalPlacement;
+
+                var cachedSource = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts);
+                var unchangedSource = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts);
+                Test("변경 없는 저장·Play는 전체 타일 읽기 생략", !FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource, unchangedSource, false));
+                Test("아직 타이머가 안 지난 편집·Undo·로드는 경계에서 즉시 처리", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource, unchangedSource, true));
+                Test("캐시 없는 첫 저장·Play는 현재 지형 검증", FoundrySurfaceReadabilityPass.RequiresTopologyRead(null, unchangedSource, false));
+
+                starts[0] = .5f;
+                Test("구역 시작점 배열 제자리 편집도 캐시 무효화", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), false));
+                starts[0] = 0f;
+                grid.transform.position = new Vector3(.5f, 0f, 0f);
+                Test("타일 부모 Transform 변경은 타일 이벤트 없이 감지", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), false));
+                grid.transform.position = Vector3.zero;
+                grid.cellSize = new Vector3(.75f, .5f, 1f);
+                Test("Grid 격자 크기 변경도 전체 지형 검사 필요", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), false));
+                grid.cellSize = new Vector3(.5f, .5f, 1f);
+
+                cachedSource = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts);
+                EditorUtility.SetDirty(normal);
+                Test("콜백 전 직렬화된 Tilemap 변경은 dirty 버전으로 감지", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), false));
+                cachedSource = new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts);
+                bool tileNotification = false;
+                void OnFixtureTileChanged(Tilemap map, Tilemap.SyncTile[] changes) { if (map == normal) tileNotification = true; }
+                Tilemap.tilemapTileChanged += OnFixtureTileChanged;
+                try { normal.SetTile(new Vector3Int(1, 0, 0), null); }
+                finally { Tilemap.tilemapTileChanged -= OnFixtureTileChanged; }
+                Test("범위 안 타일 삭제 직후에도 이벤트 또는 소스 버전으로 갱신", FoundrySurfaceReadabilityPass.RequiresTopologyRead(cachedSource,
+                    new FoundrySurfaceReadabilityPass.SourceSnapshot(maps, starts), tileNotification));
             }
             catch (Exception exception) { failures.Add(exception.ToString()); }
             finally

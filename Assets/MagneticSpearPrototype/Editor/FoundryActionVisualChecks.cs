@@ -36,7 +36,7 @@ namespace MagneticSpearPrototype.Editor
                 captures = Captures.ToArray(), captureFacts = CaptureFacts.ToArray(), report = Report };
         }
 
-        [CliCommand("foundry_action_visual_checks", "In fresh live Play, test and capture a real throw, automatic approach, brake, ready pose and production attack. Restore runtime state; never save the map.")]
+        [CliCommand("foundry_action_visual_checks", "In fresh live Play, capture a real throw, automatic approach, free arrival vault and production attack. Restore runtime state; never save the map.")]
         public static object Run()
         {
             if (running) throw new InvalidOperationException("Action visual checks are already running.");
@@ -127,43 +127,44 @@ namespace MagneticSpearPrototype.Editor
             Require(player.CurrentVisualPose == FoundryPlayerVisualPose.Throw, "Actual throw did not display its release pose.");
             Require(!spear.VisualAimGuideVisible, "Held-weapon preview must disappear on release.");
             Pass("Actual release pose; no duplicate held preview after throwing.");
-            capture = CapturePose(player, "throw", FoundryPlayerVisualPose.Throw, 0.06f);
+            capture = CapturePose(player, "throw", FoundryPlayerVisualPose.Throw, 0f);
             while (capture.MoveNext()) yield return capture.Current;
 
             double deadline = EditorApplication.timeSinceStartup + 1.5;
             while (spear.State == SpearState.Flying && EditorApplication.timeSinceStartup < deadline) yield return null;
             Require(spear.State == SpearState.Anchored && traversal.IsAutoApproaching, "Real flight failed to start automatic approach.");
+            var attachedPoint = spear.AnchorPosition;
             while (player.CurrentVisualPose != FoundryPlayerVisualPose.Approach &&
                    traversal.IsAutoApproaching && EditorApplication.timeSinceStartup < deadline) yield return null;
             Require(player.CurrentVisualPose == FoundryPlayerVisualPose.Approach, "Actual automatic movement did not show its approach pose.");
+            Require(spear.UsesSuppliedSpearSprite, "Projectile must use the supplied spear image.");
             Require(spear.VisualTipAlignmentError < 0.015f, "Visible spear tip is not at the real contact point.");
             Require(!player.VisualAimGuideVisible && player.VisualTetherWidth > 0f && player.VisualTetherWidth <= 0.07f,
                 "Live tether should be visible and thin, with no held preview.");
             Pass("Actual approach pose; live thin tether; anchored tip error=" + spear.VisualTipAlignmentError.ToString("F5") + "m.");
-            capture = CapturePose(player, "approach", FoundryPlayerVisualPose.Approach, 0.06f);
+            capture = CapturePose(player, "approach", FoundryPlayerVisualPose.Approach, 0f);
             while (capture.MoveNext()) yield return capture.Current;
+            // Sprite selection happens in LateUpdate. Check the rendered frame,
+            // after CapturePose's end-of-frame yield, rather than the earlier
+            // Update in which physics first switched the logical approach pose.
+            Require(player.UsesReviewedSprite && player.ReviewedAnimation == "magnetic_travel" &&
+                !player.ReviewedSpriteContainsSpear, "Automatic movement must use existing airborne sprite art without a duplicate spear.");
 
-            phase = "physical arrival brake";
+            phase = "physical arrival vault";
             deadline = EditorApplication.timeSinceStartup + 2.0;
-            while (traversal.IsAutoApproaching && EditorApplication.timeSinceStartup < deadline) yield return null;
+            while (traversal.IsAutoApproaching && EditorApplication.timeSinceStartup < deadline)
+                yield return new WaitForFixedUpdate();
+            Require(!traversal.HasRope && spear.State != SpearState.Anchored && player.Velocity.y > 5f,
+                "Arrival stopped at the spear instead of recalling into an upward vault.");
+            float arrivalGap = Vector2.Distance(player.CorePosition, attachedPoint);
+            Require(arrivalGap > 3.4f, "The spear tail can still overlap the body on arrival.");
             yield return null;
-            Require(traversal.IsActionReady && player.CurrentVisualPose == FoundryPlayerVisualPose.Brake,
-                "Physical arrival did not show the brief braking pose.");
-            Require(spear.VisualTipAlignmentError < 0.015f, "Spear tip lost contact alignment after approach.");
-            Pass("Physical arrival shows a tucked braking silhouette; tip remains at contact.");
-            capture = CapturePose(player, "brake", FoundryPlayerVisualPose.Brake, 0.06f);
+            Require(player.CurrentVisualPose == FoundryPlayerVisualPose.Rise && player.VisualTetherWidth == 0f,
+                "Arrival retained a hanging/ready pose or visible tether.");
+            Pass($"Arrival at {arrivalGap:F2}m recalls immediately and rises with no hanging pose or tether line.");
+            capture = CapturePose(player, "arrival-vault", FoundryPlayerVisualPose.Rise, 0f);
             while (capture.MoveNext()) yield return capture.Current;
-
-            phase = "follow-up ready";
-            deadline = EditorApplication.timeSinceStartup + 0.5;
-            while (player.CurrentVisualPose != FoundryPlayerVisualPose.Ready && EditorApplication.timeSinceStartup < deadline)
-                yield return null;
-            Require(player.CurrentVisualPose == FoundryPlayerVisualPose.Ready, "Braking pose did not transition to ready.");
-            Pass("Brake transitions to the follow-up ready pose without changing traversal settings.");
-            // Ready is intentionally a short real follow-up window: do not
-            // lengthen gameplay suspension just to stage a screenshot.
-            capture = CapturePose(player, "ready", FoundryPlayerVisualPose.Ready, 0.025f);
-            while (capture.MoveNext()) yield return capture.Current;
+            Require(player.UsesReviewedSprite, "Arrival recall must retain character sprite art through the upward exit.");
 
             phase = "production attack";
             var settings = player.CombatSettings;
@@ -173,7 +174,7 @@ namespace MagneticSpearPrototype.Editor
             yield return null;
             Require(player.CurrentVisualPose == FoundryPlayerVisualPose.Attack, "Production attack did not drive an attack pose.");
             Pass("Production attack method drives a strike pose; no forced visual-state injection.");
-            capture = CapturePose(player, "attack", FoundryPlayerVisualPose.Attack, 0.07f);
+            capture = CapturePose(player, "attack", FoundryPlayerVisualPose.Attack, 0f);
             while (capture.MoveNext()) yield return capture.Current;
             yield return null;
             Require(capsule.size == originalCapsuleSize && capsule.offset == originalCapsuleOffset,
@@ -203,7 +204,7 @@ namespace MagneticSpearPrototype.Editor
                 File.WriteAllBytes(path, frame.EncodeToPNG());
                 Require(File.Exists(path) && new FileInfo(path).Length > 0, "PNG write failed: " + name);
                 Captures.Add(path);
-                CaptureFacts.Add($"{name}: actualPose={player.CurrentVisualPose}; frame={Time.frameCount}; size={frame.width}x{frame.height}; complete={path}");
+                CaptureFacts.Add($"{name}: actualPose={player.CurrentVisualPose}; sprite={player.ReviewedSpriteFrame}; clip={player.ReviewedAnimation}; suppliedSpear={player.Spear.UsesSuppliedSpearSprite}; frame={Time.frameCount}; size={frame.width}x{frame.height}; complete={path}");
                 WriteReport();
             }
             finally

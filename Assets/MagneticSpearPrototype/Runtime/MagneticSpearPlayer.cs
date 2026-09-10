@@ -182,6 +182,7 @@ namespace MagneticSpearPrototype
                 ClearBufferedThrow();
                 IsPulling = false;
                 pullLockedUntilRelease = true;
+                if (traversal != null && traversal.IsActionReady) traversal.ReleaseTether();
                 spear?.BeginReturn();
             }
             else if (ThrowPressed() && spear != null)
@@ -355,10 +356,12 @@ namespace MagneticSpearPrototype
         public void NotifyTetherArrival()
         {
             RestoreAerialActions();
-            arrivalTimer = MovementSettings.ArrivalChoiceWindow;
+            arrivalTimer = MovementSettings.ArrivalChoiceWindow +
+                (traversal != null && traversal.IsActionReady
+                    ? Mathf.Max(0f, MagneticActionAssistProfile.Current.ArrivalPauseDuration) : 0f);
             pullLockedUntilRelease = true;
             IsPulling = false;
-            visualBrakeTimer = 0.24f;
+            visualBrakeTimer = traversal != null && traversal.IsActionReady ? 0f : 0.24f;
         }
 
         public void DebugQueueJump() => jumpBufferTimer = MovementSettings.JumpBufferTime;
@@ -455,7 +458,7 @@ namespace MagneticSpearPrototype
             }
 
             var settings = MovementSettings;
-            if (traversal != null && traversal.HasRope) traversal.ReleaseTether();
+            if (traversal != null && (traversal.HasRope || traversal.IsActionReady)) traversal.ReleaseTether();
             traversal?.ReleaseWallHold();
             dashTimer = settings.DashDuration;
             dashCooldown = settings.DashCooldown;
@@ -484,6 +487,7 @@ namespace MagneticSpearPrototype
 
         private void QueueThrow()
         {
+            if (traversal != null && traversal.IsActionReady) traversal.ReleaseTether();
             NotifyReviewedChargeCancel();
             chargingAttack = false;
             chargeTimer = 0f;
@@ -548,6 +552,18 @@ namespace MagneticSpearPrototype
 
         private void ProcessAttackInput(bool attackDown, bool attackHeld, bool attackUp)
         {
+            // Inputs made while the spear is away cannot start a strike or
+            // remain queued for the moment it returns to the hand.
+            if (spear == null || spear.State != SpearState.Held)
+            {
+                chargingAttack = false;
+                chargeTimer = 0f;
+                ClearBufferedAttack();
+                queuedCatchAttack = false;
+                visualAttackTimer = 0f;
+                return;
+            }
+
             if (chargingAttack && attackHeld)
             {
                 chargeTimer += Time.deltaTime;
@@ -601,18 +617,34 @@ namespace MagneticSpearPrototype
                 }
             }
 
-            if (chargingAttack && spear != null && spear.State != SpearState.Held)
-            {
-                NotifyReviewedChargeCancel();
-                chargingAttack = false;
-                chargeTimer = 0f;
-            }
         }
 
         private void TryConsumeAttackBuffer()
         {
-            if (!attackBuffered || spear == null)
+            if (!attackBuffered)
             {
+                return;
+            }
+            if (spear == null || spear.State != SpearState.Held)
+            {
+                ClearBufferedAttack();
+                queuedCatchAttack = false;
+                return;
+            }
+
+            // A nearby spear can finish its automatic return before the next click.
+            // Preserve the arrival strike through that catch so its reach does not shrink.
+            bool arrivalStrike = (traversal != null && traversal.IsActionReady) ||
+                                 (!grounded && arrivalTimer > 0f);
+            if (arrivalStrike)
+            {
+                if (attackCooldown > 0f) return;
+                PerformAttack(CombatSettings.MagneticDamage, DamageKind.MagneticStrike,
+                    CombatSettings.MagneticRadius, CombatSettings.MagneticHitStop);
+                if (traversal != null && traversal.IsActionReady) traversal.ReleaseTether();
+                arrivalTimer = 0f;
+                attackCooldown = CombatSettings.MagneticCooldown;
+                ClearBufferedAttack();
                 return;
             }
 
@@ -641,25 +673,6 @@ namespace MagneticSpearPrototype
                 return;
             }
 
-            if (HasMagneticMomentum || spear.State == SpearState.Anchored)
-            {
-                if (attackCooldown > 0f)
-                {
-                    return;
-                }
-
-                PerformAttack(CombatSettings.MagneticDamage, DamageKind.MagneticStrike,
-                    CombatSettings.MagneticRadius, CombatSettings.MagneticHitStop);
-                attackCooldown = CombatSettings.MagneticCooldown;
-                ClearBufferedAttack();
-                return;
-            }
-
-            if (spear.State == SpearState.Returning)
-            {
-                queuedCatchAttack = true;
-                ClearBufferedAttack();
-            }
         }
 
         private void ClearBufferedAttack()
@@ -672,6 +685,8 @@ namespace MagneticSpearPrototype
 
         private void PerformAttack(float damage, DamageKind kind, float radius, float hitStop)
         {
+            // Guard the actual damage/animation/jump reset as well as input.
+            if (spear == null || spear.State != SpearState.Held) return;
             if (attackCooldown > 0f && kind is DamageKind.Melee or DamageKind.ChargedMelee)
             {
                 return;
@@ -799,7 +814,7 @@ namespace MagneticSpearPrototype
                 return;
             }
 
-            magneticLine.enabled = spear.State == SpearState.Anchored;
+            magneticLine.enabled = HasTraversalTether;
             if (!magneticLine.enabled)
             {
                 return;

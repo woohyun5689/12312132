@@ -37,6 +37,7 @@ namespace MagneticSpearPrototype
         {
             visualThrowTimer = VisualThrowDuration;
             visualActionDirection = direction.sqrMagnitude > 0.001f ? direction.normalized : aimDirection;
+            SelectReviewedThrow(visualActionDirection);
         }
 
         private void ResetActionVisuals()
@@ -104,8 +105,6 @@ namespace MagneticSpearPrototype
             if (traversal != null && traversal.IsAutoApproaching) return FoundryPlayerVisualPose.Approach;
             if (visualBrakeTimer > 0f && HasTraversalTether && Velocity.magnitude < 5f)
                 return FoundryPlayerVisualPose.Brake;
-            if (traversal != null && traversal.IsActionReady && Velocity.magnitude < 3f)
-                return FoundryPlayerVisualPose.Ready;
             if (chargingAttack) return FoundryPlayerVisualPose.Windup;
             if (traversal != null && traversal.IsWallClinging)
                 return traversal.IsWallClimbing && Mathf.Abs(Velocity.y) > 0.08f

@@ -49,14 +49,55 @@ namespace MagneticSpearPrototype.Editor
             public bool passed => missingFaces == 0 && obsoleteFaces == 0 && wrongKinds == 0 && duplicateFaces == 0 && malformedFaces == 0;
         }
         private sealed class Pending { public FoundryStageController stage; public double due; public bool tileEvent, verifyAfterLoad; }
+        // These inputs are cheap to read even on a large map. Tile notifications
+        // drive normal editing; the dirty version also catches a write followed
+        // immediately by Save/Play before Unity delivers its tile callback.
+        internal sealed class SourceSnapshot
+        {
+            internal readonly Tilemap[] maps;
+            internal readonly float[] roomStarts;
+            internal readonly Transform[] surfaceTransforms;
+            private readonly int[] versions;
+            private readonly BoundsInt[] bounds;
+            private readonly Matrix4x4[] transforms;
+            private readonly Matrix4x4[] surfaceFrames;
+            private readonly Vector3[] cellFrames;
+
+            internal SourceSnapshot(Tilemap[] sourceMaps, float[] starts, Transform[] presentations = null)
+            {
+                maps = (Tilemap[])sourceMaps.Clone();
+                roomStarts = starts == null ? null : (float[])starts.Clone();
+                surfaceTransforms = presentations == null ? Array.Empty<Transform>() : (Transform[])presentations.Clone();
+                surfaceFrames = surfaceTransforms.Select(t => t.localToWorldMatrix).ToArray();
+                versions = maps.Select(EditorUtility.GetDirtyCount).ToArray();
+                bounds = maps.Select(m => m.cellBounds).ToArray();
+                transforms = maps.Select(m => m.transform.localToWorldMatrix).ToArray();
+                cellFrames = maps.SelectMany(m => new[] { m.CellToWorld(Vector3Int.zero),
+                    m.CellToWorld(Vector3Int.right), m.CellToWorld(Vector3Int.up) }).ToArray();
+            }
+
+            internal bool Matches(SourceSnapshot other) => other != null &&
+                maps.SequenceEqual(other.maps) && versions.SequenceEqual(other.versions) && bounds.SequenceEqual(other.bounds) &&
+                transforms.SequenceEqual(other.transforms) && cellFrames.SequenceEqual(other.cellFrames) &&
+                (roomStarts == null ? other.roomStarts == null : other.roomStarts != null && roomStarts.SequenceEqual(other.roomStarts)) && SameSurfacePlacement(other);
+
+            // Deliberately excludes Mesh contents and Mesh dirty versions: Undo
+            // of a manual regeneration must remain available to the author.
+            internal bool SameSurfacePlacement(SourceSnapshot other) => other != null &&
+                surfaceTransforms.SequenceEqual(other.surfaceTransforms) && surfaceFrames.SequenceEqual(other.surfaceFrames);
+        }
         private static readonly Dictionary<int, Pending> pending = new();
         private static readonly Dictionary<int, string> observedTileHashes = new();
+        private static readonly Dictionary<int, SourceSnapshot> observedSources = new();
+        private static readonly HashSet<int> invalidatedSources = new();
+        private static int automaticGeometryReads, unchangedBoundarySkips;
         private static bool rebuilding;
 
         static FoundrySurfaceReadabilityPass()
         {
             Tilemap.tilemapTileChanged += OnTilesChanged;
             Undo.undoRedoPerformed += OnUndoRedo;
+            Undo.postprocessModifications += OnSourceModified;
             EditorApplication.update += Tick;
             EditorSceneManager.sceneSaving += BeforeSceneSave;
             EditorSceneManager.sceneOpened += (scene, mode) => QueueLoadedScenes();
@@ -183,6 +224,8 @@ namespace MagneticSpearPrototype.Editor
                 settings.Configure(renderers, previous);
                 settings.RecordEditorBuild(geometry.topologyHash, geometry.FaceCount);
                 observedTileHashes[stage.GetInstanceID()] = geometry.topologyHash;
+                observedSources[stage.GetInstanceID()] = new SourceSnapshot(maps, stage.routeRoomStartXs, filters.Select(f => f.transform).ToArray());
+                invalidatedSources.Remove(stage.GetInstanceID());
                 pending.Remove(stage.GetInstanceID());
                 if (recordUndo && createdRoot) Undo.RegisterCreatedObjectUndo(root.gameObject, "표면 구분 표시 추가");
                 EditorUtility.SetDirty(settings);
@@ -371,7 +414,9 @@ namespace MagneticSpearPrototype.Editor
 
         private static void OnTilesChanged(Tilemap map, Tilemap.SyncTile[] changes)
         {
-            if (rebuilding || EditorApplication.isPlayingOrWillChangePlaymode || !map ||
+            // Keep the last edit notification even if Play was already clicked;
+            // the ExitingEditMode boundary still has to flush that edit.
+            if (rebuilding || EditorApplication.isPlaying || !map ||
                 (map.name != "01_Steel_NoStick" && map.name != "02_Cyan_Stickable") || EditorSceneManager.IsPreviewScene(map.gameObject.scene)) return;
             var stage = map.GetComponentInParent<FoundryStageController>();
             Queue(stage, true);
@@ -382,13 +427,42 @@ namespace MagneticSpearPrototype.Editor
             foreach (var settings in Object.FindObjectsByType<FoundrySurfaceReadability>(FindObjectsSortMode.None))
                 if (!EditorSceneManager.IsPreviewScene(settings.gameObject.scene)) Queue(settings.GetComponentInParent<FoundryStageController>(), false);
         }
+        private static UndoPropertyModification[] OnSourceModified(UndoPropertyModification[] modifications)
+        {
+            if (rebuilding || EditorApplication.isPlayingOrWillChangePlaymode) return modifications;
+            foreach (var modification in modifications)
+            {
+                var value = modification.currentValue;
+                if (value == null || !value.target) continue;
+                if (value.target is FoundryStageController stage && value.propertyPath.StartsWith("routeRoomStartXs", StringComparison.Ordinal))
+                    Queue(stage, false);
+                else if (value.target is FoundrySurfaceReadability settings && value.propertyPath == nameof(FoundrySurfaceReadability.AutoRebuildInEditor))
+                    Queue(settings.GetComponentInParent<FoundryStageController>(), false, settings.AutoRebuildInEditor);
+                else if (value.target is Transform || value.target is Grid || value.target is Tilemap)
+                {
+                    var component = (Component)value.target;
+                    foreach (var observed in observedSources.Values)
+                        if (observed.maps.Any(map => map && (map.transform == component.transform || map.transform.IsChildOf(component.transform))) ||
+                            observed.surfaceTransforms.Any(t => t && (t == component.transform || t.IsChildOf(component.transform))))
+                        {
+                            var map = observed.maps.FirstOrDefault(m => m);
+                            if (map) Queue(map.GetComponentInParent<FoundryStageController>(), false);
+                        }
+                }
+            }
+            return modifications;
+        }
         private static void Queue(FoundryStageController stage, bool tileEvent, bool verifyAfterLoad = false)
         {
             if (!stage || !stage.gameObject.scene.path.EndsWith("/IronFoundry.unity")) return;
             var root = stage.transform.Find(RootName); var settings = root ? root.GetComponent<FoundrySurfaceReadability>() : null;
             // Existing scenes opt in only after the explicit first migration/rebuild.
-            if (!settings || !settings.AutoRebuildInEditor || !settings.EditorRebuildBound) return;
+            if (!settings || !settings.EditorRebuildBound) return;
             int id = stage.GetInstanceID();
+            // Remember edits while automatic rebuilding is disabled. Re-enabling
+            // must not reuse a clean cache just because the tile bounds match.
+            invalidatedSources.Add(id);
+            if (!settings.AutoRebuildInEditor) return;
             if (!pending.TryGetValue(id, out var item)) pending[id] = item = new Pending { stage = stage };
             item.due = EditorApplication.timeSinceStartup + .7; item.tileEvent |= tileEvent; item.verifyAfterLoad |= verifyAfterLoad;
         }
@@ -401,27 +475,71 @@ namespace MagneticSpearPrototype.Editor
             ProcessPending(item);
         }
         // Shared by the delayed callback and synchronous save/play boundaries.
-        private static void ProcessPending(Pending item)
+        private static void ProcessPending(Pending item, bool boundary = false)
         {
-            int id = item.stage.GetInstanceID(); pending.Remove(id);
+            int id = item.stage.GetInstanceID(); bool hadPending = pending.Remove(id) || invalidatedSources.Contains(id);
             var root = item.stage.transform.Find(RootName); var settings = root ? root.GetComponent<FoundrySurfaceReadability>() : null;
             if (!settings || !settings.AutoRebuildInEditor || !settings.EditorRebuildBound) return;
             try
             {
-                var geometry = ReadCurrentGeometry(ReadMaps(item.stage), item.stage.routeRoomStartXs);
+                var filters = root.GetComponentsInChildren<MeshFilter>(true);
+                var source = new SourceSnapshot(ReadMaps(item.stage), item.stage.routeRoomStartXs, filters.Select(f => f.transform).ToArray());
+                observedSources.TryGetValue(id, out var observed);
+                if (boundary && !RequiresTopologyRead(observed, source, hadPending))
+                {
+                    unchangedBoundarySkips++;
+                    return;
+                }
+                // Missing snapshots require verification, including Play pressed
+                // before the initial delayed scene-load callback has run.
+                item.verifyAfterLoad |= observed == null;
+                automaticGeometryReads++;
+                var geometry = ReadCurrentGeometry(source.maps, source.roomStarts);
                 // Undo of the manual regenerate command must remain an Undo: only
                 // rederive after an actual topology change, without touching Redo.
                 observedTileHashes.TryGetValue(id, out string previous);
-                if (!ShouldProcessTopology(previous, geometry.topologyHash, item.tileEvent, item.verifyAfterLoad)) return;
-                observedTileHashes[id] = geometry.topologyHash;
-                if (geometry.topologyHash == settings.BuiltTopologyHash && CompareGeometry(geometry, root.GetComponentsInChildren<MeshFilter>(true)).passed) return;
+                if (!ShouldProcessTopology(previous, geometry.topologyHash, item.tileEvent, item.verifyAfterLoad,
+                    observed != null && !observed.SameSurfacePlacement(source)))
+                {
+                    observedSources[id] = source;
+                    invalidatedSources.Remove(id);
+                    return;
+                }
+                if (geometry.topologyHash == settings.BuiltTopologyHash && CompareGeometry(geometry, filters).passed)
+                {
+                    observedTileHashes[id] = geometry.topologyHash;
+                    observedSources[id] = source;
+                    invalidatedSources.Remove(id);
+                    return;
+                }
                 RebuildStage(item.stage, false, geometry);
             }
-            catch (Exception exception) { Debug.LogWarning("표면 자동 갱신을 중단했습니다. 현재 타일은 보존됩니다. 수동 다시 생성으로 확인하세요.\n" + exception.Message, settings); }
+            catch (Exception exception)
+            {
+                // A failed validation/rebuild must be retried at the next
+                // boundary, even when a tile callback is no longer pending.
+                observedSources.Remove(id);
+                Debug.LogWarning("표면 자동 갱신을 중단했습니다. 현재 타일은 보존됩니다. 수동 다시 생성으로 확인하세요.\n" + exception.Message, settings);
+            }
         }
+        internal static bool RequiresTopologyRead(SourceSnapshot observed, SourceSnapshot current, bool hasPending) =>
+            hasPending || observed == null || !observed.Matches(current);
         /// <summary>Pure guard: a Mesh-only Undo never masquerades as a new tile edit.</summary>
-        public static bool ShouldProcessTopology(string previouslyObserved, string current, bool tileEvent, bool verifyAfterLoad) =>
-            !string.IsNullOrEmpty(previouslyObserved) ? previouslyObserved != current : tileEvent || verifyAfterLoad;
+        public static bool ShouldProcessTopology(string previouslyObserved, string current, bool tileEvent, bool verifyAfterLoad, bool placementChanged = false) =>
+            verifyAfterLoad || placementChanged || (!string.IsNullOrEmpty(previouslyObserved) ? previouslyObserved != current : tileEvent);
+
+        [CliCommand("foundry_surface_startup_cache_status", "Read-only surface startup cache counters. Does not read tile contents or change scenes/assets.")]
+        public static object StartupCacheStatus() => new { automaticGeometryReads, unchangedBoundarySkips,
+            verifiedStages = observedSources.Count, pendingStages = pending.Count, invalidatedStages = invalidatedSources.Count };
+
+        private static void FlushAtBoundary(FoundryStageController stage)
+        {
+            int id = stage.GetInstanceID();
+            // Preserve the queued reason and flush it even before its debounce
+            // time. Clean stages need only a source snapshot comparison.
+            if (!pending.TryGetValue(id, out var item)) item = new Pending { stage = stage, tileEvent = true };
+            ProcessPending(item, true);
+        }
 
         private static FoundrySurfaceReadability[] BoundSettings() => Object.FindObjectsByType<FoundrySurfaceReadability>(FindObjectsSortMode.None)
             .Where(s => s.EditorRebuildBound && !EditorUtility.IsPersistent(s) && !EditorSceneManager.IsPreviewScene(s.gameObject.scene) &&
@@ -429,7 +547,16 @@ namespace MagneticSpearPrototype.Editor
         private static void QueueLoadedScenes()
         {
             if (rebuilding || EditorApplication.isPlayingOrWillChangePlaymode) return;
-            foreach (var settings in BoundSettings()) Queue(settings.GetComponentInParent<FoundryStageController>(), false, true);
+            var settingsInScenes = BoundSettings();
+            var liveIds = new HashSet<int>(settingsInScenes.Select(s => s.GetComponentInParent<FoundryStageController>()).Where(s => s).Select(s => s.GetInstanceID()));
+            foreach (int id in observedSources.Keys.Where(id => !liveIds.Contains(id)).ToArray())
+            {
+                observedSources.Remove(id);
+                observedTileHashes.Remove(id);
+            }
+            foreach (int id in pending.Keys.Where(id => !liveIds.Contains(id)).ToArray()) pending.Remove(id);
+            invalidatedSources.RemoveWhere(id => !liveIds.Contains(id));
+            foreach (var settings in settingsInScenes) Queue(settings.GetComponentInParent<FoundryStageController>(), false, true);
         }
         private static void BeforeSceneSave(UnityEngine.SceneManagement.Scene scene, string path)
         {
@@ -438,9 +565,7 @@ namespace MagneticSpearPrototype.Editor
             {
                 var stage = settings.GetComponentInParent<FoundryStageController>();
                 if (!stage) continue;
-                // Read current topology even if the tile notification is still
-                // waiting for an editor update; do not rely only on the timer.
-                if (settings.AutoRebuildInEditor) ProcessPending(new Pending { stage = stage, tileEvent = true });
+                if (settings.AutoRebuildInEditor) FlushAtBoundary(stage);
                 // Save only owned derived mesh assets, not unrelated dirty assets.
                 // Automatic regeneration being off does not prevent an explicit
                 // manual regeneration from being saved by the user's Ctrl+S.
@@ -453,12 +578,15 @@ namespace MagneticSpearPrototype.Editor
         }
         private static void BeforePlay(PlayModeStateChange state)
         {
+            // Scene reload can replace native objects without resetting statics
+            // when domain reload is disabled. Warm the new edit scene once.
+            if (state == PlayModeStateChange.EnteredEditMode) { QueueLoadedScenes(); return; }
             if (state != PlayModeStateChange.ExitingEditMode || rebuilding) return;
             foreach (var settings in BoundSettings())
             {
                 if (!settings.AutoRebuildInEditor) continue;
                 var stage = settings.GetComponentInParent<FoundryStageController>();
-                if (stage) ProcessPending(new Pending { stage = stage, tileEvent = true });
+                if (stage) FlushAtBoundary(stage);
             }
         }
         private static void EnsureFolder(string path)

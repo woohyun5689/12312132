@@ -35,16 +35,17 @@ namespace MagneticSpearPrototype
         [Range(0f, .49f), InspectorName("거리 보정 영향")]
         public float DistancePreferenceWeight = .35f;
 
-        [Header("부착 이후 · 자동 접근과 정지")]
+        [Header("부착 이후 · 자동 접근과 다음 액션")]
         [InspectorName("창 부착 시 자동 접근")] public bool AutoApproach = true;
         [Range(1.4f, 5f), InspectorName("도착 시 남길 간격 (m)")]
         [Tooltip("벽·천장 부착점과 캐릭터 중심 사이에 남기는 거리입니다. 적은 실제 공격 범위에 맞춰 간격을 줄이며, 큰 적의 몸체에 닿으면 안전한 표면에서 멈춥니다.")]
-        public float ArrivalDistance = 2.6f;
+        public float ArrivalDistance = 3.8f;
         [Range(5f, 28f), InspectorName("자동 접근 최고 속도 (m/s)")]
         public float ApproachSpeed = 22f;
         [Range(10f, 160f), InspectorName("접근 가속·제동 강도")]
         public float ApproachAcceleration = 95f;
-        [Range(0f, .5f), InspectorName("도착 후 다음 입력 여유 (초)")]
+        [Range(0f, .5f), InspectorName("도착 후 연계 입력 여유 (초)")]
+        [Tooltip("도착 즉시 창을 회수하고 이동을 이어갑니다. 이 시간 동안 점프·대시·공격을 연계할 수 있으며, 캐릭터를 공중에 정지시키지 않습니다.")]
         public float ArrivalPauseDuration = .24f;
     }
 }

@@ -180,7 +180,6 @@ namespace MagneticSpearPrototype
 
         private void ApplyPreviewVisibility()
         {
-            var visible = !Application.isPlaying;
             foreach (var playerSpawn in Spawns.Where(spawn =>
                          spawn != null && spawn.Kind == PrototypeSpawnKind.Player))
             {
@@ -190,10 +189,10 @@ namespace MagneticSpearPrototype
                     continue;
                 }
 
-                foreach (var renderer in previewRoot.GetComponentsInChildren<SpriteRenderer>(true))
-                {
-                    renderer.enabled = visible;
-                }
+                // The old geometric character is no longer the player artwork.
+                // Retain the spawn and its gameplay components, hiding only this
+                // legacy editor preview in both Edit and Play modes.
+                previewRoot.gameObject.SetActive(false);
             }
         }
 

@@ -56,6 +56,8 @@ namespace MagneticSpearPrototype
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRuntimeStageSettings()
         {
+            Instance = null;
+            PresentationTexture = null;
             activeOutputAspect = TargetAspect;
         }
 

@@ -75,6 +75,8 @@ CLI와 Pipeline은 아직 실험 단계이므로 `Packages/manifest.json`과 `Pa
 
 게임패드는 점프(A), 공격(X), 대시(RB), 가속(LT 버튼 계열), 귀환(Y)의 보조 입력이 들어 있지만, 마우스 조준/트리거 축 차이 때문에 현재 검증 기준은 키보드·마우스입니다.
 
+자동 접근은 지형의 부착점 3.8m 앞에서 줄을 해제하고 창을 즉시 회수합니다. 위쪽 지형으로 접근하면 짧게 전진·상승하며 일반 공중 이동으로 이어지고, 창 끝에서 정지하지 않습니다. 도착 후 0.24초는 점프·대시·공격을 이어 갈 수 있는 입력 여유이며 이동을 멈추지 않습니다. 공중 점프와 대시는 도착 시 다시 채워지고, 적에게 접근할 때는 실제 자기장 공격 사거리를 유지합니다. 자동 접근을 끈 수동 투척은 기존 Q 당기기와 스윙을 유지합니다.
+
 ## 직접 맵 제작하기
 
 `Tools > 자기창 > 맵 제작 도우미`를 열면 초보자용 **쉬운 제작**에서 시작합니다. **1. 기능 고르기 → 2. 위치·내용 바꾸기 → 3. 확인하고 적용** 순서로 진행하세요. **시작·안내 / 적·목표 / 장치**에서 설명 카드를 고르고 배치판을 클릭하면 기능이 준비됩니다. 기본은 한 번 배치이며 여러 개를 놓을 때 **같은 기능 여러 개 놓기**를 켭니다.
@@ -136,3 +138,11 @@ CLI와 Pipeline은 아직 실험 단계이므로 `Packages/manifest.json`과 `Pa
 - `RoadVisualTilemap`을 자동 선택하는 open 명령과 source pixel provenance/idempotence 검증
 
 상세 사용법은 `Assets/MagneticSpearPrototype/Art/ImportedBackgrounds/Tiles/CompactRoadTiles/README.md`에 정리했습니다. 기존 `PixelRoadTiles` pipeline과 산출물은 수정하지 않습니다.
+
+## Play 시작 최적화
+
+Editor의 Enter Play Mode Options는 `DisableDomainReload`만 사용합니다. 씬은 매번 다시 로드하며, 게임 진행·플레이어·카메라는 처음 상태에서 시작합니다. 새 런타임 정적 상태나 이벤트를 추가할 때는 `RuntimeInitializeOnLoadMethod(SubsystemRegistration)`에서 초기화하고 반복 Play를 확인해야 합니다. 스크립트를 수정한 뒤 컴파일하는 과정은 계속 필요합니다.
+
+Compact Road 타일은 셀 하나의 규칙을 평가하는 동안만 주변 연결 조회를 공유합니다. 규칙 결과나 스프라이트를 영구 캐시하지 않아 페인트·지우기·RuleOverride 변경이 즉시 반영됩니다. 표면 자동 갱신은 검증한 타일맵의 변경 여부를 먼저 비교하고, 대기 중인 편집이 있으면 저장·Play 전에 처리합니다.
+
+시작 시간은 `foundry_play_entry_measure --label 이름`으로 재고 `foundry_play_entry_timing_status`로 확인할 수 있습니다. 이 측정은 현재 씬을 저장하거나 다시 열지 않습니다. 검사 후에는 일반 Stop으로 편집 상태로 돌아갑니다.

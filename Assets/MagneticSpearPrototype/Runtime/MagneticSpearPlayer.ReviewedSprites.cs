@@ -8,7 +8,6 @@ namespace MagneticSpearPrototype
     {
         private ReviewedCharacterLibrary reviewedLibrary;
         private SpriteRenderer reviewedRenderer;
-        private Renderer[] proceduralBodyRenderers;
         private ReviewedCharacterLibrary.Clip reviewedClip;
         private float reviewedClipTime;
         private float reviewedAirJumpAge = -1f;
@@ -28,19 +27,28 @@ namespace MagneticSpearPrototype
         {
             reviewedLibrary = Resources.Load<ReviewedCharacterLibrary>(ReviewedCharacterLibrary.ResourcePath);
             reviewedMotionLibrary = Resources.Load<ReviewedCharacterLibrary>("ReviewedCharacterV14/CharacterLibrary");
+            BuildReviewedDashPoses();
+            BuildReviewedTraversalClips();
+            BuildReviewedThrowClips();
+            BuildReviewedUnarmedClips();
             if (!reviewedLibrary) return;
             var child = new GameObject("Reviewed Character Sprites");
             child.transform.SetParent(transform, false);
             reviewedRenderer = child.AddComponent<SpriteRenderer>();
             reviewedRenderer.sortingOrder = 24;
             reviewedRenderer.sprite = reviewedLibrary.FindSprite("idle_00");
-            proceduralBodyRenderers = visualRoot.GetComponentsInChildren<Renderer>(true);
+            // Once sprite art is available, no action transition may reveal the
+            // obsolete geometric body. Tether and effects live outside this root.
+            visualRoot.gameObject.SetActive(false);
+            BuildDashAfterimages();
             UpdateReviewedSprites(0f);
         }
 
         private void LateUpdate()
         {
             if (reviewedRenderer) UpdateReviewedSprites(Time.deltaTime);
+            // Capture after selection, mirroring and rotation of the actual frame.
+            UpdateDashAfterimages(Time.deltaTime);
         }
 
         private void NotifyReviewedJump(bool airJump)
@@ -80,6 +88,7 @@ namespace MagneticSpearPrototype
 
         private void ResetReviewedSprites()
         {
+            dashAfterimages?.Clear();
             ResetReviewedMotions();
             reviewedAirJumpAge = reviewedTakeoffAge = -1f;
             reviewedDeathAge = reviewedClipTime = 0f;
@@ -99,32 +108,8 @@ namespace MagneticSpearPrototype
                 reviewedDeathStarted = true;
                 reviewedDeathAge = 0f;
             }
-            var pose = SelectVisualPose();
             bool holdingSpear = spear == null || spear.State == SpearState.Held;
-            // Every ordinary mouse press enters charge preparation, even a short
-            // click. Keep that entire attack path in the same sprite renderer.
-            bool heldAttack = holdingSpear && (chargingAttack || attackBuffered || visualAttackTimer > 0f);
             bool motionSupported = TrySelectReviewedMotion(out var motionId, out var motionAge);
-            // The new action set extends the original library; unrelated basic
-            // weaponless locomotion still uses its existing articulated body.
-            bool supported = motionSupported || dead || heldAttack || (holdingSpear &&
-                (pose is FoundryPlayerVisualPose.Idle or FoundryPlayerVisualPose.Run or
-                 FoundryPlayerVisualPose.Rise or FoundryPlayerVisualPose.Fall or
-                 FoundryPlayerVisualPose.Land or FoundryPlayerVisualPose.Attack));
-            reviewedRenderer.enabled = supported;
-            if (proceduralBodyRenderers != null)
-                foreach (var part in proceduralBodyRenderers)
-                    if (part) part.enabled = !supported;
-            if (movementTrail)
-            {
-                movementTrail.enabled = !supported;
-                if (supported)
-                {
-                    movementTrail.emitting = false;
-                    movementTrail.Clear();
-                }
-            }
-
             string clipId;
             float explicitAge = -1f;
             if (dead) { clipId = "death"; explicitAge = reviewedDeathAge; }
@@ -135,7 +120,7 @@ namespace MagneticSpearPrototype
             { clipId = "double_jump"; explicitAge = reviewedAirJumpAge; }
             else if (!grounded && reviewedTakeoffAge >= 0f && reviewedTakeoffAge < .06f)
             { clipId = "jump_start"; explicitAge = reviewedTakeoffAge; }
-            else if (visualAttackTimer > 0f)
+            else if (visualAttackTimer > 0f && holdingSpear)
             { clipId = "attack"; explicitAge = VisualAttackDuration - visualAttackTimer; }
             else if ((chargingAttack || attackBuffered) && holdingSpear)
                 clipId = "attack_windup";
@@ -145,10 +130,33 @@ namespace MagneticSpearPrototype
             { clipId = "jump_land"; explicitAge = .16f - visualLandTimer; }
             else clipId = Mathf.Abs(Velocity.x) > .6f ? "run" : "idle";
 
-            if (reviewedClipId != clipId)
+            var selectedClip = motionSupported ? FindReviewedMotionClip(clipId) : reviewedLibrary.FindClip(clipId);
+            // Brake/approach/recovery states without dedicated art still use
+            // locomotion selected from the actual grounded state and velocity.
+            var unarmedClip = !holdingSpear && !dead && !motionSupported
+                ? FindReviewedUnarmedClip(clipId) : null;
+            bool unarmedLocomotion = unarmedClip != null;
+            if (unarmedLocomotion) selectedClip = unarmedClip;
+            if (selectedClip == null && clipId != "attack_windup")
+            {
+                motionSupported = false;
+                explicitAge = -1f;
+                clipId = grounded ? "idle" : "jump_fall";
+                unarmedClip = !holdingSpear ? FindReviewedUnarmedClip(clipId) : null;
+                unarmedLocomotion = unarmedClip != null;
+                selectedClip = unarmedClip ?? reviewedLibrary.FindClip(clipId);
+            }
+            reviewedRenderer.enabled = true;
+            if (movementTrail)
+            {
+                movementTrail.enabled = false;
+                movementTrail.emitting = false;
+                movementTrail.Clear();
+            }
+            if (reviewedClipId != clipId || reviewedClip != selectedClip)
             {
                 reviewedClipId = clipId;
-                reviewedClip = motionSupported ? reviewedMotionLibrary.FindClip(clipId) : reviewedLibrary.FindClip(clipId);
+                reviewedClip = selectedClip;
                 reviewedClipTime = 0f;
             }
             if (clipId == "attack_windup")
@@ -162,10 +170,21 @@ namespace MagneticSpearPrototype
                 var frame = SampleReviewedClip(reviewedClip, explicitAge >= 0f ? explicitAge : reviewedClipTime);
                 if (frame) reviewedRenderer.sprite = frame;
             }
+            bool suppliedHang = reviewedRenderer.sprite && reviewedRenderer.sprite.name.StartsWith("wall_hang_", System.StringComparison.Ordinal);
+            bool unarmedMovement = unarmedLocomotion || clipId == "magnetic_travel" || IsReviewedThrowClip(clipId) || (!holdingSpear && motionSupported &&
+                (clipId == "wall_climb_up" || clipId == "wall_climb_down" || clipId == "wall_slide" ||
+                 clipId == "dash_ground" || clipId == "dash_air" || clipId == "land_dash"));
+            if (unarmedMovement && ReviewedTraversalSpriteGeometry.Supports(reviewedRenderer.sprite))
+                reviewedRenderer.sprite = ReviewedTraversalSpriteGeometry.WithoutSpear(reviewedRenderer.sprite);
+            reviewedBodyContainsSpear = !suppliedHang && !unarmedMovement;
             float facing = visualAttackTimer > 0f ? visualActionDirection.x : aimDirection.x;
             if (motionSupported)
             {
-                if (clipId == "wall_kick") facing = reviewedWallKickFacing;
+                if (IsReviewedThrowClip(clipId))
+                    facing = reviewedThrowDirection.x;
+                else if (clipId == "magnetic_travel" && spear != null)
+                    facing = ReviewedTravelDirection().x;
+                else if (clipId == "wall_kick") facing = reviewedWallKickFacing;
                 else if (clipId.StartsWith("wall_", System.StringComparison.Ordinal) && traversal.WallSide != 0)
                     facing = traversal.WallSide;
                 else if (clipId.StartsWith("dash_", System.StringComparison.Ordinal)) facing = reviewedDashFacing;
@@ -173,9 +192,11 @@ namespace MagneticSpearPrototype
                 if (clipId == "land_wall") facing = -facing;
             }
             if (Mathf.Abs(facing) > .02f && !dead) reviewedRenderer.flipX = facing < 0f;
-            // No procedural lean, squash, bob or interpolation on the pixel art.
+            // Rotate only the supplied travel drawing around its pelvis pivot.
+            // Other clips reset to their authored rotation; physics stays upright.
             reviewedRenderer.transform.localPosition = motionSupported ? ReviewedMotionOffset() : Vector3.zero;
-            reviewedRenderer.transform.localRotation = Quaternion.identity;
+            reviewedRenderer.transform.localRotation = clipId == "magnetic_travel"
+                ? ReviewedTravelRotation() : Quaternion.identity;
             reviewedRenderer.transform.localScale = Vector3.one;
             spear?.SetReviewedBodyVisible(ReviewedSpriteContainsSpear);
             reviewedRenderer.color = !dead && invulnerabilityTimer > 0f &&

@@ -32,7 +32,7 @@ namespace MagneticSpearPrototype.Editor
                 report = Report };
         }
 
-        [CliCommand("foundry_action_assist_checks", "Test real assisted throws, automatic braking, cancellations, raw throw compatibility, damageable target reach and body-blocked gaps; restore runtime state, never modify the map.")]
+        [CliCommand("foundry_action_assist_checks", "Test real assisted throws, unrestrained arrival follow-ups, cancellations, raw throw compatibility, actual magnetic strikes and body-blocked gaps; restore runtime state, never modify the map.")]
         public static object Run()
         {
             if (running) return new { started = false, running, report = Report };
@@ -86,7 +86,7 @@ namespace MagneticSpearPrototype.Editor
                     bool next;
                     try
                     {
-                        Require(EditorApplication.timeSinceStartup - startedAt < 25.0, "25-second check budget exceeded in " + phase);
+                        Require(EditorApplication.timeSinceStartup - startedAt < 35.0, "35-second check budget exceeded in " + phase);
                         next = sequence.MoveNext();
                     }
                     catch (Exception error) { Fail(error.GetType().Name + ": " + error.Message); next = false; }
@@ -103,7 +103,7 @@ namespace MagneticSpearPrototype.Editor
                 if (!finished && Failures.Count == 0) Fail("Interrupted before completion.");
                 phase = finished && Failures.Count == 0 ? "all pass" : "failed or interrupted";
                 Results.Add(phase == "all pass"
-                    ? "ALL PASS: three clear authored launches with live HUD state, three production cancellation paths, raw/manual compatibility, two stationary surface-target reach checks, a buried damageable anchor and a body-blocked gap. This is not a full campaign clear, moving-enemy test or every-wall guarantee."
+                    ? "ALL PASS: three clear authored launches with visible spear clearance and continuous upward exits, free control during arrival grace, dash/rethrow, three production cancellation paths, raw/manual compatibility, actual immediate and post-catch magnetic strikes, a buried damageable anchor and a body-blocked gap. This is not a full campaign clear, moving-enemy test or every-wall guarantee."
                     : "FINISHED WITH FAILURES: " + Failures.Count);
                 WriteReport(); Debug.Log("[FOUNDRY ACTION ASSIST CHECKS] " + phase + "; " + Report);
             }
@@ -135,29 +135,127 @@ namespace MagneticSpearPrototype.Editor
                     "Real collision did not start automatic approach without Q; state=" + spear.State);
                 Require(stage.FeedbackSpearStatus.Contains("자동 접근"), "HUD did not show automatic approach for actual live movement.");
                 float approachStarted = Time.time;
+                var arrivalAnchor = spear.AnchorPosition;
+                var tailOffset = spear.VisualTailPosition - arrivalAnchor;
+                float tailRadius = spear.VisualTailRadius;
                 while (traversal.IsAutoApproaching && Time.time - approachStarted < 1.9f)
                 {
+                    // Arrival immediately recalls the spear. Keep the last real
+                    // contact and tail geometry, never measure against its return path.
+                    arrivalAnchor = spear.AnchorPosition;
+                    tailOffset = spear.VisualTailPosition - arrivalAnchor;
                     Require(!Get<bool>(player, "debugPull"), "Q/pull was supplied by the test or user.");
                     Require(player.Health == player.MaxHealth && !MagneticGameManager.Instance.IsRespawning, "Live hazard interrupted clear-path test.");
                     AssertNoPenetration(player);
                     yield return new WaitForFixedUpdate();
                 }
-                float distance = Vector2.Distance(player.CorePosition, spear.AnchorPosition);
+                float distance = Vector2.Distance(player.CorePosition, arrivalAnchor);
                 float stop = traversal.ActionStopDistance;
                 float rise = body.position.y - start.y;
-                float radialSpeed = Vector2.Dot(body.linearVelocity, (spear.AnchorPosition - player.CorePosition).normalized);
-                Require(!traversal.IsAutoApproaching && traversal.IsActionReady && spear.State == SpearState.Anchored,
-                    "Automatic approach did not complete at a usable anchor; distance=" + distance.ToString("F2"));
+                float exitVerticalSpeed = body.linearVelocity.y;
+                float exitHeight = body.position.y;
+                var anchoredTail = arrivalAnchor + tailOffset;
+                float tailClearance = Vector2.Distance(anchoredTail,
+                    player.GetComponent<CapsuleCollider2D>().ClosestPoint(anchoredTail)) - tailRadius;
+                Require(!traversal.IsAutoApproaching && traversal.IsActionReady &&
+                    spear.State is SpearState.Returning or SpearState.Held,
+                    "Automatic approach did not immediately recall into a usable exit; distance=" + distance.ToString("F2"));
+                Require(!traversal.HasRope && !body.GetComponent<DistanceJoint2D>().enabled && !traversal.IsSwinging,
+                    "Assisted arrival still constrains the player to a physical rope.");
                 Require(stage.FeedbackSpearStatus.Contains("다음 액션"), "HUD did not show the actual arrival/follow-up action state.");
                 Require(Time.time - approachStarted <= 1.85f && rise > 2f, "No timely real upward approach; rise=" + rise);
-                Require(distance >= stop - .4f && distance <= stop + .5f && Mathf.Abs(radialSpeed) < 2f,
-                    $"Arrival did not brake near stop distance: distance={distance:F2}, stop={stop:F2}, radialSpeed={radialSpeed:F2}.");
+                Require(distance >= stop - .4f && distance <= stop + .5f &&
+                    exitVerticalSpeed > 7f && exitVerticalSpeed <= 10.5f &&
+                    Mathf.Approximately(body.gravityScale, player.MovementSettings.GravityScale),
+                    $"Arrival did not flow upward under normal gravity: distance={distance:F2}, stop={stop:F2}, vy={exitVerticalSpeed:F2}.");
+                Require(tailClearance > .01f,
+                    $"The player still meets the anchored spear's visible rear cap at release: gap={tailClearance:F3}m.");
                 AssertNoPenetration(player);
                 Require(player.AirJumpAvailable && player.AirDashAvailable, "Arrival did not restore follow-up aerial actions.");
-                Pass($"Room {sample.room} landing {sample.landing}: real assisted throw at {selected}, rise={rise:F2}m, stop={distance:F2}/{stop:F2}m, radial speed={radialSpeed:F2}m/s, approach={Time.time - approachStarted:F2}s, no Q, no penetration.");
+                Pass($"Room {sample.room} landing {sample.landing}: real assisted throw at {selected}, rise={rise:F2}m, release={distance:F2}/{stop:F2}m, vy={exitVerticalSpeed:F2}m/s, visible tail gap={tailClearance:F3}m, approach={Time.time - approachStarted:F2}s, immediate recall, no Q or penetration.");
+
+                phase = sample.room == 1 ? "arrival grace expires during free flight" :
+                    sample.room == 12 ? "movement controls arrival flight" : "jump interrupts arrival";
+                if (sample.room == 1)
+                {
+                    float releaseDeadline = Time.time + settings.ArrivalPauseDuration + .12f;
+                    while (traversal.IsActionReady && Time.time < releaseDeadline)
+                    {
+                        Require(!traversal.HasRope && Mathf.Approximately(body.gravityScale, player.MovementSettings.GravityScale),
+                            "Arrival grace suspended the player or restored the physical tether.");
+                        AssertNoPenetration(player);
+                        yield return new WaitForFixedUpdate();
+                    }
+                    yield return new WaitForFixedUpdate();
+                    Require(!traversal.IsActionReady && !traversal.HasRope &&
+                        spear.State is SpearState.Returning or SpearState.Held &&
+                        Mathf.Approximately(body.gravityScale, player.MovementSettings.GravityScale) &&
+                        body.position.y > exitHeight + .2f && body.linearVelocity.y < exitVerticalSpeed - 1f,
+                        "No-input arrival failed to continue a natural rising arc as its action grace expired.");
+                }
+                else if (sample.room == 12)
+                {
+                    float beforeHorizontal = body.linearVelocity.x;
+                    float steerDirection = beforeHorizontal > 0f ? -1f : 1f;
+                    player.DebugSetMove(Vector2.right * steerDirection, true);
+                    yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
+                    Require(!traversal.HasRope && !traversal.PreserveMomentum &&
+                        (body.linearVelocity.x - beforeHorizontal) * steerDirection > .2f &&
+                        Mathf.Approximately(body.gravityScale, player.MovementSettings.GravityScale),
+                        "Directional movement did not immediately steer arrival flight with normal air control.");
+                    player.DebugSetMove(Vector2.zero, true);
+                }
+                else
+                {
+                    player.DebugQueueJump();
+                    yield return new WaitForFixedUpdate();
+                    Require(!traversal.IsActionReady && !traversal.HasRope && body.linearVelocity.y > 5f &&
+                        spear.State is SpearState.Returning or SpearState.Held,
+                        "Space did not immediately jump and recall from the detached arrival state.");
+                }
+                Pass(phase + ": no physical rope or lingering swing; next action used production control.");
             }
 
             var entry = route.sections.Single(s => s.roomNumber == 1);
+            foreach (string followUp in new[] { "dash", "rethrow" })
+            {
+                phase = "arrival " + followUp;
+                var settle = PlaceAndSettle(player, entry.safeLandings[0]);
+                while (settle.MoveNext()) yield return settle.Current;
+                Require(spear.Throw(SelectClearAim(player, entry, out _), true), "Follow-up assisted throw did not start.");
+                double deadline = EditorApplication.timeSinceStartup + 3.1;
+                while ((spear.State == SpearState.Flying || traversal.IsAutoApproaching) &&
+                       EditorApplication.timeSinceStartup < deadline) yield return new WaitForFixedUpdate();
+                Require(traversal.IsActionReady && !traversal.HasRope, "Follow-up did not reach detached arrival.");
+                if (followUp == "dash")
+                {
+                    player.DebugStartDash();
+                    Require(!traversal.IsActionReady && !traversal.HasRope && !player.AirDashAvailable &&
+                        Mathf.Abs(body.linearVelocity.x) > 5f && body.gravityScale == 0f,
+                        "Shift did not immediately start an air dash and recall from arrival.");
+                }
+                else
+                {
+                    // The same queue used by right click must survive the real return.
+                    // Count a production Flying transition, not a synthetic Held state.
+                    int nextFlights = 0;
+                    Action<SpearState> observe = state => { if (state == SpearState.Flying) nextFlights++; };
+                    spear.StateChanged += observe;
+                    try
+                    {
+                        Call(player, "QueueThrow");
+                        Require(!traversal.IsActionReady && !traversal.HasRope && player.HasBufferedThrow,
+                            "Right click did not immediately recall and queue the next throw.");
+                        deadline = EditorApplication.timeSinceStartup + .8;
+                        while (nextFlights == 0 && EditorApplication.timeSinceStartup < deadline) yield return null;
+                        Require(nextFlights == 1 && !player.HasBufferedThrow && spear.LastThrowAssisted,
+                            "One right click did not produce one assisted throw after the actual catch.");
+                    }
+                    finally { spear.StateChanged -= observe; }
+                }
+                Pass("Arrival " + followUp + " starts immediately without a separate recall input.");
+            }
+
             foreach (string cancel in new[] { "jump", "dash", "recall" })
             {
                 phase = "production " + cancel + " cancels approach";
@@ -165,9 +263,16 @@ namespace MagneticSpearPrototype.Editor
                 while (settle.MoveNext()) yield return settle.Current;
                 var requested = SelectClearAim(player, entry, out _);
                 Require(spear.Throw(requested, true), "Assisted cancellation throw did not start.");
-                double deadline = EditorApplication.timeSinceStartup + 1.2;
-                while (!traversal.IsAutoApproaching && spear.State == SpearState.Flying && EditorApplication.timeSinceStartup < deadline) yield return null;
-                Require(traversal.IsAutoApproaching, "No live automatic approach to cancel.");
+                float flightStarted = Time.fixedTime;
+                double flightWallStarted = EditorApplication.timeSinceStartup;
+                // Observe each physics tick so a slow editor frame cannot hide
+                // the short approach window; Check retains its wall-clock watchdog.
+                while (!traversal.IsAutoApproaching && spear.State == SpearState.Flying &&
+                       Time.fixedTime - flightStarted < 1.2f) yield return new WaitForFixedUpdate();
+                Require(traversal.IsAutoApproaching,
+                    $"No live automatic approach to cancel ({cancel}): state={spear.State}, assisted={spear.LastThrowAssisted}, " +
+                    $"actionReady={traversal.IsActionReady}, simulation={Time.fixedTime - flightStarted:F3}s, " +
+                    $"wall={EditorApplication.timeSinceStartup - flightWallStarted:F3}s.");
                 yield return new WaitForFixedUpdate(); yield return new WaitForFixedUpdate();
                 Require(traversal.IsAutoApproaching, "Cancellation must occur mid-approach, not after arrival.");
                 if (cancel == "jump") player.DebugQueueJump(); // Supplies the normal jump buffer; FixedUpdate consumes production traversal jump.
@@ -223,27 +328,51 @@ namespace MagneticSpearPrototype.Editor
                         fixture.Target.AnchoredCount > 0 && fixture.Target.ThrowHitCount > 0,
                         "Real damageable collision did not anchor, receive throw damage and start approach.");
                     float approachStarted = Time.time;
+                    var damageableAnchor = spear.AnchorPosition;
                     while (traversal.IsAutoApproaching && Time.time - approachStarted < 1.9f)
                     {
+                        damageableAnchor = spear.AnchorPosition;
                         Require(!Get<bool>(player, "debugPull"), "Damageable-target test must not supply Q.");
                         AssertNoPenetration(player);
                         yield return new WaitForFixedUpdate();
                     }
-                    Require(traversal.IsActionReady && spear.State == SpearState.Anchored && spear.IsDamageableAnchor,
-                        "Damageable-target approach failed to arrive.");
-                    var radial = (spear.AnchorPosition - player.CorePosition).normalized;
+                    Require(traversal.IsActionReady && !traversal.HasRope &&
+                        spear.State is SpearState.Returning or SpearState.Held && Mathf.Abs(body.linearVelocity.y) < 2f,
+                        "Damageable-target approach failed to arrive and recall without an upward launch.");
+                    var radial = (damageableAnchor - player.CorePosition).normalized;
                     var attackCenter = player.AttackCenterFor(radial);
                     float strikeRadius = player.CombatSettings.MagneticRadius;
-                    float anchorFromAttackCenter = Vector2.Distance(attackCenter, spear.AnchorPosition);
+                    float anchorFromAttackCenter = Vector2.Distance(attackCenter, damageableAnchor);
                     Require(Physics2D.OverlapCircleAll(attackCenter, strikeRadius).Any(c =>
                             PrototypeComponentLookup.FindInterfaceInParents<IPrototypeDamageable>(c) == fixture.Target) &&
                         anchorFromAttackCenter <= strikeRadius + .03f,
                         $"Arrival lies outside the production magnetic strike: anchor-to-center={anchorFromAttackCenter:F2}, radius={strikeRadius:F2}.");
                     Require(traversal.ActionStopDistance < settings.ArrivalDistance &&
-                        Mathf.Abs(Vector2.Distance(player.CorePosition, spear.AnchorPosition) - traversal.ActionStopDistance) < .4f,
+                        Mathf.Abs(Vector2.Distance(player.CorePosition, damageableAnchor) - traversal.ActionStopDistance) < .4f,
                         "Damageable target did not use a shorter, attack-aware stop distance.");
                     AssertNoPenetration(player);
                     Pass($"{phase}: real throw hit and anchored; stop={traversal.ActionStopDistance:F2}m; anchor-to-attack-center={anchorFromAttackCenter:F2}/{strikeRadius:F2}m; actual OverlapCircle hits the target, no penetration.");
+
+                    bool afterCatch = direction == Vector2.up;
+                    phase = afterCatch ? "magnetic strike after automatic catch" : "magnetic strike interrupts arrival";
+                    if (afterCatch)
+                    {
+                        deadline = EditorApplication.timeSinceStartup + settings.ArrivalPauseDuration + .5;
+                        while (spear.State != SpearState.Held && EditorApplication.timeSinceStartup < deadline)
+                            yield return new WaitForFixedUpdate();
+                        Require(spear.State == SpearState.Held && !player.IsGrounded && !traversal.HasRope,
+                            "Stationary upward arrival did not automatically return the spear while airborne.");
+                    }
+                    // Supply only the click's aim and buttons; use actual player
+                    // attack selection, overlap, damage dispatch and release behavior.
+                    Set(player, "aimDirection", ((Vector2)fixture.Target.transform.position - player.CorePosition).normalized);
+                    Call(player, "ProcessAttackInput", true, false, true);
+                    Require(fixture.Target.MagneticHitCount == 1 &&
+                        Mathf.Approximately(fixture.Target.MagneticDamage, player.CombatSettings.MagneticDamage),
+                        "Follow-up click failed to deal exactly one production magnetic strike; hits=" + fixture.Target.MagneticHitCount);
+                    Require(!traversal.IsActionReady && !traversal.HasRope && spear.State != SpearState.Anchored,
+                        "Magnetic follow-up left the player in the arrival hold.");
+                    Pass(phase + $": actual target received {fixture.Target.MagneticDamage:F2} magnetic damage, no remaining tether.");
                 }
 
                 phase = "downward approach to buried damageable anchor";
@@ -259,14 +388,17 @@ namespace MagneticSpearPrototype.Editor
                     "Downward throw did not physically hit the surface and attach to the real buried target point.");
                 float buriedApproachStarted = Time.time;
                 float initialBuriedStop = traversal.ActionStopDistance;
+                var buriedAnchor = spear.AnchorPosition;
                 while (traversal.IsAutoApproaching && Time.time - buriedApproachStarted < 1.95f)
                 {
+                    buriedAnchor = spear.AnchorPosition;
                     AssertNoPenetration(player);
                     yield return new WaitForFixedUpdate();
                 }
-                Require(traversal.IsActionReady && spear.State == SpearState.Anchored && spear.IsDamageableAnchor,
+                Require(traversal.IsActionReady && !traversal.HasRope &&
+                    spear.State is SpearState.Returning or SpearState.Held,
                     "A reachable buried damageable anchor timed out instead of arriving safely outside its body.");
-                var buriedRadial = (spear.AnchorPosition - player.CorePosition).normalized;
+                var buriedRadial = (buriedAnchor - player.CorePosition).normalized;
                 var buriedStrikeCenter = player.AttackCenterFor(buriedRadial);
                 Require(Physics2D.OverlapCircleAll(buriedStrikeCenter, player.CombatSettings.MagneticRadius).Any(c =>
                         PrototypeComponentLookup.FindInterfaceInParents<IPrototypeDamageable>(c) == fixture.Target),
@@ -339,7 +471,8 @@ namespace MagneticSpearPrototype.Editor
             public void PlaceTarget(Vector2 position)
             {
                 Target.transform.position = position;
-                Target.AnchoredCount = Target.ThrowHitCount = 0;
+                Target.AnchoredCount = Target.ThrowHitCount = Target.MagneticHitCount = 0;
+                Target.MagneticDamage = 0f;
                 Target.UseInternalAnchor = false;
                 floor.enabled = surfaceBody.enabled = true; buriedBody.enabled = false;
                 Physics2D.SyncTransforms();
@@ -480,6 +613,8 @@ namespace MagneticSpearPrototype.Editor
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).GetValue(target);
         private static void Set(object target, string field, object value) => target.GetType().GetField(field,
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).SetValue(target, value);
+        private static void Call(object target, string method, params object[] args) => target.GetType().GetMethod(method,
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).Invoke(target, args);
 
         private sealed class Values
         {
@@ -596,7 +731,8 @@ namespace MagneticSpearPrototype.Editor
     // through the collider exactly as it discovers a magnetic enemy.
     public sealed class FoundryActionAssistTestTarget : MonoBehaviour, IPrototypeDamageable, IPrototypeMagneticTarget
     {
-        public int AnchoredCount, ThrowHitCount;
+        public int AnchoredCount, ThrowHitCount, MagneticHitCount;
+        public float MagneticDamage;
         public bool UseInternalAnchor;
         public Vector2 InternalAnchorOffset, LastAnchorContact;
         public bool IsAlive => true;
@@ -612,6 +748,7 @@ namespace MagneticSpearPrototype.Editor
         public bool ApplyDamage(float amount, DamageKind kind, Vector2 hitPoint, Vector2 direction)
         {
             if (kind == DamageKind.SpearThrow) ThrowHitCount++;
+            if (kind == DamageKind.MagneticStrike) { MagneticHitCount++; MagneticDamage += amount; }
             return true;
         }
     }

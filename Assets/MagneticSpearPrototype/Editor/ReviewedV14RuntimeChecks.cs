@@ -39,7 +39,7 @@ namespace MagneticSpearPrototype.Editor
             report = Output + "/runtime-checks.txt", captures = Captures.ToArray()
         };
 
-        [CliCommand("reviewed_v14_runtime_checks", "Bounded isolated integration after removing rope artwork: 26 motion selectors, production charge/attack/dash/damage events, retained magnetic pull/jump behavior and layer-31 captures. Never changes live state; destroys its own fixtures.")]
+        [CliCommand("reviewed_v14_runtime_checks", "Bounded isolated integration: 26 existing motion selectors, supplied spear and wall-hanging art, reused magnetic movement sprites, production charge/attack/dash/damage events, retained magnetic pull/jump behavior and layer-31 captures. Never changes live state; destroys its own fixtures.")]
         public static object Run()
         {
             var manager = MagneticGameManager.Instance;
@@ -65,6 +65,7 @@ namespace MagneticSpearPrototype.Editor
                 var spear = spearHost.AddComponent<MagneticSpearWeapon>();
                 player.Initialize(spear); spear.Initialize(player); Layer(host.transform); Layer(spearHost.transform);
                 CheckLibraries(player);
+                CheckSuppliedSpear(player);
                 CheckProductionInputs(player);
                 CheckControlledMappings(player);
                 Require(ClipIds.All(Covered.Contains), "All 26 retained motion IDs are selected by the runtime under their stated production or controlled conditions.");
@@ -88,7 +89,7 @@ namespace MagneticSpearPrototype.Editor
                 else Results.Add("PASS: Live player, input/settings, physics, checkpoint and time configuration are unchanged.");
                 File.WriteAllLines(Output + "/runtime-checks.txt", new[]
                 {
-                    "V14 isolated runtime integration after rope-art removal: " + Results.Count + " pass, " + Failures.Count + " failures; " + Covered.Count + "/26 motion IDs selected.",
+                    "V14 and supplied traversal-art isolated runtime integration: " + Results.Count + " pass, " + Failures.Count + " failures; " + Covered.Count + "/26 motion IDs selected.",
                     "Production checks call the real attack input processor, dash, jump and nonlethal damage methods on a remote non-simulated fixture.",
                     "Controlled checks set traversal/contact/timing state for exhaustive presentation coverage. Retained magnetic motion calls the real ApplyTether and traversal-jump methods without simulating contacts; it does not prove physical campaign traversal or OS input.",
                     "Every rendered sample verifies unchanged fixture position, velocity, gravity, collision capsule and physics settings. Captures use a separate layer-31 camera."
@@ -123,6 +124,51 @@ namespace MagneticSpearPrototype.Editor
             }
             foreach (var id in new[] { "idle", "run", "jump_start", "jump_rise", "jump_fall", "double_jump", "death", "attack" })
                 Require(legacy.FindClip(id) != null, "Existing " + id + " clip remains available in its original library.");
+
+            var traversal = (ReviewedCharacterLibrary)Get(player, "reviewedTraversalLibrary");
+            Require(traversal && traversal != legacy && traversal != motion &&
+                traversal == Resources.Load<ReviewedCharacterLibrary>("ReviewedTraversal/CharacterLibrary"),
+                "Supplied wall-hanging drawings load from their own traversal library.");
+            Require(traversal.clips.Length == 2 && traversal.FindClip("wall_grab")?.frames.Length == 1 &&
+                traversal.FindClip("wall_hold")?.frames.Length == 1 &&
+                traversal.FindClip("wall_grab").frames[0].sprite.name == "wall_hang_00" &&
+                traversal.FindClip("wall_hold").frames[0].sprite.name == "wall_hang_01",
+                "The two supplied hanging poses map to first contact and settled wall hold.");
+            var travel = (ReviewedCharacterLibrary.Clip)Get(player, "reviewedTravelClip");
+            var dash = motion.FindClip("dash_air");
+            Require(travel.id == "magnetic_travel" && travel.loop && travel.frames.Length == 3 &&
+                travel.frames.Select((frame, index) => frame == dash.frames[index + 1]).All(match => match),
+                "Magnetic travel reuses exactly the existing dash_air 01, 02 and 03 frames with their original timing.");
+        }
+
+        private static void CheckSuppliedSpear(MagneticSpearPlayer player)
+        {
+            ResetFixture(player, true);
+            var sprite = Resources.Load<Sprite>("ReviewedTraversal/Spear");
+            var renderer = (SpriteRenderer)Get(player.Spear, "spearSpriteRenderer");
+            Require(sprite && player.Spear.UsesSuppliedSpearSprite && renderer.sprite == sprite &&
+                sprite.texture.width == 60 && sprite.texture.height == 50 &&
+                sprite.texture.filterMode == FilterMode.Point,
+                "The live spear renders the supplied 60 by 50 pixel sprite with point filtering.");
+            Require(player.Spear.Throw(new Vector2(3f, 2f)), "Production throw accepts the supplied spear visual.");
+            Refresh(player);
+            Require(renderer.gameObject.activeInHierarchy && renderer.sprite == sprite &&
+                Vector2.Distance(player.Spear.VisualTipPosition, player.Spear.Position) < .015f,
+                "Flying supplied spear keeps its measured artwork tip on the projectile point.");
+            player.Spear.transform.position = Origin + new Vector3(2f, 2.6f, 0f);
+            Set(player.Spear, "fixedAnchorPosition", (Vector2)player.Spear.transform.position);
+            Call(player.Spear, "SetState", SpearState.Anchored);
+            Refresh(player);
+            Require(renderer.gameObject.activeInHierarchy && renderer.sprite == sprite &&
+                player.Spear.VisualTipAlignmentError < .015f,
+                "Anchored supplied spear keeps its artwork tip at the unchanged contact point.");
+            Capture("08_Supplied_Spear_Anchor.png");
+            player.Spear.BeginReturn(); Refresh(player);
+            Require(player.Spear.State == SpearState.Returning && renderer.gameObject.activeInHierarchy &&
+                renderer.sprite == sprite && Vector2.Distance(player.Spear.VisualTipPosition, player.Spear.Position) < .015f,
+                "Returning spear retains the supplied sprite and tip alignment.");
+            player.Spear.ForceHeld();
+            ResetFixture(player, true);
         }
 
         private static void CheckProductionInputs(MagneticSpearPlayer player)
@@ -200,20 +246,41 @@ namespace MagneticSpearPrototype.Editor
                 Set(player.Traversal, "<IsWallClinging>k__BackingField", true);
                 Set(player, "aimDirection", new Vector2(-side, 0f));
                 AssertMotion(player, "wall_grab", "Controlled new wall contact");
+                AssertSuppliedHangFrame(player, "wall_hang_00", "New wall contact");
                 Set(player, "reviewedWallAge", .36f);
                 AssertMotion(player, "wall_hold", "Controlled settled wall contact");
+                AssertSuppliedHangFrame(player, "wall_hang_01", "Settled wall hold");
                 Require(((SpriteRenderer)Get(player, "reviewedRenderer")).flipX == (side < 0),
                     "Wall sprite faces its support while gameplay aim points away.");
                 if (side == 1) Capture("06_Wall.png");
                 Set(player.Traversal, "<IsWallClimbing>k__BackingField", true);
                 player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.up * 3f;
                 AssertMotion(player, "wall_climb_up", "Controlled upward wall velocity");
+                AssertExistingWallFrame(player, "wall_climb_up", false);
                 player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * 3f;
                 AssertMotion(player, "wall_climb_down", "Controlled downward wall velocity");
+                AssertExistingWallFrame(player, "wall_climb_down", false);
+                Require(player.Spear.Throw(Vector2.right), "Production throw detaches the spear during controlled wall contact.");
+                foreach (var id in new[] { "wall_climb_up", "wall_climb_down" })
+                {
+                    player.GetComponent<Rigidbody2D>().linearVelocity = (id == "wall_climb_up" ? Vector2.up : Vector2.down) * 3f;
+                    AssertMotion(player, id, "Spear-away wall movement");
+                    AssertExistingWallFrame(player, id, true);
+                }
+                player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                Set(player.Traversal, "<IsWallClimbing>k__BackingField", false);
+                AssertMotion(player, "wall_hold", "Spear-away settled wall contact");
+                AssertSuppliedHangFrame(player, "wall_hang_01", "Spear-away wall hold");
+                if (side == 1) Capture("09_Supplied_Wall_Hold.png");
+                player.Spear.ForceHeld();
                 Set(player.Traversal, "<IsWallClinging>k__BackingField", false);
                 Set(player.Traversal, "<IsWallClimbing>k__BackingField", false);
                 Set(player.Traversal, "<IsWallSliding>k__BackingField", true);
                 AssertMotion(player, "wall_slide", "Controlled sliding contact");
+                AssertExistingWallFrame(player, "wall_slide", false);
+                Require(player.Spear.Throw(Vector2.right), "Production throw detaches the spear during controlled wall slide.");
+                AssertMotion(player, "wall_slide", "Spear-away sliding contact");
+                AssertExistingWallFrame(player, "wall_slide", true);
                 ResetFixture(player, false);
                 Set(player.Traversal, "grounded", false); Set(player.Traversal, "reattachAt", 0f);
                 Set(player.Traversal, "lastWallSide", side); Set(player.Traversal, "lastWallTime", Time.time);
@@ -311,7 +378,8 @@ namespace MagneticSpearPrototype.Editor
                 Vector2.Dot(player.Velocity, radial) > 0f && Near(body.gravityScale, player.MovementSettings.PullGravityScale),
                 "Production manual magnetic pull still accelerates toward the anchored spear and applies its configured gravity.");
             Set(player, "<IsPulling>k__BackingField", pulling);
-            AssertMagneticFallback(player, "Manual magnetic pull after rope-art removal");
+            AssertMagneticFallback(player, "Manual magnetic pull with reused movement art");
+            CheckTravelFrameSequence(player);
 
             body.linearVelocity = new Vector2(4f, 0f);
             Require(traversal.ApplyTether(false, out pulling) && !pulling && traversal.HasRope && traversal.IsSwinging &&
@@ -347,12 +415,99 @@ namespace MagneticSpearPrototype.Editor
 
         private static void AssertMagneticFallback(MagneticSpearPlayer player, string label)
         {
-            Refresh(player);
-            var parts = (Renderer[])Get(player, "proceduralBodyRenderers");
+            AssertMotion(player, "magnetic_travel", label);
             var spearVisual = (Transform)Get(player.Spear, "spearVisualRoot");
-            Require(player.HasTraversalTether && !player.UsesReviewedSprite && parts.All(p => !p || p.enabled) &&
-                spearVisual.gameObject.activeSelf && !RemovedClipIds.Contains((string)Get(player, "reviewedClipId")),
-                label + " uses the existing weaponless body and separate anchored spear without selecting removed rope artwork.");
+            var clip = (ReviewedCharacterLibrary.Clip)Get(player, "reviewedTravelClip");
+            var source = clip.frames.Select(frame => frame.sprite).FirstOrDefault(sprite =>
+                player.ReviewedSpriteFrame == sprite.name + "_without_spear");
+            Require(player.HasTraversalTether && !player.ReviewedSpriteContainsSpear &&
+                player.Spear.UsesSuppliedSpearSprite && spearVisual.gameObject.activeSelf && source &&
+                !RemovedClipIds.Contains((string)Get(player, "reviewedClipId")),
+                label + " shows existing airborne movement art and the separate supplied spear without removed rope artwork.");
+            AssertGeometryOnlyFrame(player, source, label);
+        }
+
+        private static void CheckTravelFrameSequence(MagneticSpearPlayer player)
+        {
+            var clip = (ReviewedCharacterLibrary.Clip)Get(player, "reviewedTravelClip");
+            float cursor = 0f;
+            for (int i = 0; i < clip.frames.Length; i++)
+            {
+                var frame = clip.frames[i];
+                Set(player, "reviewedClipTime", cursor + frame.durationSeconds * .5f);
+                AssertMagneticFallback(player, "Magnetic travel frame " + (i + 1));
+                AssertGeometryOnlyFrame(player, frame.sprite, "Magnetic travel midpoint " + (i + 1));
+                Require(frame.sprite.name == "dash_air_0" + (i + 1),
+                    "Magnetic travel midpoint selects the requested original dash_air frame.");
+                Capture("10_Magnetic_Travel_0" + (i + 1) + ".png");
+                cursor += frame.durationSeconds;
+            }
+            Set(player, "reviewedClipTime", cursor + clip.frames[0].durationSeconds * .5f);
+            AssertMagneticFallback(player, "Looped magnetic travel");
+            AssertGeometryOnlyFrame(player, clip.frames[0].sprite, "Looped magnetic travel");
+        }
+
+        private static void AssertSuppliedHangFrame(MagneticSpearPlayer player, string expected, string label)
+        {
+            var library = (ReviewedCharacterLibrary)Get(player, "reviewedTraversalLibrary");
+            var renderer = (SpriteRenderer)Get(player, "reviewedRenderer");
+            var spearVisual = (Transform)Get(player.Spear, "spearVisualRoot");
+            Require(renderer.sprite == library.FindSprite(expected) && player.ReviewedSpriteFrame == expected &&
+                !player.ReviewedSpriteContainsSpear && player.Spear.UsesSuppliedSpearSprite && spearVisual.gameObject.activeSelf,
+                label + " uses the supplied " + expected + " drawing and keeps the independent spear visible.");
+            if (player.Spear.State == SpearState.Held)
+            {
+                var originalAim = player.AimDirection;
+                var projectilePosition = player.Spear.Position;
+                var projectileRotation = player.Spear.transform.rotation;
+                var handPixel = new Vector2(expected == "wall_hang_00" ? 25.5f : 33.5f, 25.5f);
+                var localHand = (handPixel - renderer.sprite.pivot) / renderer.sprite.pixelsPerUnit;
+                if (renderer.flipX) localHand.x = -localHand.x;
+                var hand = (Vector2)renderer.transform.TransformPoint(localHand);
+                Require(Vector2.Distance(player.Spear.VisualGripPosition, hand) < .015f,
+                    label + " aligns the visible held spear with the supplied frame's free hand.");
+                Set(player, "aimDirection", new Vector2(-originalAim.x, originalAim.y));
+                Refresh(player);
+                Require(Vector2.Distance(player.Spear.VisualGripPosition, hand) < .015f &&
+                    player.Spear.Position == projectilePosition && player.Spear.transform.rotation == projectileRotation,
+                    label + " keeps the grip on the mirrored wall-facing hand when aim crosses the body without moving spear physics.");
+                Set(player, "aimDirection", originalAim);
+                Refresh(player);
+            }
+        }
+
+        private static void AssertExistingWallFrame(MagneticSpearPlayer player, string id, bool withoutSpear)
+        {
+            var clip = ((ReviewedCharacterLibrary)Get(player, "reviewedMotionLibrary")).FindClip(id);
+            var renderer = (SpriteRenderer)Get(player, "reviewedRenderer");
+            var source = clip.frames.Select(frame => frame.sprite).FirstOrDefault(sprite =>
+                renderer.sprite.name == sprite.name + (withoutSpear ? "_without_spear" : string.Empty));
+            Require(source, id + " still selects a frame from the existing v14 wall-motion library.");
+            if (withoutSpear)
+            {
+                AssertGeometryOnlyFrame(player, source, "Spear-away " + id);
+                Require(!player.ReviewedSpriteContainsSpear &&
+                    ((Transform)Get(player.Spear, "spearVisualRoot")).gameObject.activeSelf,
+                    "Spear-away " + id + " keeps its separate projectile visible without a drawn duplicate.");
+            }
+            else Require(renderer.sprite == source && player.ReviewedSpriteContainsSpear,
+                "Held-spear " + id + " preserves the original, unclipped movement drawing.");
+        }
+
+        private static void AssertGeometryOnlyFrame(MagneticSpearPlayer player, Sprite source, string label)
+        {
+            var rendered = ((SpriteRenderer)Get(player, "reviewedRenderer")).sprite;
+            Require(source && rendered && rendered != source &&
+                rendered.name == source.name + "_without_spear" && rendered.texture == source.texture &&
+                rendered.rect == source.rect && rendered.pivot == source.pivot &&
+                Near(rendered.pixelsPerUnit, source.pixelsPerUnit) && rendered.border == source.border,
+                label + " retains the exact source texture, rect, pivot and pixel scale while clipping its separate sprite mesh.");
+            Require(rendered.vertices.Length > 4 && rendered.vertices.All(vertex =>
+            {
+                var pixel = vertex * rendered.pixelsPerUnit + rendered.pivot;
+                return pixel.x >= -.001f && pixel.y >= -.001f &&
+                    pixel.x <= source.rect.width + .001f && pixel.y <= source.rect.height + .001f;
+            }), label + " clips drawing geometry within the original image without expanding the sprite.");
         }
 
         private static void SetupRope(MagneticSpearPlayer player)
@@ -396,7 +551,10 @@ namespace MagneticSpearPrototype.Editor
             Require(!movementTrail.enabled && !movementTrail.emitting, label + " suppresses the old procedural movement trail.");
             var spearVisual = (Transform)Get(player.Spear, "spearVisualRoot");
             if (player.Spear.State == SpearState.Held)
-                Require(!spearVisual.gameObject.activeSelf, label + " hides the duplicate held spear.");
+                Require(spearVisual.gameObject.activeSelf != player.ReviewedSpriteContainsSpear,
+                    label + (player.ReviewedSpriteContainsSpear
+                        ? " hides the duplicate held spear."
+                        : " keeps the separate held spear visible for weapon-free body art."));
             if (ClipIds.Contains(expected)) Covered.Add(expected);
         }
 

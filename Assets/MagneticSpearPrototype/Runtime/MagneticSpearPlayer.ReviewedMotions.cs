@@ -7,6 +7,12 @@ namespace MagneticSpearPrototype
     public sealed partial class MagneticSpearPlayer
     {
         private ReviewedCharacterLibrary reviewedMotionLibrary;
+        private ReviewedCharacterLibrary reviewedTraversalLibrary;
+        private ReviewedCharacterLibrary.Clip reviewedTravelClip;
+        private ReviewedCharacterLibrary.Clip reviewedGroundDashPose;
+        private ReviewedCharacterLibrary.Clip reviewedAirDashPose;
+        private Sprite suppliedTravelSprite;
+        private bool reviewedBodyContainsSpear;
         private bool reviewedDashGrounded;
         private float reviewedDashFacing = 1f;
         private float reviewedDamageAge = -1f;
@@ -23,7 +29,63 @@ namespace MagneticSpearPrototype
         private string reviewedAttackMotion;
 
         public bool HasReviewedMotionLibrary => reviewedMotionLibrary != null;
-        public bool ReviewedSpriteContainsSpear => UsesReviewedSprite;
+        public bool ReviewedSpriteContainsSpear => UsesReviewedSprite && reviewedBodyContainsSpear;
+
+        private void BuildReviewedDashPoses()
+        {
+            reviewedGroundDashPose = MakeReviewedDashPose("dash_ground");
+            reviewedAirDashPose = MakeReviewedDashPose("dash_air");
+        }
+
+        private ReviewedCharacterLibrary.Clip MakeReviewedDashPose(string id)
+        {
+            var source = reviewedMotionLibrary ? reviewedMotionLibrary.FindClip(id) : null;
+            if (source?.frames == null || source.frames.Length < 3 || !source.frames[2].sprite) return null;
+            float duration = 0f;
+            foreach (var frame in source.frames) duration += frame.durationSeconds;
+            // Hold the extended movement pose throughout the physical dash.
+            // Its timer still ends normally, immediately rejoining locomotion or
+            // the existing landing clip. Preserve source art and alignment.
+            return new ReviewedCharacterLibrary.Clip
+            {
+                id = id, alignmentMode = source.alignmentMode, loop = false,
+                frames = new[] { new ReviewedCharacterLibrary.Frame
+                    { sprite = source.frames[2].sprite, durationSeconds = duration } }
+            };
+        }
+
+        private void BuildReviewedTraversalClips()
+        {
+            reviewedTraversalLibrary = Resources.Load<ReviewedCharacterLibrary>("ReviewedTraversal/CharacterLibrary");
+            suppliedTravelSprite = Resources.Load<Sprite>("ReviewedTraversal/MagneticApproach");
+            if (suppliedTravelSprite)
+            {
+                reviewedTravelClip = new ReviewedCharacterLibrary.Clip
+                {
+                    id = "magnetic_travel", alignmentMode = "pelvis", loop = true,
+                    frames = new[] { new ReviewedCharacterLibrary.Frame
+                        { sprite = suppliedTravelSprite, durationSeconds = .12f } }
+                };
+                return;
+            }
+            var dash = reviewedMotionLibrary ? reviewedMotionLibrary.FindClip("dash_air") : null;
+            if (dash?.frames == null || dash.frames.Length < 4) return;
+            // Reuse the airborne movement drawings and their authored timing.
+            // A separate clip clock keeps them moving throughout magnetic travel.
+            reviewedTravelClip = new ReviewedCharacterLibrary.Clip
+            {
+                id = "magnetic_travel", alignmentMode = "pelvis", loop = true,
+                frames = new[] { dash.frames[1], dash.frames[2], dash.frames[3] }
+            };
+        }
+
+        private ReviewedCharacterLibrary.Clip FindReviewedMotionClip(string id) =>
+            id == "magnetic_travel" ? reviewedTravelClip :
+            id == "dash_ground" && reviewedGroundDashPose != null ? reviewedGroundDashPose :
+            id == "dash_air" && reviewedAirDashPose != null ? reviewedAirDashPose :
+            FindReviewedThrowClip(id) ??
+            (reviewedTraversalLibrary ? reviewedTraversalLibrary.FindClip(id) : null) ??
+            (reviewedMotionLibrary ? reviewedMotionLibrary.FindClip(id) : null);
 
         private void ResetReviewedMotions()
         {
@@ -114,7 +176,7 @@ namespace MagneticSpearPrototype
 
         private float ReviewedMotionDuration(string id)
         {
-            var clip = reviewedMotionLibrary ? reviewedMotionLibrary.FindClip(id) : null;
+            var clip = FindReviewedMotionClip(id);
             float seconds = 0f;
             if (clip?.frames != null) foreach (var frame in clip.frames) seconds += frame.durationSeconds;
             return seconds;
@@ -146,6 +208,16 @@ namespace MagneticSpearPrototype
                 id = reviewedDashGrounded ? "dash_ground" : "dash_air";
                 age = (1f - dashTimer / Mathf.Max(.001f, MovementSettings.DashDuration)) * ReviewedMotionDuration(id);
             }
+            // The release keeps its throw pose. A flying spear alone never
+            // changes the airborne player into the magnetic approach drawing.
+            else if (visualThrowTimer > 0f)
+            {
+                id = reviewedThrowClipId;
+                age = VisualThrowDuration - visualThrowTimer;
+                if (FindReviewedThrowClip(id) == null) return false;
+            }
+            else if (reviewedTravelClip != null && IsMovingTowardReviewedAnchor())
+                id = "magnetic_travel";
             else if (reviewedWallKickAge >= 0f && reviewedWallKickAge < ReviewedMotionDuration("wall_kick") && !grounded)
             { id = "wall_kick"; age = reviewedWallKickAge; }
             else if ((chargingAttack || attackBuffered) && holdingSpear)
@@ -166,17 +238,51 @@ namespace MagneticSpearPrototype
             if (id == null && grounded && reviewedLandingAge >= 0f && reviewedLandingClip != null &&
                 reviewedLandingAge < ReviewedMotionDuration(reviewedLandingClip))
             { id = reviewedLandingClip; age = reviewedLandingAge; }
-            // The active action drawings contain a spear. Keep the unarmed
-            // body while the real spear is away, including magnetic travel.
-            return id != null && holdingSpear && reviewedMotionLibrary.FindClip(id) != null;
+            bool suppliedHang = (id == "wall_grab" || id == "wall_hold") && reviewedTraversalLibrary;
+            bool clippedWallMotion = id == "wall_climb_up" || id == "wall_climb_down" || id == "wall_slide";
+            bool unarmedDash = id == "dash_ground" || id == "dash_air" || id == "land_dash";
+            return id != null && (holdingSpear || suppliedHang || clippedWallMotion || unarmedDash ||
+                id == "magnetic_travel" || IsReviewedThrowClip(id)) &&
+                FindReviewedMotionClip(id) != null;
         }
 
         private Vector3 ReviewedMotionOffset()
         {
+            if (reviewedClip == null) return Vector3.zero;
             if (reviewedClip.alignmentMode == "foot") return Vector3.zero;
             if (reviewedClip.alignmentMode == "hand")
                 return new Vector3(reviewedRenderer.flipX ? -.35f : .35f, 1.65f, 0f);
             return new Vector3(0f, .85f, 0f);
+        }
+
+        private bool IsMovingTowardReviewedAnchor()
+        {
+            if (spear == null || spear.State != SpearState.Anchored || traversal == null ||
+                !traversal.HasRope || (!traversal.IsAutoApproaching && !IsPulling)) return false;
+            var towardAnchor = spear.AnchorPosition - CorePosition;
+            return towardAnchor.sqrMagnitude > .0001f &&
+                   Vector2.Dot(Velocity, towardAnchor.normalized) > .1f;
+        }
+
+        private Vector2 ReviewedTravelDirection()
+        {
+            if (traversal != null && traversal.HasRope && spear != null)
+                return spear.AnchorPosition - CorePosition;
+            return Velocity.sqrMagnitude > .01f ? Velocity : aimDirection;
+        }
+
+        private Quaternion ReviewedTravelRotation()
+        {
+            if (!suppliedTravelSprite || reviewedRenderer.sprite != suppliedTravelSprite)
+                return Quaternion.identity;
+            var direction = ReviewedTravelDirection();
+            if (direction.sqrMagnitude < .0001f) direction = aimDirection;
+            // The supplied drawing already faces about 20 degrees upward.
+            // Reflect that authored direction before rotating for a leftward throw,
+            // so the character stays upright on either side, including vertical aim.
+            float authoredAngle = reviewedRenderer.flipX ? 160f : 20f;
+            float heading = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            return Quaternion.Euler(0f, 0f, Mathf.DeltaAngle(authoredAngle, heading));
         }
 
     }

@@ -30,6 +30,18 @@ namespace MagneticSpearPrototype
         [NonSerialized] private int validatedInteriorRows;
         [NonSerialized] private bool interiorAtlasValid;
 
+        // Tilemap reads cross into native code. Reuse a neighbour's connectivity
+        // only while evaluating this cell; no rule data or rendered output persists.
+        [NonSerialized] private NeighborhoodReadScope neighborhoodReads;
+
+        private struct NeighborhoodReadScope
+        {
+            public ITilemap Tilemap;
+            public Vector3Int Position;
+            public int Known;
+            public int Connected;
+        }
+
         public string ConnectionGroup
         {
             get => connectionGroup;
@@ -79,23 +91,82 @@ namespace MagneticSpearPrototype
             for (int x = -1; x <= 1; x++)
             {
                 if (x == 0 && y == 0) continue;
-                if (!RuleMatch(TilingRuleOutput.Neighbor.This,
-                        tilemap.GetTile(position + new Vector3Int(x, y, 0)))) return false;
+                if (!ReadNeighborConnection(position + new Vector3Int(x, y, 0), tilemap)) return false;
             }
             return true;
         }
 
         public override void GetTileData(Vector3Int position, ITilemap tilemap, ref TileData tileData)
         {
-            base.GetTileData(position, tilemap, ref tileData);
-            if (!ValidateInteriorAtlas() || !IsInterior(position, tilemap)) return;
-            var sprite = InteriorSpriteAt(position);
-            if (!sprite) return;
-            // Border/corner selection, collision, color, flags and GameObjects
-            // retain the base rule's values. Only a surrounded cell changes art.
-            tileData.sprite = sprite;
-            tileData.transform = Matrix4x4.identity;
+            var previousReads = neighborhoodReads;
+            neighborhoodReads = new NeighborhoodReadScope { Tilemap = tilemap, Position = position };
+            try
+            {
+                base.GetTileData(position, tilemap, ref tileData);
+                if (!ValidateInteriorAtlas() || !IsInterior(position, tilemap)) return;
+                var sprite = InteriorSpriteAt(position);
+                if (!sprite) return;
+                // Border/corner selection, collision, color, flags and GameObjects
+                // retain the base rule's values. Only a surrounded cell changes art.
+                tileData.sprite = sprite;
+                tileData.transform = Matrix4x4.identity;
+            }
+            finally
+            {
+                // Nested callbacks and exceptions must not leak a cell's reads
+                // into another evaluation or a later paint/erase operation.
+                neighborhoodReads = previousReads;
+            }
         }
+
+        public override bool RuleMatches(TilingRule rule, Vector3Int position, ITilemap tilemap,
+            ref Matrix4x4 transform)
+        {
+            if (!ReferenceEquals(neighborhoodReads.Tilemap, tilemap) || tilemap == null ||
+                neighborhoodReads.Position != position ||
+                rule.m_RuleTransform != TilingRuleOutput.Transform.Fixed)
+                return base.RuleMatches(rule, position, tilemap, ref transform);
+
+            // Read the live lists: Inspector edits, custom rules and override
+            // refreshes take effect immediately without a compiled-rule cache.
+            int count = Math.Min(rule.m_Neighbors.Count, rule.m_NeighborPositions.Count);
+            for (int index = 0; index < count; index++)
+            {
+                int condition = rule.m_Neighbors[index];
+                // This sealed tile's RuleMatch treats every other value as "any".
+                if (condition != TilingRuleOutput.Neighbor.This &&
+                    condition != TilingRuleOutput.Neighbor.NotThis) continue;
+
+                var offset = rule.m_NeighborPositions[index];
+                if (!IsLocalNeighbor(offset))
+                    return base.RuleMatches(rule, position, tilemap, ref transform);
+                bool connected = ReadNeighborConnection(position + offset, tilemap);
+                if (connected != (condition == TilingRuleOutput.Neighbor.This)) return false;
+            }
+
+            transform = Matrix4x4.identity;
+            return true;
+        }
+
+        private bool ReadNeighborConnection(Vector3Int cell, ITilemap tilemap)
+        {
+            var offset = cell - neighborhoodReads.Position;
+            if (!ReferenceEquals(neighborhoodReads.Tilemap, tilemap) || tilemap == null ||
+                !IsLocalNeighbor(offset))
+                return RuleMatch(TilingRuleOutput.Neighbor.This, tilemap.GetTile(cell));
+
+            int bit = 1 << ((offset.y + 1) * 3 + offset.x + 1);
+            if ((neighborhoodReads.Known & bit) == 0)
+            {
+                bool connected = RuleMatch(TilingRuleOutput.Neighbor.This, tilemap.GetTile(cell));
+                neighborhoodReads.Known |= bit;
+                if (connected) neighborhoodReads.Connected |= bit;
+            }
+            return (neighborhoodReads.Connected & bit) != 0;
+        }
+
+        private static bool IsLocalNeighbor(Vector3Int offset) =>
+            offset.z == 0 && offset.x >= -1 && offset.x <= 1 && offset.y >= -1 && offset.y <= 1;
 
         private bool ValidateInteriorAtlas()
         {

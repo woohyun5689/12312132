@@ -208,7 +208,7 @@ namespace MagneticSpearPrototype
 
         private static Mesh CircleMesh(int segments)
         {
-            if (CircleMeshes.TryGetValue(segments, out var cached))
+            if (CircleMeshes.TryGetValue(segments, out var cached) && cached)
             {
                 return cached;
             }
@@ -236,7 +236,7 @@ namespace MagneticSpearPrototype
             mesh.triangles = triangles;
             mesh.RecalculateBounds();
             mesh.hideFlags = HideFlags.HideAndDontSave;
-            CircleMeshes.Add(segments, mesh);
+            CircleMeshes[segments] = mesh;
             return mesh;
         }
     }

@@ -26,7 +26,7 @@ namespace MagneticSpearPrototype
                 if (MagneticGameManager.Instance && MagneticGameManager.Instance.IsRespawning) return "복귀 중";
                 if (player.HasBufferedThrow) return "회수 후 재투척 대기";
                 if (player.Traversal && player.Traversal.IsAutoApproaching) return "자동 접근 · 거리 보정";
-                if (player.Traversal && player.Traversal.IsActionReady) return "거리 확보 · 다음 액션";
+                if (player.Traversal && player.Traversal.IsActionReady) return "연결 해제 · 다음 액션";
                 if (player.IsPulling) return "당기는 중";
                 return player.Spear.State switch
                 {

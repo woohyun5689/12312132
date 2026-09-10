@@ -2027,11 +2027,10 @@ namespace MagneticSpearPrototypeEditor
             previewRoot.localPosition = Vector3.zero;
             previewRoot.localRotation = Quaternion.identity;
             previewRoot.localScale = Vector3.one;
-            previewRoot.gameObject.SetActive(true);
+            previewRoot.gameObject.SetActive(false);
 
-            // Match the recognizable runtime silhouette instead of showing a tiny
-            // green placeholder. These remain editor-only SpriteRenderers and are
-            // disabled while the procedural Play-mode mesh is active.
+            // Retain the legacy parts for scene migration compatibility, but do
+            // not display this obsolete character beside the reviewed artwork.
             var legacyBody = previewRoot.Find("Body");
             var jacket = previewRoot.Find("Light Gray Short Jacket");
             if (jacket == null && legacyBody != null)

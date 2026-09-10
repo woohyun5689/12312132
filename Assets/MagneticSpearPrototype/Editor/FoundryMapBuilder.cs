@@ -72,6 +72,7 @@ namespace MagneticSpearPrototype.Editor
             RectSprite(preview.transform, "Head", new Vector2(4, 1.57f), new Vector2(0.5f, 0.43f), new Color32(33, 47, 57, 255), 21);
             RectSprite(preview.transform, "Scarf", new Vector2(3.65f, 1.3f), new Vector2(0.8f, 0.17f), Amber, 22);
             controller.editorPlayerPreview = preview;
+            preview.SetActive(false);
             var cameraObject = Child(root.transform, "Main Camera");
             cameraObject.tag = "MainCamera";
             cameraObject.transform.position = new Vector3(15, 7, -10);

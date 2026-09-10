@@ -52,6 +52,13 @@ namespace MagneticSpearPrototype
         public PrototypeBackgroundTheme CurrentStageBackground => PrototypeStageBackgroundState.CurrentTheme;
         public bool CurrentStageCleared => PrototypeStageBackgroundState.CurrentStageCleared;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRuntimeState()
+        {
+            Instance = null;
+            Time.timeScale = 1f;
+        }
+
         public void Initialize(
             MagneticSpearPlayer targetPlayer,
             MagneticSpearWeapon targetSpear,
@@ -899,6 +906,13 @@ namespace MagneticSpearPrototype
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void ResetCache()
         {
+            // Imported audio clips bypass this cache; it owns only synthesized clips.
+            foreach (var clip in SynthClips.Values)
+            {
+                if (!clip) continue;
+                if (Application.isPlaying) Object.Destroy(clip);
+                else Object.DestroyImmediate(clip);
+            }
             SynthClips.Clear();
             database = null;
         }

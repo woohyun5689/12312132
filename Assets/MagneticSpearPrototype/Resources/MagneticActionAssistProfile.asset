@@ -19,7 +19,7 @@ MonoBehaviour:
   MinimumTargetDistance: 3
   DistancePreferenceWeight: 0.35
   AutoApproach: 1
-  ArrivalDistance: 2.6
+  ArrivalDistance: 3.8
   ApproachSpeed: 22
   ApproachAcceleration: 95
   ArrivalPauseDuration: 0.24

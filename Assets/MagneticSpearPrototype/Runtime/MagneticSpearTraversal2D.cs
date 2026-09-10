@@ -52,7 +52,7 @@ namespace MagneticSpearPrototype
         private float approachElapsed;
         private float approachStallTime;
         private float approachBestDistance;
-        private float actionPauseRemaining;
+        private float actionReadyRemaining;
         private Vector2 previousAnchorPosition;
         private const float ActionArrivalTolerance = 0.08f;
         private const float ApproachCollisionSkin = 0.04f;
@@ -72,7 +72,8 @@ namespace MagneticSpearPrototype
         public bool PreserveMomentum => Time.time < carryMomentumUntil;
         public float RopeLength => rope != null ? rope.distance : 0f;
         public bool IsAutoApproaching => HasRope && autoApproaching;
-        public bool IsActionReady => HasRope && assistedTether && arrived;
+        public bool IsActionReady => assistedTether && arrived && !autoApproaching &&
+                                     actionReadyRemaining > 0f;
         public float ActionStopDistance => assistedTether ? actionStopDistance : minimumRopeLength;
 
         public void Initialize(MagneticSpearPlayer player, MagneticSpearWeapon weapon)
@@ -127,7 +128,9 @@ namespace MagneticSpearPrototype
                 if (rope != null && rope.enabled) carryMomentumUntil = Time.time + releaseMomentumTime;
                 if (rope != null) rope.enabled = false;
                 reeling = false;
-                ClearAssistedApproach();
+                // Automatic arrival recalls immediately. Its free-movement action
+                // window survives both Returning and Held; a new throw replaces it.
+                if (!IsActionReady || state == SpearState.Flying) ClearAssistedApproach();
             }
         }
 
@@ -176,7 +179,7 @@ namespace MagneticSpearPrototype
             // Space is an immediate opt-out even on the first grounded approach frame.
             // Raw/manual tethers keep their original grounded jump behaviour.
             if (grounded && !IsAutoApproaching && !IsActionReady) return false;
-            if (HasRope)
+            if (HasRope || IsActionReady)
             {
                 var velocity = body.linearVelocity;
                 ReleaseTether();
@@ -209,7 +212,15 @@ namespace MagneticSpearPrototype
         {
             isPulling = false;
             reeling = false;
-            if (!isActiveAndEnabled || !HasRope) return false;
+            if (!isActiveAndEnabled) return false;
+            if (IsActionReady)
+            {
+                // This timer grants follow-up inputs, never suspension or a hold.
+                actionReadyRemaining = Mathf.Max(0f, actionReadyRemaining - Time.fixedDeltaTime);
+                if (actionReadyRemaining <= 0f) ClearAssistedApproach();
+                return false;
+            }
+            if (!HasRope) return false;
             rope.connectedAnchor = spear.AnchorPosition;
             var offset = spear.AnchorPosition - owner.CorePosition;
             float distance = offset.magnitude;
@@ -235,15 +246,6 @@ namespace MagneticSpearPrototype
                             Mathf.Max(minimumRopeLength, assistance.ArrivalDistance));
                     return ApplyAutomaticApproach(offset, distance, anchorVelocity, out isPulling);
                 }
-                if (actionPauseRemaining > 0f)
-                {
-                    actionPauseRemaining = Mathf.Max(0f, actionPauseRemaining - step);
-                    body.gravityScale = 0f;
-                    body.linearVelocity = LimitApproachVelocity(anchorVelocity, step, out _);
-                    rope.distance = Mathf.Max(actionStopDistance, distance);
-                    ClearWallPose();
-                    return true;
-                }
             }
             if (!assistedTether && !arrived &&
                 distance <= Mathf.Max(owner.MovementSettings.ArrivalRadius, minimumRopeLength + 0.15f))
@@ -261,8 +263,7 @@ namespace MagneticSpearPrototype
             velocity += tangent * (Vector2.Dot(Vector2.right * input.x, tangent) *
                                     swingAcceleration * Time.fixedDeltaTime);
             float reelLimit = assistedTether ? actionStopDistance : minimumRopeLength;
-            // After the arrival latch, only an explicit Q press reels again. It can
-            // shorten a new swing, but never pulls the assisted body into the anchor.
+            // Manual tethers keep their explicit Q-to-reel behaviour.
             reeling = pullRequested && (!assistedTether || distance > reelLimit + ActionArrivalTolerance);
             if (reeling)
             {
@@ -408,27 +409,41 @@ namespace MagneticSpearPrototype
 
         private void FinishAutomaticApproach(Vector2 anchorVelocity, float distance)
         {
+            bool terrain = !spear.IsDamageableAnchor;
+            var radial = (spear.AnchorPosition - owner.CorePosition).normalized;
             autoApproaching = false;
             reeling = false;
-            // Brake before entry, then remove the remaining closing/tangential drift.
-            // Early recall/jump still releases the original approach momentum.
-            body.linearVelocity = LimitApproachVelocity(anchorVelocity, Time.fixedDeltaTime, out _);
-            body.gravityScale = 0f;
+            // Finish before the long spear's tail reaches the body, then vault
+            // into ordinary airborne movement instead of parking at the grip.
+            // Enemy arrivals retain their real strike range without a launch away.
+            var departure = anchorVelocity;
+            if (terrain)
+            {
+                float horizontal = Mathf.Abs(input.x) > 0.1f ? input.x : radial.x;
+                departure.x += horizontal * owner.MovementSettings.RunSpeed;
+                if (radial.y > 0.1f || !grounded && radial.y >= -0.1f)
+                    departure.y = Mathf.Max(departure.y, 10f);
+            }
+            body.linearVelocity = LimitApproachVelocity(departure, Time.fixedDeltaTime, out _);
+            body.gravityScale = owner.MovementSettings.GravityScale;
             rope.distance = Mathf.Max(actionStopDistance, distance);
-            actionPauseRemaining = Mathf.Max(0f, MagneticActionAssistProfile.Current.ArrivalPauseDuration);
+            rope.enabled = false;
+            carryMomentumUntil = 0f;
+            actionReadyRemaining = Mathf.Max(0f, MagneticActionAssistProfile.Current.ArrivalPauseDuration);
             if (!arrived)
             {
                 arrived = true;
                 owner.NotifyTetherArrival();
             }
+            spear.BeginReturn();
         }
 
         private void ClearAssistedApproach()
         {
-            if ((autoApproaching || actionPauseRemaining > 0f) && body != null && owner != null)
+            if (assistedTether && body != null && owner != null)
                 body.gravityScale = owner.MovementSettings.GravityScale;
             assistedTether = autoApproaching = false;
-            approachElapsed = approachStallTime = actionPauseRemaining = 0f;
+            approachElapsed = approachStallTime = actionReadyRemaining = 0f;
             approachBestDistance = 0f;
         }
 
@@ -491,11 +506,14 @@ namespace MagneticSpearPrototype
 
         public void ReleaseTether()
         {
+            bool leavingArrival = IsActionReady;
             ClearAssistedApproach();
             if (rope != null) rope.enabled = false;
             if (spear != null && spear.State == SpearState.Anchored) spear.BeginReturn();
             reeling = false;
-            carryMomentumUntil = Time.time + releaseMomentumTime;
+            // Arrival has already braked. Give the next direction full air control;
+            // an early jump/recall out of a moving pull still carries its momentum.
+            carryMomentumUntil = leavingArrival ? 0f : Time.time + releaseMomentumTime;
         }
 
         public void ResetState()

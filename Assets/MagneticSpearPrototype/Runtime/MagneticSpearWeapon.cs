@@ -33,9 +33,18 @@ namespace MagneticSpearPrototype
         private MeshRenderer shaftRenderer;
         private MeshRenderer stateRenderer;
         private Transform spearVisualRoot;
-        private Transform spearBladeVisual;
+        private Transform spearTipVisual;
+        private Transform spearTailVisual;
+        private float spearTailRadius;
+        private SpriteRenderer spearSpriteRenderer;
+        private Vector3 spearVisualTipOffset;
         private const float SpearVisualLengthScale = 0.63f;
         private const float SpearVisualTipLocalX = 2.41f;
+        private const string SuppliedSpearResourcePath = "ReviewedTraversal/Spear";
+        // Source pixels use Unity's bottom-left origin. The original shaft runs
+        // diagonally; rotate the sprite only, keeping physics along transform.right.
+        private static readonly Vector2 SuppliedSpearGripPixel = new(24.5f, 25.5f);
+        private static readonly Vector2 SuppliedSpearTipPixel = new(56.5f, 9.5f);
         private TrailRenderer trail;
         private float returnTimer;
         private float offscreenTimer;
@@ -58,10 +67,13 @@ namespace MagneticSpearPrototype
                                           owner != null && owner.CanShowThrowAim;
         public float ActionAimDistance => ActionAimAvailable ? previewAimDistance : 0f;
         public bool VisualAimGuideVisible => aimGuide != null && aimGuide.enabled;
-        public Vector2 VisualTipPosition => spearBladeVisual != null
-            ? (Vector2)spearBladeVisual.TransformPoint(new Vector3(0.5f, 0f, 0f)) : Position;
+        public bool UsesSuppliedSpearSprite => spearSpriteRenderer != null && spearSpriteRenderer.sprite != null;
+        public Vector2 VisualTipPosition => spearTipVisual != null
+            ? (Vector2)spearTipVisual.position : Position;
         public float VisualTipAlignmentError => State == SpearState.Anchored
             ? Vector2.Distance(VisualTipPosition, AnchorPosition) : 0f;
+        public Vector2 VisualTailPosition => spearTailVisual ? (Vector2)spearTailVisual.position : Position;
+        public float VisualTailRadius => spearTailRadius;
         public Vector2 VisualGripPosition => spearVisualRoot != null
             ? (Vector2)spearVisualRoot.position : Position;
         private PrototypePlayerCombatDefinition CombatSettings =>
@@ -684,24 +696,8 @@ namespace MagneticSpearPrototype
             // resized and offset, so visual contact cannot change reach or hits.
             spearVisualRoot = new GameObject("Spear Visuals - Tip Aligned").transform;
             spearVisualRoot.SetParent(transform, false);
-            spearVisualRoot.localScale = new Vector3(SpearVisualLengthScale, 0.74f, 1f);
-            var shaft = PrototypeShapeFactory.Box(spearVisualRoot, "Spear Shaft", Vector2.zero, new Vector2(3.35f, 0.14f),
-                new Color(0.18f, 0.22f, 0.28f), 30);
-            shaft.transform.localPosition = new Vector3(0.2f, 0f, 0f);
-            shaftRenderer = shaft.GetComponent<MeshRenderer>();
-
-            var blade = PrototypeShapeFactory.Triangle(spearVisualRoot, "Double-edged Spear Tip", Vector2.zero,
-                new Vector2(0.72f, 0.62f), new Color(0.85f, 0.89f, 0.93f), 31);
-            blade.transform.localPosition = new Vector3(2.05f, 0f, 0f);
-            spearBladeVisual = blade.transform;
-            var cap = PrototypeShapeFactory.Box(spearVisualRoot, "Rear Cap", Vector2.zero, new Vector2(0.32f, 0.32f),
-                new Color(0.25f, 0.31f, 0.38f), 31);
-            cap.transform.localPosition = new Vector3(-1.58f, 0f, 0f);
-
-            var state = PrototypeShapeFactory.Circle(spearVisualRoot, "State Ring", Vector2.zero, new Vector2(0.34f, 0.34f),
-                new Color(1f, 0.35f, 0.24f), 32, 16);
-            state.transform.localPosition = new Vector3(-1.18f, 0f, 0f);
-            stateRenderer = state.GetComponent<MeshRenderer>();
+            if (!BuildSuppliedSpearVisual()) BuildFallbackSpearVisual();
+            spearVisualTipOffset = transform.InverseTransformPoint(spearTipVisual.position);
             trail = PrototypeShapeFactory.Trail(gameObject, "Spear State Trail",
                 new Color(0.24f, 0.77f, 1f, 0.9f), new Color(0.24f, 0.77f, 1f, 0f), 0.18f, 0.14f, 29);
 
@@ -720,6 +716,65 @@ namespace MagneticSpearPrototype
             aimReticle.enabled = false;
         }
 
+        private bool BuildSuppliedSpearVisual()
+        {
+            var sprite = Resources.Load<Sprite>(SuppliedSpearResourcePath);
+            if (sprite == null) return false;
+
+            var artwork = new GameObject("Supplied Spear Sprite").transform;
+            artwork.SetParent(spearVisualRoot, false);
+            spearSpriteRenderer = artwork.gameObject.AddComponent<SpriteRenderer>();
+            spearSpriteRenderer.sprite = sprite;
+            spearSpriteRenderer.sortingOrder = 31;
+            spearSpriteRenderer.color = Color.white;
+
+            var grip = (SuppliedSpearGripPixel - sprite.pivot) / sprite.pixelsPerUnit;
+            var tip = (SuppliedSpearTipPixel - sprite.pivot) / sprite.pixelsPerUnit;
+            var axis = tip - grip;
+            var rotation = Quaternion.Euler(0f, 0f, -Mathf.Atan2(axis.y, axis.x) * Mathf.Rad2Deg);
+            // Preserve the established hand-to-tip reach without distorting the
+            // supplied pixel art or altering projectile range and collision casts.
+            var scale = SpearVisualTipLocalX * SpearVisualLengthScale / axis.magnitude;
+            artwork.localRotation = rotation;
+            artwork.localScale = Vector3.one * scale;
+            artwork.localPosition = -(rotation * ((Vector3)grip * scale));
+
+            spearTipVisual = new GameObject("Spear Artwork Tip").transform;
+            spearTipVisual.SetParent(artwork, false);
+            spearTipVisual.localPosition = tip;
+            spearTailVisual = new GameObject("Spear Artwork Tail").transform;
+            spearTailVisual.SetParent(artwork, false);
+            spearTailVisual.localPosition = (new Vector2(4.5f, 35.5f) - sprite.pivot) / sprite.pixelsPerUnit;
+            spearTailRadius = 5f / sprite.pixelsPerUnit * scale;
+            return true;
+        }
+
+        private void BuildFallbackSpearVisual()
+        {
+            spearVisualRoot.localScale = new Vector3(SpearVisualLengthScale, 0.74f, 1f);
+            var shaft = PrototypeShapeFactory.Box(spearVisualRoot, "Spear Shaft", Vector2.zero, new Vector2(3.35f, 0.14f),
+                new Color(0.18f, 0.22f, 0.28f), 30);
+            shaft.transform.localPosition = new Vector3(0.2f, 0f, 0f);
+            shaftRenderer = shaft.GetComponent<MeshRenderer>();
+
+            var blade = PrototypeShapeFactory.Triangle(spearVisualRoot, "Double-edged Spear Tip", Vector2.zero,
+                new Vector2(0.72f, 0.62f), new Color(0.85f, 0.89f, 0.93f), 31);
+            blade.transform.localPosition = new Vector3(2.05f, 0f, 0f);
+            spearTipVisual = new GameObject("Spear Fallback Tip").transform;
+            spearTipVisual.SetParent(blade.transform, false);
+            spearTipVisual.localPosition = new Vector3(0.5f, 0f, 0f);
+            var cap = PrototypeShapeFactory.Box(spearVisualRoot, "Rear Cap", Vector2.zero, new Vector2(0.32f, 0.32f),
+                new Color(0.25f, 0.31f, 0.38f), 31);
+            cap.transform.localPosition = new Vector3(-1.58f, 0f, 0f);
+            spearTailVisual = cap.transform;
+            spearTailRadius = cap.GetComponent<MeshRenderer>().bounds.extents.magnitude;
+
+            var state = PrototypeShapeFactory.Circle(spearVisualRoot, "State Ring", Vector2.zero, new Vector2(0.34f, 0.34f),
+                new Color(1f, 0.35f, 0.24f), 32, 16);
+            state.transform.localPosition = new Vector3(-1.18f, 0f, 0f);
+            stateRenderer = state.GetComponent<MeshRenderer>();
+        }
+
         internal void SetReviewedBodyVisible(bool visible)
         {
             // The reviewed body already contains its held spear. Keep the live
@@ -736,21 +791,31 @@ namespace MagneticSpearPrototype
                     trail.Clear();
                 }
             }
+            // The player calls this again after selecting and positioning its
+            // LateUpdate sprite, keeping the visible grip on that frame's hand.
+            UpdateVisualAlignment();
+        }
+
+        private void UpdateVisualAlignment()
+        {
+            if (spearVisualRoot == null) return;
+            spearVisualRoot.localRotation = Quaternion.identity;
+            if (State == SpearState.Held)
+            {
+                var gripOffset = Vector3.zero;
+                if (owner != null && owner.TryGetReviewedTraversalGrip(out var worldGrip))
+                    gripOffset = transform.InverseTransformPoint(worldGrip);
+                var thrust = owner != null ? owner.VisualAttackStrength * .30f : 0f;
+                spearVisualRoot.localPosition = gripOffset + new Vector3(thrust, 0f, 0f);
+            }
+            // Only artwork moves: the projectile, catch point, aim and anchor
+            // retain their existing gameplay coordinates in every state.
+            else spearVisualRoot.localPosition = -spearVisualTipOffset;
         }
 
         private void ApplyVisualState()
         {
             SetReviewedBodyVisible(owner != null && owner.ReviewedSpriteContainsSpear);
-            if (spearVisualRoot != null)
-            {
-                // Flying/anchored/returning use tip-first positioning at the
-                // existing physics point. Held uses the grip at CatchPoint.
-                var held = State == SpearState.Held;
-                var thrust = held && owner != null ? owner.VisualAttackStrength * 0.30f : 0f;
-                spearVisualRoot.localPosition = new Vector3(held ? thrust :
-                    -SpearVisualTipLocalX * SpearVisualLengthScale, 0f, 0f);
-                spearVisualRoot.localRotation = Quaternion.identity;
-            }
             if (State != SpearState.Held)
             {
                 if (aimGuide != null) aimGuide.enabled = false;
