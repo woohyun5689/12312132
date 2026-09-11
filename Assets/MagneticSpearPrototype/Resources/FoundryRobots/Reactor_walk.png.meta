@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 50a1090d7b547904fb24c2c1b6619418
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2526889536402034290
+    second: Reactor_walk_0
+  - first:
+      213: 7683826230165726024
+    second: Reactor_walk_1
+  - first:
+      213: -8148817606404474152
+    second: Reactor_walk_2
+  - first:
+      213: 7535073799259517709
+    second: Reactor_walk_3
+  - first:
+      213: 887586592996326342
+    second: Reactor_walk_4
+  - first:
+      213: -4133137862778386726
+    second: Reactor_walk_5
+  - first:
+      213: -7575892211191529586
+    second: Reactor_walk_6
+  - first:
+      213: -43351064182952790
+    second: Reactor_walk_7
+  - first:
+      213: 7220214124294048921
+    second: Reactor_walk_8
+  - first:
+      213: 7912064364535200907
+    second: Reactor_walk_9
+  - first:
+      213: -3936382161160107148
+    second: Reactor_walk_10
+  - first:
+      213: 5724477519945153980
+    second: Reactor_walk_11
+  - first:
+      213: -8005271778962093362
+    second: Reactor_walk_12
+  - first:
+      213: 5158241907017135984
+    second: Reactor_walk_13
+  - first:
+      213: -7567190849612773811
+    second: Reactor_walk_14
+  - first:
+      213: -4655690371262357556
+    second: Reactor_walk_15
+  - first:
+      213: 6424628464639090592
+    second: Reactor_walk_16
+  - first:
+      213: 2659666918620843952
+    second: Reactor_walk_17
+  - first:
+      213: 5508210542166906436
+    second: Reactor_walk_18
+  - first:
+      213: -5816660469302206730
+    second: Reactor_walk_19
+  - first:
+      213: 3661272955925624520
+    second: Reactor_walk_20
+  - first:
+      213: 3142334624936864246
+    second: Reactor_walk_21
+  - first:
+      213: -8781418152928956324
+    second: Reactor_walk_22
+  - first:
+      213: 6286451391944595186
+    second: Reactor_walk_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reactor_walk_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81fa1cca5faeecd0800000000000000
+      internalID: -2526889536402034290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8436bd4ee3f62aa60800000000000000
+      internalID: 7683826230165726024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daffceaf8599ee80800000000000000
+      internalID: -8148817606404474152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_3
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d037739a2b5f19860800000000000000
+      internalID: 7535073799259517709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cbf1febd47515c00800000000000000
+      internalID: 887586592996326342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad68069130524a6c0800000000000000
+      internalID: -4133137862778386726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fb7473c260dd690800000000000000
+      internalID: -7575892211191529586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_7
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac6db2df6cf56ff0800000000000000
+      internalID: -43351064182952790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_8
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c0ec0ed7a533460800000000000000
+      internalID: 7220214124294048921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8cb520ae9c4dcd60800000000000000
+      internalID: 7912064364535200907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_10
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b0edfb7492f59c0800000000000000
+      internalID: -3936382161160107148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_11
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbd3a0d89fd617f40800000000000000
+      internalID: 5724477519945153980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_12
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca41841bbf87e090800000000000000
+      internalID: -8005271778962093362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_13
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0773a455fa1c59740800000000000000
+      internalID: 5158241907017135984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_14
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d468e35d300fbf690800000000000000
+      internalID: -7567190849612773811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_15
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf53b4364aa36fb0800000000000000
+      internalID: -4655690371262357556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af1da8ac8dd82950800000000000000
+      internalID: 6424628464639090592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfc04198f809e420800000000000000
+      internalID: 2659666918620843952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_18
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4469be9ed48117c40800000000000000
+      internalID: 5508210542166906436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe5f240f12174fa0800000000000000
+      internalID: -5816660469302206730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6f0bbea547fc230800000000000000
+      internalID: 3661272955925624520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 1
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9a5cc41b0db9b20800000000000000
+      internalID: 3142334624936864246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50b08247b2222680800000000000000
+      internalID: -8781418152928956324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Reactor_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 1
+        width: 31
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f61e92eb36fd3750800000000000000
+      internalID: 6286451391944595186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reactor_walk_0: -2526889536402034290
+      Reactor_walk_1: 7683826230165726024
+      Reactor_walk_10: -3936382161160107148
+      Reactor_walk_11: 5724477519945153980
+      Reactor_walk_12: -8005271778962093362
+      Reactor_walk_13: 5158241907017135984
+      Reactor_walk_14: -7567190849612773811
+      Reactor_walk_15: -4655690371262357556
+      Reactor_walk_16: 6424628464639090592
+      Reactor_walk_17: 2659666918620843952
+      Reactor_walk_18: 5508210542166906436
+      Reactor_walk_19: -5816660469302206730
+      Reactor_walk_2: -8148817606404474152
+      Reactor_walk_20: 3661272955925624520
+      Reactor_walk_21: 3142334624936864246
+      Reactor_walk_22: -8781418152928956324
+      Reactor_walk_23: 6286451391944595186
+      Reactor_walk_3: 7535073799259517709
+      Reactor_walk_4: 887586592996326342
+      Reactor_walk_5: -4133137862778386726
+      Reactor_walk_6: -7575892211191529586
+      Reactor_walk_7: -43351064182952790
+      Reactor_walk_8: 7220214124294048921
+      Reactor_walk_9: 7912064364535200907
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -35,6 +35,8 @@ namespace MagneticSpearPrototype
 
         internal void NotifySpearVisualThrow(Vector2 direction)
         {
+            if (playerEffects) playerEffects.StopAttack();
+            CancelActiveAttack();
             visualThrowTimer = VisualThrowDuration;
             visualActionDirection = direction.sqrMagnitude > 0.001f ? direction.normalized : aimDirection;
             SelectReviewedThrow(visualActionDirection);
@@ -59,6 +61,8 @@ namespace MagneticSpearPrototype
 
         private void OnDisable()
         {
+            if (playerEffects) playerEffects.Clear();
+            CancelActiveAttack();
             ResetActionVisuals();
             if (movementTrail != null)
             {

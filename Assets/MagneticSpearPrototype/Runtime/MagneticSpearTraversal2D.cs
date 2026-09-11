@@ -42,6 +42,7 @@ namespace MagneticSpearPrototype
         private bool reeling;
         private int wallSide;
         private int lastWallSide;
+        private bool touchedNonClimbableWall;
         private float lastWallTime = -100f;
         private float reattachAt;
         private float horizontalControlAt;
@@ -140,6 +141,7 @@ namespace MagneticSpearPrototype
             input = movementInput;
             grounded = isGrounded;
             wallSide = 0;
+            touchedNonClimbableWall = false;
             // Up + toward the wall can start a climb from the floor. Ordinary
             // grounded movement/jumps keep their original priority otherwise.
             if (!isActiveAndEnabled || (grounded && input.y <= 0.1f) || Time.time < reattachAt)
@@ -158,20 +160,43 @@ namespace MagneticSpearPrototype
                 lastWallSide = wallSide;
                 lastWallTime = Time.time;
             }
-            else ClearWallPose();
+            else
+            {
+                ClearWallPose();
+                // Contact with a forbidden panel also cancels the grace window
+                // inherited from the last climbable wall.
+                if (touchedNonClimbableWall)
+                {
+                    lastWallSide = 0;
+                    lastWallTime = -100f;
+                }
+            }
         }
 
         private bool ProbeWall(int side, ContactFilter2D filter)
         {
             int count = capsule.Cast(Vector2.right * side, filter, wallHits, wallProbeDistance);
+            float climbableDistance = float.PositiveInfinity;
+            float blockedDistance = float.PositiveInfinity;
             for (int i = 0; i < count; i++)
             {
                 var hit = wallHits[i];
                 if (!hit.collider || hit.collider.isTrigger || hit.collider.attachedRigidbody == body) continue;
-                if (hit.normal.x * side < -0.65f &&
-                    hit.collider.GetComponentInParent<GroundSurface2D>() != null) return true;
+                if (hit.normal.x * side >= -0.65f) continue;
+                var target = PrototypeComponentLookup.FindInterfaceInParents<IPrototypeMagneticTarget>(hit.collider);
+                bool climbable = hit.collider.GetComponentInParent<GroundSurface2D>() != null &&
+                    target != null && target.CanAnchor(Vector2.right * side, hit.point);
+                if (climbable) climbableDistance = Mathf.Min(climbableDistance, hit.distance);
+                else blockedDistance = Mathf.Min(blockedDistance, hit.distance);
             }
-            return false;
+            // A nearby magnetic collider behind a non-stick panel cannot supply
+            // a grip through it. At a shared seam, the blocking face wins ties.
+            if (blockedDistance <= climbableDistance && !float.IsPositiveInfinity(blockedDistance))
+            {
+                touchedNonClimbableWall = true;
+                return false;
+            }
+            return !float.IsPositiveInfinity(climbableDistance);
         }
 
         public bool TryTraversalJump()

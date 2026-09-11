@@ -1,0 +1,24 @@
+using UnityEngine;
+
+namespace MagneticSpearPrototype
+{
+    public sealed partial class MagneticSpearPlayer
+    {
+        private ReviewedPlayerEffects playerEffects;
+        internal ReviewedPlayerEffects Effects
+        {
+            get
+            {
+                if (!Application.isPlaying) return null;
+                if (!playerEffects) playerEffects = GetComponent<ReviewedPlayerEffects>() ?? gameObject.AddComponent<ReviewedPlayerEffects>();
+                return playerEffects;
+            }
+        }
+        internal void NotifyEffectSpearState(SpearState state)
+        {
+            // RecoverAt/ForceHeld must never instantiate effects merely to clear them.
+            if (state == SpearState.Held) { if (playerEffects) playerEffects.SpearState(state); }
+            else Effects?.SpearState(state);
+        }
+    }
+}

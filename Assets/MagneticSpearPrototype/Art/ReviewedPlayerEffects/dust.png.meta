@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 0db31e2f7f2219d47898221c297a12ea
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1595736872862477925
+    second: dust_0
+  - first:
+      213: 2220361516922240005
+    second: dust_1
+  - first:
+      213: -3900193300909595132
+    second: dust_2
+  - first:
+      213: 7302673073982842297
+    second: dust_3
+  - first:
+      213: 1051091026966099959
+    second: dust_4
+  - first:
+      213: -3246277489707905420
+    second: dust_5
+  - first:
+      213: 5145894643363775658
+    second: dust_6
+  - first:
+      213: -4390563669279041178
+    second: dust_7
+  - first:
+      213: -7137576525838783544
+    second: dust_8
+  - first:
+      213: -3946273261508121640
+    second: dust_9
+  - first:
+      213: -7737183391038755057
+    second: dust_10
+  - first:
+      213: 4978575293975812359
+    second: dust_11
+  - first:
+      213: 1851757496178759658
+    second: dust_12
+  - first:
+      213: -7035434229779757533
+    second: dust_13
+  - first:
+      213: -1125901921347072054
+    second: dust_14
+  - first:
+      213: 814370457303910616
+    second: dust_15
+  - first:
+      213: -2299466653183904843
+    second: dust_16
+  - first:
+      213: -7661167773020261152
+    second: dust_17
+  - first:
+      213: 8466743209430496507
+    second: dust_18
+  - first:
+      213: 4818491522967707748
+    second: dust_19
+  - first:
+      213: -3998144037945621491
+    second: dust_20
+  - first:
+      213: 5145718147532844350
+    second: dust_21
+  - first:
+      213: -8327904993427275425
+    second: dust_22
+  - first:
+      213: -7603375651359362919
+    second: dust_23
+  - first:
+      213: -6374375189964689590
+    second: dust_24
+  - first:
+      213: -6318163051811404967
+    second: dust_25
+  - first:
+      213: 2721281430338893161
+    second: dust_26
+  - first:
+      213: -6860688837523773182
+    second: dust_27
+  - first:
+      213: -4134767507997426437
+    second: dust_28
+  - first:
+      213: 372019237300483988
+    second: dust_29
+  - first:
+      213: 2099622190700919483
+    second: dust_30
+  - first:
+      213: -975358506778175609
+    second: dust_31
+  - first:
+      213: -3304176565595565828
+    second: dust_32
+  - first:
+      213: -9119262419729580070
+    second: dust_33
+  - first:
+      213: 3942132159922764895
+    second: dust_34
+  - first:
+      213: 9201925879829760928
+    second: dust_35
+  - first:
+      213: 5255809508131909634
+    second: dust_36
+  - first:
+      213: 7845357662498896431
+    second: dust_37
+  - first:
+      213: 3362797331989598728
+    second: dust_38
+  - first:
+      213: 7653579729977704252
+    second: dust_39
+  - first:
+      213: 8767080317091186785
+    second: dust_40
+  - first:
+      213: -1361953222451975620
+    second: dust_41
+  - first:
+      213: -2661328878280317207
+    second: dust_42
+  - first:
+      213: -9079168775485583745
+    second: dust_43
+  - first:
+      213: -7625659962966481640
+    second: dust_44
+  - first:
+      213: 2918504963293721264
+    second: dust_45
+  - first:
+      213: 5298244699781309122
+    second: dust_46
+  - first:
+      213: -7268843860549932706
+    second: dust_47
+  - first:
+      213: 4626143284123014360
+    second: dust_48
+  - first:
+      213: 5785078303841922219
+    second: dust_49
+  - first:
+      213: 9170212507718600634
+    second: dust_50
+  - first:
+      213: 6857653282639914674
+    second: dust_51
+  - first:
+      213: -9022215797544236778
+    second: dust_52
+  - first:
+      213: 6167888328920577511
+    second: dust_53
+  - first:
+      213: -6311427150175064088
+    second: dust_00
+  - first:
+      213: 5971743379703391053
+    second: dust_01
+  - first:
+      213: 3840949703134417366
+    second: dust_02
+  - first:
+      213: -2430056260889702629
+    second: dust_03
+  - first:
+      213: -4117386758705210181
+    second: dust_04
+  - first:
+      213: -137839062646131808
+    second: dust_05
+  - first:
+      213: 8792598839953980182
+    second: dust_06
+  - first:
+      213: 2485080681636785871
+    second: dust_07
+  - first:
+      213: 63506053143698312
+    second: dust_08
+  - first:
+      213: 1041328899392490057
+    second: dust_09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dust_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 164
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef2f00427e4968a0800000000000000
+      internalID: -6311427150175064088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_01
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 164
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43e205d6f4efd250800000000000000
+      internalID: 5971743379703391053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_02
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 164
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1187f976bcd4530800000000000000
+      internalID: 3840949703134417366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_03
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 164
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f8479a4b4b64ed0800000000000000
+      internalID: -2430056260889702629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc9a7cce8a1cd6c0800000000000000
+      internalID: -4117386758705210181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_05
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 82
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a3fdc25a1c461ef0800000000000000
+      internalID: -137839062646131808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_06
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 82
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bf7fb4f06950a70800000000000000
+      internalID: 8792598839953980182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_07
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 82
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce6523a6b7cc7220800000000000000
+      internalID: 2485080681636785871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b97ba3b6e91e000800000000000000
+      internalID: 63506053143698312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_09
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a43a6ed1b837e00800000000000000
+      internalID: 1041328899392490057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_10
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f251ff2b000a490800000000000000
+      internalID: -7737183391038755057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dust_11
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 0
+        width: 84
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709d6fc2ad3771540800000000000000
+      internalID: 4978575293975812359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dust_0: -1595736872862477925
+      dust_00: -6311427150175064088
+      dust_01: 5971743379703391053
+      dust_02: 3840949703134417366
+      dust_03: -2430056260889702629
+      dust_04: -4117386758705210181
+      dust_05: -137839062646131808
+      dust_06: 8792598839953980182
+      dust_07: 2485080681636785871
+      dust_08: 63506053143698312
+      dust_09: 1041328899392490057
+      dust_1: 2220361516922240005
+      dust_10: -7737183391038755057
+      dust_11: 4978575293975812359
+      dust_12: 1851757496178759658
+      dust_13: -7035434229779757533
+      dust_14: -1125901921347072054
+      dust_15: 814370457303910616
+      dust_16: -2299466653183904843
+      dust_17: -7661167773020261152
+      dust_18: 8466743209430496507
+      dust_19: 4818491522967707748
+      dust_2: -3900193300909595132
+      dust_20: -3998144037945621491
+      dust_21: 5145718147532844350
+      dust_22: -8327904993427275425
+      dust_23: -7603375651359362919
+      dust_24: -6374375189964689590
+      dust_25: -6318163051811404967
+      dust_26: 2721281430338893161
+      dust_27: -6860688837523773182
+      dust_28: -4134767507997426437
+      dust_29: 372019237300483988
+      dust_3: 7302673073982842297
+      dust_30: 2099622190700919483
+      dust_31: -975358506778175609
+      dust_32: -3304176565595565828
+      dust_33: -9119262419729580070
+      dust_34: 3942132159922764895
+      dust_35: 9201925879829760928
+      dust_36: 5255809508131909634
+      dust_37: 7845357662498896431
+      dust_38: 3362797331989598728
+      dust_39: 7653579729977704252
+      dust_4: 1051091026966099959
+      dust_40: 8767080317091186785
+      dust_41: -1361953222451975620
+      dust_42: -2661328878280317207
+      dust_43: -9079168775485583745
+      dust_44: -7625659962966481640
+      dust_45: 2918504963293721264
+      dust_46: 5298244699781309122
+      dust_47: -7268843860549932706
+      dust_48: 4626143284123014360
+      dust_49: 5785078303841922219
+      dust_5: -3246277489707905420
+      dust_50: 9170212507718600634
+      dust_51: 6857653282639914674
+      dust_52: -9022215797544236778
+      dust_53: 6167888328920577511
+      dust_6: 5145894643363775658
+      dust_7: -4390563669279041178
+      dust_8: -7137576525838783544
+      dust_9: -3946273261508121640
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

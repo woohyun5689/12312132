@@ -13,9 +13,13 @@ namespace MagneticSpearPrototype
         public Camera stageCamera;
         public GameObject editorPlayerPreview;
         public PhysicsMaterial2D surfaceMaterial;
+        // Match the character size preferred in the 1x Game-view preview:
+        // previous size 12.5 * (642px viewport / 1080px output).
+        // This framing is part of the game, independent of editor zoom.
+        public const float DefaultGameplayCameraSize = 7.4305556f;
         [Header("플레이 화면")]
-        [Min(1f), Tooltip("카메라에 보이는 높이의 절반입니다. 12.5이면 캐릭터가 화면 높이의 약 8%입니다.")]
-        public float cameraOrthographicSize = 12.5f;
+        [Min(1f), Tooltip("게임 카메라에 보이는 높이의 절반입니다. 기본 7.43은 기존 1x 미리보기에서 선호한 캐릭터 크기에 맞춘 구도입니다.")]
+        public float cameraOrthographicSize = DefaultGameplayCameraSize;
         [Header("Authored Map Bounds")]
         public Vector2 cameraMinimum = new Vector2(7, 6);
         public Vector2 cameraMaximum = new Vector2(252, 104);
@@ -43,12 +47,14 @@ namespace MagneticSpearPrototype
         private GUIStyle centeredStyle;
         private Font hudFont;
         private FoundrySurfaceReadability surfaceReadability;
+        private FoundryPlacedFrameLayout placedFrames;
         private FoundryRuleTileTerrain ruleTileTerrain;
 
         public bool IsPaused => paused;
         public bool IsCleared => cleared;
         private bool UsesWallPanelTiles => ruleTileTerrain && ruleTileTerrain.isActiveAndEnabled &&
             ruleTileTerrain.IsReady && ruleTileTerrain.WallPanel;
+        private bool UsesStructuralBorders => placedFrames && placedFrames.isActiveAndEnabled;
         private bool UsesYellowBlackSurfaces => UsesWallPanelTiles || (surfaceReadability && surfaceReadability.isActiveAndEnabled &&
             surfaceReadability.Enabled && surfaceReadability.YellowBlackSurfaceMode);
 
@@ -63,6 +69,7 @@ namespace MagneticSpearPrototype
         private void Awake()
         {
             surfaceReadability = GetComponentInChildren<FoundrySurfaceReadability>(true);
+            placedFrames = GetComponentInChildren<FoundryPlacedFrameLayout>(true);
             ruleTileTerrain = GetComponentInChildren<FoundryRuleTileTerrain>(true);
             if (editorPlayerPreview) editorPlayerPreview.SetActive(false);
             Time.timeScale = 1f;
@@ -93,6 +100,8 @@ namespace MagneticSpearPrototype
             var manager = managerObject.AddComponent<MagneticGameManager>();
             manager.Initialize(player, spear, null, null, playerStart.position);
             manager.BeginGame();
+            var robotCampaign = Resources.Load<FoundryRobotCampaign>(FoundryRobotCampaign.ResourcePath);
+            if (robotCampaign) robotCampaign.Spawn(transform, player, manager);
             // Reuse damage/respawn coroutines, with a traversal-specific HUD below.
             manager.enabled = false;
 
@@ -250,7 +259,7 @@ namespace MagneticSpearPrototype
                     if (UsesYellowBlackSurfaces)
                         DrawPanel(new Rect(controls.SurfaceSwatch.x - 1f, controls.SurfaceSwatch.y - 1f, 12f, 12f),
                             new Color(.56f, .59f, .58f));
-                    DrawPanel(controls.SurfaceSwatch, UsesYellowBlackSurfaces
+                    DrawPanel(controls.SurfaceSwatch, UsesStructuralBorders ? new Color(.56f, .59f, .62f) : UsesYellowBlackSurfaces
                         ? new Color(.035f, .035f, .035f) : new Color(0.24f, 0.9f, 0.83f));
                     GUI.Label(controls.Surface, controls.SurfaceText, panelStyle);
                     GUI.Label(controls.Hazard, controls.HazardText, mutedStyle);
@@ -290,9 +299,11 @@ namespace MagneticSpearPrototype
                 "Q   추가 당기기     R   창 회수 · 자동 접근 취소\n" +
                 "Shift   대시     좌클릭   공격 · 공중 점프 회복\n" +
                 "Esc   일시정지     Backspace   체크포인트 재시작", panelStyle, 434f);
-            string surfaceText = WrappedGuidanceText(UsesWallPanelTiles ? "검은 벽·천장 타일: 창 부착 가능" : UsesYellowBlackSurfaces
+            bool structuralBorders = UsesStructuralBorders;
+            string surfaceText = WrappedGuidanceText(structuralBorders ? "회색 벽·천장: 창 부착 가능" : UsesWallPanelTiles ? "검은 벽·천장 타일: 창 부착 가능" : UsesYellowBlackSurfaces
                 ? "검은 표면: 창 부착 가능" : "벽·천장에 창을 부착해 이동", panelStyle, 414f);
-            string hazardText = WrappedGuidanceText(UsesWallPanelTiles
+            string hazardText = WrappedGuidanceText(structuralBorders
+                ? "노란 벽·천장: 창 부착·벽타기 불가\n바닥 프레임: 회색     붉은 장치: 위험" : UsesWallPanelTiles
                 ? "노란 경고 패널: 창 부착 불가 · 벽타기는 가능\n일반 바닥: 비부착     붉은 장치: 위험" : UsesYellowBlackSurfaces
                 ? "노란 표면: 창 부착 불가 · 벽타기는 가능\n붉은 장치: 위험"
                 : "비부착 바닥·철판: 튕김     붉은 장치: 위험", mutedStyle, 434f);

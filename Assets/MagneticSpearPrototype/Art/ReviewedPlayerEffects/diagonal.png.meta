@@ -1,0 +1,423 @@
+fileFormatVersion: 2
+guid: 452ea66b197edb745a9396bb377f3a00
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4798468192224767392
+    second: diagonal_0
+  - first:
+      213: 1039711006850857353
+    second: diagonal_1
+  - first:
+      213: -5043636281827206392
+    second: diagonal_2
+  - first:
+      213: 2061314131691715267
+    second: diagonal_3
+  - first:
+      213: -3998325768963284067
+    second: diagonal_4
+  - first:
+      213: -98855954726061937
+    second: diagonal_5
+  - first:
+      213: -7759274460467840666
+    second: diagonal_6
+  - first:
+      213: -6095940492922046050
+    second: diagonal_7
+  - first:
+      213: 9181697934193272912
+    second: diagonal_8
+  - first:
+      213: -2077876232753678419
+    second: diagonal_9
+  - first:
+      213: 274265061279171068
+    second: diagonal_10
+  - first:
+      213: 2157545456129038891
+    second: diagonal_11
+  - first:
+      213: 1059715975927682124
+    second: diagonal_12
+  - first:
+      213: 5863340130910312701
+    second: diagonal_13
+  - first:
+      213: 1182261377004391923
+    second: diagonal_14
+  - first:
+      213: 3360870181988624071
+    second: diagonal_15
+  - first:
+      213: -5809891455100504841
+    second: diagonal_16
+  - first:
+      213: 6028385143815446031
+    second: diagonal_17
+  - first:
+      213: -8390809578003385592
+    second: diagonal_00
+  - first:
+      213: 2085920474003394037
+    second: diagonal_01
+  - first:
+      213: 6605164074082248259
+    second: diagonal_02
+  - first:
+      213: 3681684725504064497
+    second: diagonal_03
+  - first:
+      213: -9065269076297701649
+    second: diagonal_04
+  - first:
+      213: 8492552446083936260
+    second: diagonal_05
+  - first:
+      213: -1846848140321692771
+    second: diagonal_06
+  - first:
+      213: -4975665216795357891
+    second: diagonal_07
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: diagonal_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 81
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803b92d252bdd8b80800000000000000
+      internalID: -8390809578003385592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_01
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 81
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fdcfa29e9da2fc10800000000000000
+      internalID: 2085920474003394037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_02
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 81
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34628decab14aab50800000000000000
+      internalID: 6605164074082248259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_03
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 81
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbb6ae50c8f71330800000000000000
+      internalID: 3681684725504064497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe621f11ec1b13280800000000000000
+      internalID: -9065269076297701649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_05
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 0
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4003539447b9bd570800000000000000
+      internalID: 8492552446083936260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_06
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 0
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93e802c66dae56e0800000000000000
+      internalID: -1846848140321692771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: diagonal_07
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 0
+        width: 115
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.38271606}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d45a7f8d2e2fab0800000000000000
+      internalID: -4975665216795357891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      diagonal_0: -4798468192224767392
+      diagonal_00: -8390809578003385592
+      diagonal_01: 2085920474003394037
+      diagonal_02: 6605164074082248259
+      diagonal_03: 3681684725504064497
+      diagonal_04: -9065269076297701649
+      diagonal_05: 8492552446083936260
+      diagonal_06: -1846848140321692771
+      diagonal_07: -4975665216795357891
+      diagonal_1: 1039711006850857353
+      diagonal_10: 274265061279171068
+      diagonal_11: 2157545456129038891
+      diagonal_12: 1059715975927682124
+      diagonal_13: 5863340130910312701
+      diagonal_14: 1182261377004391923
+      diagonal_15: 3360870181988624071
+      diagonal_16: -5809891455100504841
+      diagonal_17: 6028385143815446031
+      diagonal_2: -5043636281827206392
+      diagonal_3: 2061314131691715267
+      diagonal_4: -3998325768963284067
+      diagonal_5: -98855954726061937
+      diagonal_6: -7759274460467840666
+      diagonal_7: -6095940492922046050
+      diagonal_8: 9181697934193272912
+      diagonal_9: -2077876232753678419
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

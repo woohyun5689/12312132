@@ -20,6 +20,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
         _BackgroundContrast ("Background-only local detail contrast", Range(0.55,1)) = 1
         [Toggle] _FoundryInteriorPixelMatch ("중앙 타일 · 기존 2px 블록과 팔레트", Float) = 0
         [Toggle] _FoundryContinuousPanels ("철판과 외곽 연결", Float) = 0
+        [Toggle] _FoundryContinuousNoStickPanels ("비부착 철판 · 노란 외곽 테두리", Float) = 0
         _FoundryPanelTex ("연속 철판 아틀라스", 2D) = "white" {}
         [MaterialToggle] PixelSnap ("Pixel snap", Float) = 0
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
@@ -50,6 +51,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
             float _FoundryInteriorPixelMatch;
             float4 _MainTex_TexelSize;
             float _FoundryContinuousPanels;
+            float _FoundryContinuousNoStickPanels;
             sampler2D _FoundryPanelTex;
 
             struct tone_v2f
@@ -58,6 +60,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                 fixed4 color : COLOR;
                 float2 texcoord : TEXCOORD0;
                 float2 world : TEXCOORD1;
+                float2 panel : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -71,6 +74,9 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                 OUT.vertex = UnityObjectToClipPos(vertex);
                 OUT.texcoord = IN.texcoord;
                 OUT.color = IN.color * _Color * _RendererColor;
+                // Only explicitly marked non-stick tiles carry neighbor data.
+                OUT.panel = float2((abs(IN.color.r - .25) < .01 && abs(IN.color.b - .75) < .01) ? 1.0 : 0.0,
+                    floor(IN.color.g * 255.0 + .5));
                 #ifdef PIXELSNAP_ON
                 OUT.vertex = UnityPixelSnap(OUT.vertex);
                 #endif
@@ -132,6 +138,39 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                 return best;
             }
 
+            float3 continuousNoStickRim(float2 world, float mask, float3 steel)
+            {
+                float4 connected = fmod(floor(mask / float4(1,2,4,8)), 2.0);
+                float4 samePanel = fmod(floor(mask / float4(16,32,64,128)), 2.0);
+                // 16 pixels per authored half-metre cell, anchored to the same
+                // world grid as the surrounding steel. No per-tile box border.
+                float2 pixel = floor(world * 32.0 + .001);
+                float2 p = pixel - floor(pixel / 16.0) * 16.0;
+                float4 distance = float4(p.x, 15.0-p.x, p.y, 15.0-p.y);
+                float4 outside = lerp(distance, 1000.0, connected);
+                float edge = min(min(outside.x,outside.y),min(outside.z,outside.w));
+                bool vertical = min(outside.x,outside.y) <= min(outside.z,outside.w);
+                float along = vertical ? pixel.y : pixel.x;
+                float phase = along - floor(along / 64.0) * 64.0;
+                float3 rgb = steel;
+                // Narrow connected lip, bevel and recessed seam, all inside
+                // the solid face. Joined neighbors suppress their common edge.
+                if (edge < 1.0) rgb = float3(145,126,84) / 255.0;
+                else if (edge < 2.0) rgb = float3(94,79,49) / 255.0;
+                else if (edge < 4.0) rgb = float3(57,49,33) / 255.0;
+                else if (edge < 5.0) rgb = float3(13,17,18) / 255.0;
+                float joint = (1.0-step(1.0,phase)) * (1.0-step(4.0,edge));
+                float bolt = (1.0-step(1.0,abs(phase-5.0))) * (1.0-step(1.0,abs(edge-2.0)));
+                rgb *= 1.0 - joint * .35;
+                rgb += bolt * float3(.11,.09,.05);
+                // Recess the material ends into adjoining black steel instead
+                // of adding a bright rectangular cap at each material change.
+                float4 transition = connected * (1.0-samePanel);
+                float4 joinDistance = lerp(1000.0,distance,transition);
+                float join = min(min(joinDistance.x,joinDistance.y),min(joinDistance.z,joinDistance.w));
+                return lerp(steel, rgb, saturate((join+1.0)/5.0));
+            }
+
             fixed4 frag(tone_v2f IN) : SV_Target
             {
                 // The foundry terrain material alone enables this option. Its
@@ -166,7 +205,13 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                         abs(_MainTex_TexelSize.w-128.0) < 0.5;
                     c = float4(capAtlas ? lerp(panel, c.rgb, c.a) : panel, 1.0);
                 }
-                c *= IN.color;
+                if (_FoundryContinuousNoStickPanels > .5 && IN.panel.x > .5)
+                {
+                    // Overlay only the exposed yellow rim on the actual steel
+                    // artwork sampled above. Interior pixels stay intact.
+                    c = float4(continuousNoStickRim(IN.world, IN.panel.y, c.rgb), c.a * IN.color.a);
+                }
+                else c *= IN.color;
                 float lum = dot(c.rgb, float3(0.2126,0.7152,0.0722));
                 float3 rgb = lerp(lum.xxx, c.rgb, _Saturation);
                 float shadow = 1.0 - smoothstep(0.02,0.45,lum);

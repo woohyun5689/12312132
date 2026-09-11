@@ -12,6 +12,7 @@ namespace MagneticSpearPrototype
         private const float HudReferenceHeight = 720f;
 
         private readonly List<MagneticEnemy> enemies = new();
+        private readonly List<FoundryRobotEnemy> robots = new();
         private MagneticSpearPlayer player;
         private MagneticSpearWeapon spear;
         private MagneticBoss boss;
@@ -31,6 +32,7 @@ namespace MagneticSpearPrototype
         private Coroutine respawnRoutine;
         private Coroutine inputEnableRoutine;
         private bool inputEnablePending;
+        private float robotGraceUntil;
         private GUIStyle smallStyle;
         private GUIStyle mediumStyle;
         private GUIStyle largeStyle;
@@ -47,6 +49,7 @@ namespace MagneticSpearPrototype
         public bool TitleScreenActive => titleScreenActive;
         public bool IsPaused => paused;
         public bool IsRespawning => respawning;
+        public bool RobotGraceActive => Time.time < robotGraceUntil;
         public string CurrentCheckpointName => checkpointName;
         public Vector2 CurrentCheckpointPosition => checkpointPosition;
         public PrototypeBackgroundTheme CurrentStageBackground => PrototypeStageBackgroundState.CurrentTheme;
@@ -254,6 +257,11 @@ namespace MagneticSpearPrototype
         {
         }
 
+        public void RegisterRobot(FoundryRobotEnemy robot)
+        {
+            if (robot && !robots.Contains(robot)) robots.Add(robot);
+        }
+
         public void ActivateCheckpoint(string displayName, Vector2 position)
         {
             ActivateCheckpoint(string.Empty, displayName, position);
@@ -261,6 +269,7 @@ namespace MagneticSpearPrototype
 
         public void ActivateCheckpoint(string dialogueId, string displayName, Vector2 position)
         {
+            robotGraceUntil = Time.time + 2f;
             checkpointName = displayName;
             checkpointPosition = position;
             player?.RecoverAt(position);
@@ -443,6 +452,8 @@ namespace MagneticSpearPrototype
 
         private void ResetEncounterState()
         {
+            robotGraceUntil = Time.time + 2f;
+            foreach (var robot in robots) if (robot) robot.ResetRobot();
             foreach (var enemy in enemies)
             {
                 enemy?.ResetEnemy();

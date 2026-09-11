@@ -105,6 +105,7 @@ namespace MagneticSpearPrototype
 
         private void NotifyReviewedDash()
         {
+            CancelActiveAttack();
             InterruptReviewedRecovery();
             visualAttackTimer = 0f;
             reviewedAirJumpAge = reviewedTakeoffAge = -1f;
@@ -115,6 +116,7 @@ namespace MagneticSpearPrototype
 
         internal void NotifyReviewedWallKick(int wallSide)
         {
+            CancelActiveAttack();
             InterruptReviewedRecovery();
             visualAttackTimer = 0f;
             reviewedAirJumpAge = reviewedTakeoffAge = -1f;
@@ -149,6 +151,7 @@ namespace MagneticSpearPrototype
         private void NotifyReviewedLanding(float fallSpeed)
         {
             var speed = Mathf.Max(reviewedMaximumFallSpeed, Mathf.Max(0f, fallSpeed));
+            Effects?.Landing(speed, reviewedPendingLanding == "land_attack");
             reviewedLandingClip = reviewedPendingLanding ?? (speed >= 12f ? "land_hard" : "land_soft");
             reviewedLandingAge = 0f;
             reviewedPendingLanding = null;

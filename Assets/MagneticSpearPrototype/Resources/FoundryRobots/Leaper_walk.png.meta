@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 37c7b7e729746e5489aed9282a72ae6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7149405448772220988
+    second: Leaper_walk_0
+  - first:
+      213: 8822081343101499491
+    second: Leaper_walk_1
+  - first:
+      213: 4733934662592205835
+    second: Leaper_walk_2
+  - first:
+      213: -299316597770707054
+    second: Leaper_walk_3
+  - first:
+      213: -951095146377900400
+    second: Leaper_walk_4
+  - first:
+      213: 4107310335827505410
+    second: Leaper_walk_5
+  - first:
+      213: -7111555959027203917
+    second: Leaper_walk_6
+  - first:
+      213: -16822288162852684
+    second: Leaper_walk_7
+  - first:
+      213: -1333160680170403533
+    second: Leaper_walk_8
+  - first:
+      213: -2859757182365074770
+    second: Leaper_walk_9
+  - first:
+      213: 8081308252704884586
+    second: Leaper_walk_10
+  - first:
+      213: -3802149992768838144
+    second: Leaper_walk_11
+  - first:
+      213: 2962850736313897813
+    second: Leaper_walk_12
+  - first:
+      213: 861862859175784739
+    second: Leaper_walk_13
+  - first:
+      213: 3598970699171356370
+    second: Leaper_walk_14
+  - first:
+      213: -5879333258497971763
+    second: Leaper_walk_15
+  - first:
+      213: -1403773341953847198
+    second: Leaper_walk_16
+  - first:
+      213: -2287062524977127551
+    second: Leaper_walk_17
+  - first:
+      213: 2453217147809803959
+    second: Leaper_walk_18
+  - first:
+      213: 2946818209373105505
+    second: Leaper_walk_19
+  - first:
+      213: 2755440994074774608
+    second: Leaper_walk_20
+  - first:
+      213: 7205161048282659778
+    second: Leaper_walk_21
+  - first:
+      213: 5938590386911214218
+    second: Leaper_walk_22
+  - first:
+      213: -675762955919773156
+    second: Leaper_walk_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Leaper_walk_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c780be9f9538cc90800000000000000
+      internalID: -7149405448772220988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3687a2b7d345e6a70800000000000000
+      internalID: 8822081343101499491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0497b18e7052b140800000000000000
+      internalID: 4733934662592205835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_3
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29f9f72e32d98dbf0800000000000000
+      internalID: -299316597770707054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_4
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e0c84e0080dc2f0800000000000000
+      internalID: -951095146377900400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_5
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 201f94d2df8100930800000000000000
+      internalID: 4107310335827505410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_6
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b00fdda88dae4d90800000000000000
+      internalID: -7111555959027203917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_7
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b07eb1d73c34cff0800000000000000
+      internalID: -16822288162852684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_8
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 339ccedbc69af7de0800000000000000
+      internalID: -1333160680170403533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_9
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaaf1498ef91058d0800000000000000
+      internalID: -2859757182365074770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_10
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6748ea0a03962070800000000000000
+      internalID: 8081308252704884586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_11
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006624ae9bc0c3bc0800000000000000
+      internalID: -3802149992768838144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_12
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5539e7cfb092e1920800000000000000
+      internalID: 2962850736313897813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_13
+      rect:
+        serializedVersion: 2
+        x: 845
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321764e34b3f5fb00800000000000000
+      internalID: 861862859175784739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_14
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ded52168cc12f130800000000000000
+      internalID: 3598970699171356370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_15
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9a61b2d89686ea0800000000000000
+      internalID: -5879333258497971763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2609daf359bc48ce0800000000000000
+      internalID: -1403773341953847198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f51ab30c8b240e0800000000000000
+      internalID: -2287062524977127551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_18
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bea91c8ff39b0220800000000000000
+      internalID: 2453217147809803959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 1
+        width: 37
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d265b6c8335e820800000000000000
+      internalID: 2946818209373105505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c40633cfa4d3620800000000000000
+      internalID: 2755440994074774608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb7e508ccfddf360800000000000000
+      internalID: 7205161048282659778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a746e2e7c1a6250800000000000000
+      internalID: 5938590386911214218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaper_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 1
+        width: 37
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12b8040c253f96f0800000000000000
+      internalID: -675762955919773156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Leaper_walk_0: -7149405448772220988
+      Leaper_walk_1: 8822081343101499491
+      Leaper_walk_10: 8081308252704884586
+      Leaper_walk_11: -3802149992768838144
+      Leaper_walk_12: 2962850736313897813
+      Leaper_walk_13: 861862859175784739
+      Leaper_walk_14: 3598970699171356370
+      Leaper_walk_15: -5879333258497971763
+      Leaper_walk_16: -1403773341953847198
+      Leaper_walk_17: -2287062524977127551
+      Leaper_walk_18: 2453217147809803959
+      Leaper_walk_19: 2946818209373105505
+      Leaper_walk_2: 4733934662592205835
+      Leaper_walk_20: 2755440994074774608
+      Leaper_walk_21: 7205161048282659778
+      Leaper_walk_22: 5938590386911214218
+      Leaper_walk_23: -675762955919773156
+      Leaper_walk_3: -299316597770707054
+      Leaper_walk_4: -951095146377900400
+      Leaper_walk_5: 4107310335827505410
+      Leaper_walk_6: -7111555959027203917
+      Leaper_walk_7: -16822288162852684
+      Leaper_walk_8: -1333160680170403533
+      Leaper_walk_9: -2859757182365074770
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

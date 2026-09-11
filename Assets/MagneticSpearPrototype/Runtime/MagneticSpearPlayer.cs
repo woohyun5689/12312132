@@ -70,7 +70,7 @@ namespace MagneticSpearPrototype
         public Vector2 AimDirection => aimDirection;
         public Vector2 CatchPoint => (Vector2)transform.position + new Vector2(aimDirection.x >= 0f ? 0.48f : -0.48f, 1.08f);
         public Vector2 CorePosition => (Vector2)transform.position + new Vector2(0f, 0.88f);
-        public Vector2 AttackCenterFor(Vector2 direction) => (Vector2)transform.position + new Vector2(
+        public Vector2 AttackCenterFor(Vector2 direction) => (body != null ? body.position : (Vector2)transform.position) + new Vector2(
             direction.x * CombatSettings.AttackCenterX,
             CombatSettings.AttackCenterY + direction.y * CombatSettings.AttackAimYInfluence);
         public Vector2 Velocity => body != null ? body.linearVelocity : Vector2.zero;
@@ -197,6 +197,7 @@ namespace MagneticSpearPrototype
         private void FixedUpdate()
         {
             RefreshGrounded();
+            TickActiveAttack(Time.fixedDeltaTime);
             traversal?.BeginPhysicsStep(moveInput, grounded);
             if (!inputEnabled)
             {
@@ -249,6 +250,8 @@ namespace MagneticSpearPrototype
                 return false;
             }
 
+            if (playerEffects) playerEffects.StopAttack();
+            CancelActiveAttack();
             traversal?.ResetState();
             ClearBufferedThrow();
             airborneThrowGraceTimer = 0f;
@@ -282,6 +285,8 @@ namespace MagneticSpearPrototype
 
         public void RecoverAt(Vector2 position)
         {
+            if (playerEffects) playerEffects.Clear();
+            CancelActiveAttack();
             StopAllCoroutines();
             traversal?.ResetState();
             transform.position = position;
@@ -333,6 +338,7 @@ namespace MagneticSpearPrototype
             inputEnabled = enabled && MovementSettings.Enabled && CombatSettings.Enabled;
             if (!inputEnabled)
             {
+                CancelActiveAttack();
                 traversal?.ReleaseWallHold();
                 moveInput = Vector2.zero;
                 debugPull = false;
@@ -474,6 +480,7 @@ namespace MagneticSpearPrototype
             var dashSpeed = settings.DashDistance / Mathf.Max(0.0001f, settings.DashDuration);
             body.linearVelocity = new Vector2(direction * dashSpeed, 0f);
             NotifyReviewedDash();
+            Effects?.Dash(direction, grounded);
             PrototypeAudio2D.Play(PrototypeSound.Dash, transform.position);
         }
 
@@ -556,6 +563,7 @@ namespace MagneticSpearPrototype
             // remain queued for the moment it returns to the hand.
             if (spear == null || spear.State != SpearState.Held)
             {
+                CancelActiveAttack();
                 chargingAttack = false;
                 chargeTimer = 0f;
                 ClearBufferedAttack();
@@ -667,6 +675,7 @@ namespace MagneticSpearPrototype
                     return;
                 }
 
+                CancelActiveAttack();
                 InterruptReviewedRecovery();
                 chargingAttack = true;
                 chargeTimer = bufferedHoldTime;
@@ -692,11 +701,12 @@ namespace MagneticSpearPrototype
                 return;
             }
 
-            // Presentation only: damage timing, overlap and movement remain unchanged.
+            // Keep the strike direction fixed while its damage window follows movement.
             visualAttackTimer = VisualAttackDuration;
             visualActionDirection = aimDirection;
             reviewedAirJumpAge = reviewedTakeoffAge = -1f;
             NotifyReviewedAttack(kind);
+            Effects?.Attack(kind, visualActionDirection, grounded);
 
             // An airborne attack restores one air jump, even when it misses.
             // The boolean slot does not stack jumps or restore the air dash.
@@ -705,29 +715,7 @@ namespace MagneticSpearPrototype
                 doubleJumpAvailable = true;
             }
 
-            var attackCenter = AttackCenterFor(aimDirection);
-            var hitObjects = new HashSet<int>();
-            var hitAnything = false;
-            foreach (var hit in Physics2D.OverlapCircleAll(attackCenter, radius))
-            {
-                var target = PrototypeComponentLookup.FindInterfaceInParents<IPrototypeDamageable>(hit);
-                if (target == null || target is not MonoBehaviour behaviour ||
-                    !hitObjects.Add(behaviour.GetInstanceID()))
-                {
-                    continue;
-                }
-
-                if (target.ApplyDamage(damage, kind, attackCenter, aimDirection))
-                {
-                    hitAnything = true;
-                }
-            }
-
-            if (hitAnything)
-            {
-                PrototypeAudio2D.Play(PrototypeSound.Hit, attackCenter);
-                MagneticGameManager.Instance?.RequestHitStop(hitStop);
-            }
+            BeginActiveAttack(damage, kind, radius, hitStop);
         }
 
         private void RefreshGrounded()

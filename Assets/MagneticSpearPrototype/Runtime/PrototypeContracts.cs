@@ -40,6 +40,13 @@ namespace MagneticSpearPrototype
         bool ApplyDamage(float amount, DamageKind kind, Vector2 hitPoint, Vector2 direction);
     }
 
+    // Area attacks can extend beyond a target's centre. Keep their source
+    // separate from the overlap centre when deciding directional protection.
+    public interface IPrototypeDirectionalDamageable : IPrototypeDamageable
+    {
+        bool ApplyDamageFrom(float amount, DamageKind kind, Vector2 hitPoint, Vector2 direction, Vector2 sourcePosition);
+    }
+
     public interface IPrototypeMagneticTarget
     {
         bool CanAnchor(Vector2 travelDirection, Vector2 hitPoint);

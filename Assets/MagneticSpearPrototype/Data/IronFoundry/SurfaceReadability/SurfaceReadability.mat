@@ -12,7 +12,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _STRUCTURALBORDERS_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -22,14 +23,25 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _StructuralBorderTex:
+        m_Texture: {fileID: 2800000, guid: cb261aceb41b296429b7be1e2f77ec00, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ClassificationBandWidth: 0.25
     - _DetailStrength: 0.55
     - _MagneticStrength: 0.82
     - _NormalLipBrightness: 0.36
     - _PlateBrightness: 0.105
+    - _RuleTileOverlayOnly: 0
+    - _StructuralBorderExposure: 0.9
+    - _StructuralBorders: 1
+    - _YellowBlackSurfaceMode: 0
     m_Colors:
+    - _MagneticBlackTint: {r: 0.025, g: 0.03, b: 0.035, a: 1}
     - _MagneticTint: {r: 0.16, g: 0.59, b: 0.55, a: 1}
+    - _NonMagneticTint: {r: 0.64, g: 0.46, b: 0.14, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1,0 +1,423 @@
+fileFormatVersion: 2
+guid: 9e2dc381c8154a346930722e295fda24
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3368947109553321816
+    second: recall_0
+  - first:
+      213: -6661071609176743234
+    second: recall_1
+  - first:
+      213: 7658662164461008648
+    second: recall_2
+  - first:
+      213: -2199245051123922550
+    second: recall_3
+  - first:
+      213: 1619240499989240203
+    second: recall_4
+  - first:
+      213: -7983657272246821645
+    second: recall_5
+  - first:
+      213: -3457878806747076234
+    second: recall_6
+  - first:
+      213: -54627214085048076
+    second: recall_7
+  - first:
+      213: 856235944174586311
+    second: recall_8
+  - first:
+      213: 4410617019429101428
+    second: recall_9
+  - first:
+      213: -3488893804469821626
+    second: recall_10
+  - first:
+      213: 127907837774088943
+    second: recall_11
+  - first:
+      213: 3050293919877095757
+    second: recall_12
+  - first:
+      213: -4500025357064273226
+    second: recall_13
+  - first:
+      213: -87428184999196817
+    second: recall_14
+  - first:
+      213: 5515652228349402030
+    second: recall_15
+  - first:
+      213: -7166972782121248471
+    second: recall_16
+  - first:
+      213: 6649362860212631069
+    second: recall_17
+  - first:
+      213: 2974663246568802932
+    second: recall_18
+  - first:
+      213: -8252722977728971234
+    second: recall_19
+  - first:
+      213: 491549527324531185
+    second: recall_20
+  - first:
+      213: -6383559513940261736
+    second: recall_21
+  - first:
+      213: -1932503530116731256
+    second: recall_22
+  - first:
+      213: -143196857963308170
+    second: recall_23
+  - first:
+      213: -5452464159196425862
+    second: recall_24
+  - first:
+      213: -2404853813306149236
+    second: recall_25
+  - first:
+      213: -2118650206319695427
+    second: recall_26
+  - first:
+      213: 8463414550876135358
+    second: recall_27
+  - first:
+      213: -5628573744792416414
+    second: recall_28
+  - first:
+      213: 7639852371642445287
+    second: recall_29
+  - first:
+      213: -2267540473191123898
+    second: recall_30
+  - first:
+      213: 2178070518362160659
+    second: recall_00
+  - first:
+      213: 7320070457935265527
+    second: recall_01
+  - first:
+      213: -8167009070006618427
+    second: recall_02
+  - first:
+      213: 1100901842114483966
+    second: recall_03
+  - first:
+      213: 8461213494993841815
+    second: recall_04
+  - first:
+      213: 8993009543098935979
+    second: recall_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: recall_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 61
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.6460481, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e3ab6b89f0a3e10800000000000000
+      internalID: 2178070518362160659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recall_01
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 61
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.4707904, y: 0.5081967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7feff005c4d169560800000000000000
+      internalID: 7320070457935265527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recall_02
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 61
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.3024055, y: 0.5081967}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6bcd08584f8ae80800000000000000
+      internalID: -8167009070006618427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recall_03
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 61
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.12027492, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef69ecf7460374f00800000000000000
+      internalID: 1100901842114483966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recall_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.03780069, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e69d128d44c6570800000000000000
+      internalID: 8461213494993841815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: recall_05
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 0
+        width: 291
+        height: 61
+      alignment: 9
+      pivot: {x: 0.0068728523, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa2c1e48869dcc70800000000000000
+      internalID: 8993009543098935979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      recall_0: 3368947109553321816
+      recall_00: 2178070518362160659
+      recall_01: 7320070457935265527
+      recall_02: -8167009070006618427
+      recall_03: 1100901842114483966
+      recall_04: 8461213494993841815
+      recall_05: 8993009543098935979
+      recall_1: -6661071609176743234
+      recall_10: -3488893804469821626
+      recall_11: 127907837774088943
+      recall_12: 3050293919877095757
+      recall_13: -4500025357064273226
+      recall_14: -87428184999196817
+      recall_15: 5515652228349402030
+      recall_16: -7166972782121248471
+      recall_17: 6649362860212631069
+      recall_18: 2974663246568802932
+      recall_19: -8252722977728971234
+      recall_2: 7658662164461008648
+      recall_20: 491549527324531185
+      recall_21: -6383559513940261736
+      recall_22: -1932503530116731256
+      recall_23: -143196857963308170
+      recall_24: -5452464159196425862
+      recall_25: -2404853813306149236
+      recall_26: -2118650206319695427
+      recall_27: 8463414550876135358
+      recall_28: -5628573744792416414
+      recall_29: 7639852371642445287
+      recall_3: -2199245051123922550
+      recall_30: -2267540473191123898
+      recall_4: 1619240499989240203
+      recall_5: -7983657272246821645
+      recall_6: -3457878806747076234
+      recall_7: -54627214085048076
+      recall_8: 856235944174586311
+      recall_9: 4410617019429101428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

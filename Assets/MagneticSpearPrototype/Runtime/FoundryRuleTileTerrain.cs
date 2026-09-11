@@ -16,7 +16,7 @@ namespace MagneticSpearPrototype
         [SerializeField] private Tilemap magneticSource;
         [SerializeField] private Tilemap visualMap;
         [SerializeField] private TileBase rule;
-        [SerializeField, Tooltip("01 일반 지형에 이 타일을 칠한 칸만 별도 비부착 벽 재질로 표시합니다.")]
+        [SerializeField, Tooltip("기존 철 벽 이미지를 사용하는 비부착 구간입니다. 01 일반 지형의 충돌·부착 분류를 유지합니다.")]
         private TileBase wallPanel;
         [SerializeField] private TilemapRenderer normalRenderer;
         [SerializeField] private TilemapRenderer magneticRenderer;
@@ -96,7 +96,40 @@ namespace MagneticSpearPrototype
             RefreshPresentation();
         }
 
-        private void OnEnable() => RefreshPresentation();
+        private void OnEnable()
+        {
+            RefreshPresentation();
+            RefreshWallPanelSprites();
+        }
+
+        public void RefreshWallPanelSprites()
+        {
+            if (!ready || buildPending || !normalSource || !visualMap ||
+                wallPanel is not CompactRoadConnectedRuleTile) return;
+            // Refresh all existing panel cells, including the interior, after
+            // sprite-reference changes or script/scene reload. Walk
+            // occupied normal cells once, not the huge sparse campaign bounds,
+            // and do not regenerate terrain, colliders, or magnetic source tiles.
+            var bounds = normalSource.cellBounds;
+            if (bounds.size.x <= 0 || bounds.size.y <= 0 || bounds.size.z <= 0) return;
+            var end = bounds.max - Vector3Int.one;
+            int count = normalSource.GetTilesRangeCount(bounds.min, end);
+            if (count == 0) return;
+            var positions = new Vector3Int[count];
+            var tiles = new TileBase[count];
+            count = normalSource.GetTilesRangeNonAlloc(bounds.min, end, positions, tiles);
+            for (int i = 0; i < count; i++)
+            {
+                if (tiles[i] != wallPanel) continue;
+                var cell = positions[i];
+                // Restore a missing display cell from the authoritative solid
+                // map before refreshing its sprite and adjoining steel caps.
+                if (visualMap.GetTile(cell) != wallPanel) visualMap.SetTile(cell, wallPanel);
+                for (int y = -1; y <= 1; y++)
+                for (int x = -1; x <= 1; x++)
+                    visualMap.RefreshTile(cell + new Vector3Int(x, y, 0));
+            }
+        }
         private void OnValidate() => RefreshPresentation();
         private void Update() => RefreshPresentation();
 

@@ -37,6 +37,7 @@ namespace MagneticSpearPrototype.Editor
         public sealed class Geometry
         {
             internal readonly List<Slice> slices = new();
+            internal readonly HashSet<Vector2Int> occupied = new();
             public int occupiedCells, rooms;
             public string topologyHash;
             public int FaceCount => slices.Count;
@@ -223,6 +224,9 @@ namespace MagneticSpearPrototype.Editor
                 }
                 settings.Configure(renderers, previous);
                 settings.RecordEditorBuild(geometry.topologyHash, geometry.FaceCount);
+                var placedFrames = stage.GetComponentInChildren<FoundryPlacedFrameLayout>(true);
+                if (placedFrames && placedFrames.AutoSyncInEditor)
+                    FoundryPlacedFrameAssets.Rebuild(stage, geometry);
                 observedTileHashes[stage.GetInstanceID()] = geometry.topologyHash;
                 observedSources[stage.GetInstanceID()] = new SourceSnapshot(maps, stage.routeRoomStartXs, filters.Select(f => f.transform).ToArray());
                 invalidatedSources.Remove(stage.GetInstanceID());
@@ -300,6 +304,7 @@ namespace MagneticSpearPrototype.Editor
                 }
             }
             var data = new Geometry { occupiedCells = cells.Count, rooms = roomStarts.Length };
+            data.occupied.UnionWith(cells.Keys);
             ulong sum = 0, xor = 0;
             foreach (var cell in cells.OrderBy(p => p.Key.y).ThenBy(p => p.Key.x))
             {

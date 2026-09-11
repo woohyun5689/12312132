@@ -521,7 +521,8 @@ namespace MagneticSpearPrototype
                 transform.position = point - velocity.normalized * settings.CollisionPadding;
                 if (damageable != null)
                 {
-                    damageable.ApplyDamage(settings.ThrowDamage, DamageKind.SpearThrow, point, velocity.normalized);
+                    if (damageable.ApplyDamage(settings.ThrowDamage, DamageKind.SpearThrow, point, velocity.normalized))
+                        owner.Effects?.Impact(point);
                 }
 
                 BeginReturn();
@@ -603,7 +604,8 @@ namespace MagneticSpearPrototype
                     continue;
                 }
 
-                damageable.ApplyDamage(settings.ReturnDamage, DamageKind.SpearRecall, hit.point, delta.normalized);
+                if (damageable.ApplyDamage(settings.ReturnDamage, DamageKind.SpearRecall, hit.point, delta.normalized))
+                    owner.Effects?.Impact(hit.point);
             }
         }
 
@@ -686,6 +688,7 @@ namespace MagneticSpearPrototype
             }
 
             ApplyVisualState();
+            owner?.NotifyEffectSpearState(next);
             StateChanged?.Invoke(next);
         }
 

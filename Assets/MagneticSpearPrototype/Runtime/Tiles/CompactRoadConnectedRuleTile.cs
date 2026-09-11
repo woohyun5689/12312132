@@ -24,6 +24,11 @@ namespace MagneticSpearPrototype
         private Sprite[] interiorAtlasSprites = Array.Empty<Sprite>();
         [SerializeField]
         private int interiorAtlasColumns = 16;
+        [SerializeField] private bool continuousNoStickPanel;
+        public bool ContinuousNoStickPanel => continuousNoStickPanel;
+        private static readonly int ContinuousPanelProperty = Shader.PropertyToID("_FoundryContinuousNoStickPanels");
+
+        public void ConfigureContinuousNoStickPanel() => continuousNoStickPanel = true;
 
         [NonSerialized] private Sprite[] validatedInteriorSprites;
         [NonSerialized] private int validatedInteriorColumns;
@@ -103,6 +108,7 @@ namespace MagneticSpearPrototype
             try
             {
                 base.GetTileData(position, tilemap, ref tileData);
+                if (continuousNoStickPanel) EncodeContinuousPanel(position, tilemap, ref tileData);
                 if (!ValidateInteriorAtlas() || !IsInterior(position, tilemap)) return;
                 var sprite = InteriorSpriteAt(position);
                 if (!sprite) return;
@@ -145,6 +151,34 @@ namespace MagneticSpearPrototype
             }
 
             transform = Matrix4x4.identity;
+            return true;
+        }
+
+        private bool EncodeContinuousPanel(Vector3Int position, ITilemap tilemap, ref TileData tileData)
+        {
+            var renderer = tilemap.GetComponent<TilemapRenderer>();
+            var material = renderer ? renderer.sharedMaterial : null;
+            if (!material || !material.HasProperty(ContinuousPanelProperty) ||
+                material.GetFloat(ContinuousPanelProperty) < .5f) return false;
+            int mask = 0;
+            void Neighbor(Vector3Int offset, int bit)
+            {
+                var other = tilemap.GetTile(position + offset);
+                if (RuleMatch(TilingRuleOutput.Neighbor.This, other)) mask |= 1 << bit;
+                var panel = other is RuleOverrideTile wrapper ? wrapper.m_Tile as CompactRoadConnectedRuleTile :
+                    other as CompactRoadConnectedRuleTile;
+                if (panel && panel.continuousNoStickPanel) mask |= 1 << (bit + 4);
+            }
+            Neighbor(Vector3Int.left, 0);
+            Neighbor(Vector3Int.right, 1);
+            Neighbor(Vector3Int.down, 2);
+            Neighbor(Vector3Int.up, 3);
+            // Keep the selected steel sprite and transform. The shader uses
+            // this metadata only to overlay a connected yellow outer rim.
+            tileData.color = new Color(.25f, mask / 255f, .75f, 1f);
+            // RuleTile normally only locks transforms. Lock this generated
+            // color too, otherwise saved per-cell white can hide the rim marker.
+            tileData.flags |= TileFlags.LockColor;
             return true;
         }
 

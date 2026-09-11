@@ -1,0 +1,419 @@
+fileFormatVersion: 2
+guid: 4a85947d199994147be0bcc9ed8f37bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5237604621595263387
+    second: spin_0
+  - first:
+      213: 5676242692151327255
+    second: spin_1
+  - first:
+      213: -4716786037886230195
+    second: spin_2
+  - first:
+      213: -8476717977871798787
+    second: spin_3
+  - first:
+      213: -6425778782170815685
+    second: spin_4
+  - first:
+      213: 4263158367856297178
+    second: spin_5
+  - first:
+      213: 2246707193564948574
+    second: spin_6
+  - first:
+      213: -4245683566882566491
+    second: spin_7
+  - first:
+      213: 6753764741234909677
+    second: spin_8
+  - first:
+      213: -4523960382878511868
+    second: spin_9
+  - first:
+      213: 359339643224641992
+    second: spin_10
+  - first:
+      213: -2305742230447288314
+    second: spin_11
+  - first:
+      213: -8295164535279766650
+    second: spin_12
+  - first:
+      213: 5751503435835811612
+    second: spin_13
+  - first:
+      213: -7788402828787119622
+    second: spin_14
+  - first:
+      213: 178771475515380828
+    second: spin_15
+  - first:
+      213: -3608492097158760058
+    second: spin_16
+  - first:
+      213: -5171106629830290804
+    second: spin_17
+  - first:
+      213: -3857816819431135598
+    second: spin_18
+  - first:
+      213: 5730082094029191400
+    second: spin_19
+  - first:
+      213: 2572221139979660815
+    second: spin_20
+  - first:
+      213: 1343519938782104706
+    second: spin_21
+  - first:
+      213: 6826162731299201406
+    second: spin_22
+  - first:
+      213: -4458802370523911425
+    second: spin_23
+  - first:
+      213: 208043471030043773
+    second: spin_24
+  - first:
+      213: 3307784837014562839
+    second: spin_25
+  - first:
+      213: -3961837532434427379
+    second: spin_26
+  - first:
+      213: -3290375105553623874
+    second: spin_27
+  - first:
+      213: 1969510283745015942
+    second: spin_28
+  - first:
+      213: 314370615388272504
+    second: spin_29
+  - first:
+      213: 46929774232046985
+    second: spin_00
+  - first:
+      213: -320456888077209359
+    second: spin_01
+  - first:
+      213: 5937710464800851513
+    second: spin_02
+  - first:
+      213: 5710961590674173604
+    second: spin_03
+  - first:
+      213: -4067725865436468297
+    second: spin_04
+  - first:
+      213: 2148317983004951350
+    second: spin_05
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spin_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d8d7a816ab6a000800000000000000
+      internalID: 46929774232046985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin_01
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 111
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0b45c78228d8bf0800000000000000
+      internalID: -320456888077209359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin_02
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 111
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9360399553cf66250800000000000000
+      internalID: 5937710464800851513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin_03
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 111
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aea80a0f49614f40800000000000000
+      internalID: 5710961590674173604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bbadfa80e88c87c0800000000000000
+      internalID: -4067725865436468297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spin_05
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 0
+        width: 207
+        height: 111
+      alignment: 9
+      pivot: {x: 0.49758455, y: 0.5045045}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6330891c2db50dd10800000000000000
+      internalID: 2148317983004951350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spin_0: -5237604621595263387
+      spin_00: 46929774232046985
+      spin_01: -320456888077209359
+      spin_02: 5937710464800851513
+      spin_03: 5710961590674173604
+      spin_04: -4067725865436468297
+      spin_05: 2148317983004951350
+      spin_1: 5676242692151327255
+      spin_10: 359339643224641992
+      spin_11: -2305742230447288314
+      spin_12: -8295164535279766650
+      spin_13: 5751503435835811612
+      spin_14: -7788402828787119622
+      spin_15: 178771475515380828
+      spin_16: -3608492097158760058
+      spin_17: -5171106629830290804
+      spin_18: -3857816819431135598
+      spin_19: 5730082094029191400
+      spin_2: -4716786037886230195
+      spin_20: 2572221139979660815
+      spin_21: 1343519938782104706
+      spin_22: 6826162731299201406
+      spin_23: -4458802370523911425
+      spin_24: 208043471030043773
+      spin_25: 3307784837014562839
+      spin_26: -3961837532434427379
+      spin_27: -3290375105553623874
+      spin_28: 1969510283745015942
+      spin_29: 314370615388272504
+      spin_3: -8476717977871798787
+      spin_4: -6425778782170815685
+      spin_5: 4263158367856297178
+      spin_6: 2246707193564948574
+      spin_7: -4245683566882566491
+      spin_8: 6753764741234909677
+      spin_9: -4523960382878511868
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

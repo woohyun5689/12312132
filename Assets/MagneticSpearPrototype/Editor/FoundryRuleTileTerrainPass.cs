@@ -342,6 +342,7 @@ namespace MagneticSpearPrototype.Editor
             material.SetFloat("_Fog", 0f); material.SetFloat("_Lift", 0f);
             material.SetFloat("_ShadowStrength", .2f); material.SetFloat("_Emission", 0f);
             material.SetFloat("_SurfaceDetail", 0f);
+            material.SetFloat("_FoundryContinuousNoStickPanels", 1f);
             AssetDatabase.CreateAsset(material, MaterialFolder + "/RuleTileTerrain.mat");
             AssetDatabase.SaveAssetIfDirty(material);
             return material;

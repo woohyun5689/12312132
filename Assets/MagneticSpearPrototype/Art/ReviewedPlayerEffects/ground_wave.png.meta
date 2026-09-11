@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 1a6981709a59f0746adde949a1a07679
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2501141168461910047
+    second: ground_wave_0
+  - first:
+      213: -3963267176781033658
+    second: ground_wave_1
+  - first:
+      213: -794823139595541912
+    second: ground_wave_2
+  - first:
+      213: 8033652804300658132
+    second: ground_wave_3
+  - first:
+      213: -5616555620477623847
+    second: ground_wave_4
+  - first:
+      213: 830451781621423598
+    second: ground_wave_5
+  - first:
+      213: -7612511693395037434
+    second: ground_wave_6
+  - first:
+      213: -376732475817702871
+    second: ground_wave_7
+  - first:
+      213: 2315455742337395
+    second: ground_wave_8
+  - first:
+      213: 6215358843617829357
+    second: ground_wave_9
+  - first:
+      213: 9207378049615377944
+    second: ground_wave_10
+  - first:
+      213: -7273118887102190962
+    second: ground_wave_11
+  - first:
+      213: -3628472059295933059
+    second: ground_wave_12
+  - first:
+      213: -3871653300356746088
+    second: ground_wave_13
+  - first:
+      213: 4255683320461128088
+    second: ground_wave_14
+  - first:
+      213: 8898893650922964330
+    second: ground_wave_15
+  - first:
+      213: 5467561972057857301
+    second: ground_wave_16
+  - first:
+      213: -7880218139410818926
+    second: ground_wave_17
+  - first:
+      213: 3504690008640161143
+    second: ground_wave_18
+  - first:
+      213: 3985732137294128481
+    second: ground_wave_19
+  - first:
+      213: 3918179886165045713
+    second: ground_wave_20
+  - first:
+      213: -7042774457401451881
+    second: ground_wave_21
+  - first:
+      213: 8718404186420054462
+    second: ground_wave_22
+  - first:
+      213: 2402193205904546550
+    second: ground_wave_23
+  - first:
+      213: 434618834476580006
+    second: ground_wave_24
+  - first:
+      213: 3411043423298493566
+    second: ground_wave_25
+  - first:
+      213: -6366329127921289656
+    second: ground_wave_26
+  - first:
+      213: 8711472314456327640
+    second: ground_wave_27
+  - first:
+      213: 4480288182576127241
+    second: ground_wave_28
+  - first:
+      213: 1940616423632094700
+    second: ground_wave_00
+  - first:
+      213: 5132081158087749322
+    second: ground_wave_01
+  - first:
+      213: -1179288400276242799
+    second: ground_wave_02
+  - first:
+      213: 4083008399767739515
+    second: ground_wave_03
+  - first:
+      213: 3145188786691830957
+    second: ground_wave_04
+  - first:
+      213: 7570001133755935348
+    second: ground_wave_05
+  - first:
+      213: -6214504951827488738
+    second: ground_wave_06
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ground_wave_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce541effa547eea10800000000000000
+      internalID: 1940616423632094700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_01
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 90
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aceab425f90d83740800000000000000
+      internalID: 5132081158087749322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_02
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 90
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ebbc5b27352afe0800000000000000
+      internalID: -1179288400276242799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_03
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 90
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c9713c182c9a830800000000000000
+      internalID: 4083008399767739515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4fe4e9984f5ab20800000000000000
+      internalID: 3145188786691830957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_05
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47aa3de6ceb0e0960800000000000000
+      internalID: 7570001133755935348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ground_wave_06
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 161
+        height: 90
+      alignment: 9
+      pivot: {x: 0.49689442, y: 0.055555556}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10aa631ca4a1c9a0800000000000000
+      internalID: -6214504951827488738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ground_wave_0: -2501141168461910047
+      ground_wave_00: 1940616423632094700
+      ground_wave_01: 5132081158087749322
+      ground_wave_02: -1179288400276242799
+      ground_wave_03: 4083008399767739515
+      ground_wave_04: 3145188786691830957
+      ground_wave_05: 7570001133755935348
+      ground_wave_06: -6214504951827488738
+      ground_wave_1: -3963267176781033658
+      ground_wave_10: 9207378049615377944
+      ground_wave_11: -7273118887102190962
+      ground_wave_12: -3628472059295933059
+      ground_wave_13: -3871653300356746088
+      ground_wave_14: 4255683320461128088
+      ground_wave_15: 8898893650922964330
+      ground_wave_16: 5467561972057857301
+      ground_wave_17: -7880218139410818926
+      ground_wave_18: 3504690008640161143
+      ground_wave_19: 3985732137294128481
+      ground_wave_2: -794823139595541912
+      ground_wave_20: 3918179886165045713
+      ground_wave_21: -7042774457401451881
+      ground_wave_22: 8718404186420054462
+      ground_wave_23: 2402193205904546550
+      ground_wave_24: 434618834476580006
+      ground_wave_25: 3411043423298493566
+      ground_wave_26: -6366329127921289656
+      ground_wave_27: 8711472314456327640
+      ground_wave_28: 4480288182576127241
+      ground_wave_3: 8033652804300658132
+      ground_wave_4: -5616555620477623847
+      ground_wave_5: 830451781621423598
+      ground_wave_6: -7612511693395037434
+      ground_wave_7: -376732475817702871
+      ground_wave_8: 2315455742337395
+      ground_wave_9: 6215358843617829357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 9d361ac98d4ec9d45878eaaa03bd9b05
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3018899452256121028
+    second: Gunner_walk_0
+  - first:
+      213: 931930887362732949
+    second: Gunner_walk_1
+  - first:
+      213: 3425875432856533047
+    second: Gunner_walk_2
+  - first:
+      213: 4138153254619058160
+    second: Gunner_walk_3
+  - first:
+      213: -4407676478350683290
+    second: Gunner_walk_4
+  - first:
+      213: 2936531886780800866
+    second: Gunner_walk_5
+  - first:
+      213: 1825332395636034093
+    second: Gunner_walk_6
+  - first:
+      213: 4643874697404021973
+    second: Gunner_walk_7
+  - first:
+      213: 7180296103653809981
+    second: Gunner_walk_8
+  - first:
+      213: -7468274699716868989
+    second: Gunner_walk_9
+  - first:
+      213: 2506742262946665198
+    second: Gunner_walk_10
+  - first:
+      213: 3655710198796546724
+    second: Gunner_walk_11
+  - first:
+      213: -3525990840542140067
+    second: Gunner_walk_12
+  - first:
+      213: -4394596281225032920
+    second: Gunner_walk_13
+  - first:
+      213: -2355550643593165447
+    second: Gunner_walk_14
+  - first:
+      213: -2121236481499884875
+    second: Gunner_walk_15
+  - first:
+      213: -615318927598769247
+    second: Gunner_walk_16
+  - first:
+      213: 1027118649965368472
+    second: Gunner_walk_17
+  - first:
+      213: 732698463443363681
+    second: Gunner_walk_18
+  - first:
+      213: -4198564780258315709
+    second: Gunner_walk_19
+  - first:
+      213: 533541926792127967
+    second: Gunner_walk_20
+  - first:
+      213: -7878482127223058354
+    second: Gunner_walk_21
+  - first:
+      213: 5675046534049462438
+    second: Gunner_walk_22
+  - first:
+      213: -8707479372644238257
+    second: Gunner_walk_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gunner_walk_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f07a761f6ba16d0800000000000000
+      internalID: -3018899452256121028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_1
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59368785432eeec00800000000000000
+      internalID: 931930887362732949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_2
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738b62c1e872b8f20800000000000000
+      internalID: 3425875432856533047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_3
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff02bfc57cad6930800000000000000
+      internalID: 4138153254619058160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_4
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66310178899c4d2c0800000000000000
+      internalID: -4407676478350683290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_5
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f5d2f4138a0c820800000000000000
+      internalID: 2936531886780800866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a06ee8422e45910800000000000000
+      internalID: 1825332395636034093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_7
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcf038de6b527040800000000000000
+      internalID: 4643874697404021973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_8
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f1860734985a360800000000000000
+      internalID: 7180296103653809981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_9
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 384c65eaabb5b5890800000000000000
+      internalID: -7468274699716868989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_10
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2156e8eccb9c220800000000000000
+      internalID: 2506742262946665198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_11
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a27a099e01bbb230800000000000000
+      internalID: 3655710198796546724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_12
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d596434130a211fc0800000000000000
+      internalID: -3525990840542140067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_13
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b445e37f14303c0800000000000000
+      internalID: -4394596281225032920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_14
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975cf2e7b276f4fd0800000000000000
+      internalID: -2355550643593165447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_15
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2999ba8aadf82e0800000000000000
+      internalID: -2121236481499884875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_16
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aba6e802b2f577f0800000000000000
+      internalID: -615318927598769247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_17
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8945d5168fe014e00800000000000000
+      internalID: 1027118649965368472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_18
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1672409de511b2a00800000000000000
+      internalID: 732698463443363681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_19
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342bc3ac393bbb5c0800000000000000
+      internalID: -4198564780258315709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_20
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 1
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5e83b3e85876700800000000000000
+      internalID: 533541926792127967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_21
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e401b9d4f320aa290800000000000000
+      internalID: -7878482127223058354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_22
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a874d941c0d1ce40800000000000000
+      internalID: 5675046534049462438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gunner_walk_23
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 1
+        width: 36
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cbf7015a1d82780800000000000000
+      internalID: -8707479372644238257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gunner_walk_0: -3018899452256121028
+      Gunner_walk_1: 931930887362732949
+      Gunner_walk_10: 2506742262946665198
+      Gunner_walk_11: 3655710198796546724
+      Gunner_walk_12: -3525990840542140067
+      Gunner_walk_13: -4394596281225032920
+      Gunner_walk_14: -2355550643593165447
+      Gunner_walk_15: -2121236481499884875
+      Gunner_walk_16: -615318927598769247
+      Gunner_walk_17: 1027118649965368472
+      Gunner_walk_18: 732698463443363681
+      Gunner_walk_19: -4198564780258315709
+      Gunner_walk_2: 3425875432856533047
+      Gunner_walk_20: 533541926792127967
+      Gunner_walk_21: -7878482127223058354
+      Gunner_walk_22: 5675046534049462438
+      Gunner_walk_23: -8707479372644238257
+      Gunner_walk_3: 4138153254619058160
+      Gunner_walk_4: -4407676478350683290
+      Gunner_walk_5: 2936531886780800866
+      Gunner_walk_6: 1825332395636034093
+      Gunner_walk_7: 4643874697404021973
+      Gunner_walk_8: 7180296103653809981
+      Gunner_walk_9: -7468274699716868989
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
