@@ -16,57 +16,67 @@ MonoBehaviour:
   profiles:
   - kind: 0
     health: 1
-    moveSpeedH: 1.1
-    detectionH: 8
+    moveSpeedH: 16.5
+    detectionH: 12
     triggerH: 3.9
     reachH: 3.9
     windup: 0.6
     recovery: 1.2
     cooldown: 2.2
+    projectileSpeedH: 16
+    attackSpeedMultiplier: 4
     damage: 1
     shieldTurnDelay: 0.4
   - kind: 1
     health: 1
-    moveSpeedH: 1.1
-    detectionH: 8
+    moveSpeedH: 1.65
+    detectionH: 12
     triggerH: 7.8
     reachH: 10.4
-    windup: 0.5
+    windup: 0.35
     recovery: 0.5
-    cooldown: 1.8
+    cooldown: 1.3
+    projectileSpeedH: 16
+    attackSpeedMultiplier: 2
     damage: 1
     shieldTurnDelay: 0.4
   - kind: 2
     health: 1
-    moveSpeedH: 0.65
-    detectionH: 8
+    moveSpeedH: 0.975
+    detectionH: 12
     triggerH: 1.3
     reachH: 1.56
     windup: 0.4
     recovery: 0.5
     cooldown: 1.6
+    projectileSpeedH: 16
+    attackSpeedMultiplier: 2
     damage: 1
     shieldTurnDelay: 0.4
   - kind: 3
     health: 1
-    moveSpeedH: 1.35
-    detectionH: 8
+    moveSpeedH: 2.025
+    detectionH: 12
     triggerH: 3.9
     reachH: 1.04
     windup: 0.6
     recovery: 0.5
     cooldown: 2.4
+    projectileSpeedH: 16
+    attackSpeedMultiplier: 2
     damage: 1
     shieldTurnDelay: 0.4
   - kind: 4
     health: 1
-    moveSpeedH: 1.25
-    detectionH: 8
+    moveSpeedH: 1.875
+    detectionH: 12
     triggerH: 1.56
     reachH: 2.34
     windup: 1
     recovery: 0.5
     cooldown: 1.8
+    projectileSpeedH: 16
+    attackSpeedMultiplier: 2
     damage: 2
     shieldTurnDelay: 0.4
   spawns:

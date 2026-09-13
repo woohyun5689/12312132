@@ -11,6 +11,9 @@ namespace MagneticSpearPrototype
         public const float Duration = 1.7f;
         private static Material material;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetClipCache() => Clips.Clear();
+
         public static Material Material
         {
             get
@@ -49,7 +52,7 @@ namespace MagneticSpearPrototype
         public static Sprite[] Load(FoundryRobotKind kind, float walkPixelsPerUnit)
         {
             var key = (kind, walkPixelsPerUnit);
-            if (Clips.TryGetValue(key, out var cached)) return cached;
+            if (Clips.TryGetValue(key, out var cached) && FoundryRobotVisual.HasLiveFrames(cached)) return cached;
             var texture = Resources.Load<Texture2D>("FoundryRobots/" + kind + "_death");
             if (!texture) { Debug.LogError("Missing robot destruction sheet: " + kind); return null; }
             int width = texture.width / 4, height = texture.height / 2;

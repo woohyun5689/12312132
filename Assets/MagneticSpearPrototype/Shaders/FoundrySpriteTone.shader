@@ -18,7 +18,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
         _SurfaceDetail ("Fixed facade surface detail", Range(0,0.5)) = 0
         _SurfacePixelsPerUnit ("Facade detail pixels per world unit", Float) = 16
         _BackgroundContrast ("Background-only local detail contrast", Range(0.55,1)) = 1
-        [Toggle] _FoundryInteriorPixelMatch ("중앙 타일 · 기존 2px 블록과 팔레트", Float) = 0
+        [Toggle] _FoundryInteriorPixelMatch ("중앙 타일 · 2px 블록과 균일한 철판색", Float) = 0
         [Toggle] _FoundryContinuousPanels ("철판과 외곽 연결", Float) = 0
         [Toggle] _FoundryContinuousNoStickPanels ("비부착 철판 · 노란 외곽 테두리", Float) = 0
         _FoundryPanelTex ("연속 철판 아틀라스", 2D) = "white" {}
@@ -53,6 +53,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
             float _FoundryContinuousPanels;
             float _FoundryContinuousNoStickPanels;
             sampler2D _FoundryPanelTex;
+            float4 _FoundryPanelTex_TexelSize;
 
             struct tone_v2f
             {
@@ -115,27 +116,25 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                 return grain - stain * 0.50 - joint * 0.85 + lip * 0.25 + chip * 0.30;
             }
 
-            float3 foundryInteriorPalette(float3 rgb)
+            float3 foundryInteriorSurface(sampler2D atlas, float2 uv, float2 texelSize)
             {
-                // These are the existing IndustrialNeon material colors from
-                // CompactRoadTilePipeline, before the common tone pass below.
-                // A small, discrete palette removes the generated texture's
-                // gradients without recoloring the original border artwork.
-                float3 best = float3(15,35,50) / 255.0;
-                float distance = dot(rgb-best,rgb-best);
-                float3 candidate = float3(4,9,15) / 255.0;
-                float next = dot(rgb-candidate,rgb-candidate);
-                if (next < distance) { best = candidate; distance = next; }
-                candidate = float3(5,16,24) / 255.0;
-                next = dot(rgb-candidate,rgb-candidate);
-                if (next < distance) { best = candidate; distance = next; }
-                candidate = float3(25,48,65) / 255.0;
-                next = dot(rgb-candidate,rgb-candidate);
-                if (next < distance) { best = candidate; distance = next; }
-                candidate = float3(43,51,60) / 255.0;
-                next = dot(rgb-candidate,rgb-candidate);
-                if (next < distance) best = candidate;
-                return best;
+                // Absolute-color quantization turned the source's broad lighting
+                // into dark rectangular patches. Give every plate the same base
+                // and retain only local seam/bolt contrast at the 2px art scale.
+                float3 luminance = float3(0.2126,0.7152,0.0722);
+                float center = dot(tex2D(atlas, uv).rgb, luminance);
+                float2 dx = float2(texelSize.x * 2.0, 0.0);
+                float2 dy = float2(0.0, texelSize.y * 2.0);
+                float3 neighbors = tex2D(atlas, uv - dx).rgb + tex2D(atlas, uv + dx).rgb +
+                    tex2D(atlas, uv - dy).rgb + tex2D(atlas, uv + dy).rgb;
+                float localContrast = center - dot(neighbors * 0.25, luminance);
+                // Broad gradients cancel against their neighbors; the dead band
+                // also removes low-contrast texture noise from otherwise flat plates.
+                float seam = smoothstep(0.012, 0.040, -localContrast);
+                float bolt = smoothstep(0.018, 0.060, localContrast);
+                float3 plate = float3(15,35,50) / 255.0;
+                plate = lerp(plate, float3(5,16,24) / 255.0, seam);
+                return lerp(plate, float3(43,51,60) / 255.0, bolt);
             }
 
             float3 continuousNoStickRim(float2 world, float mask, float3 steel)
@@ -182,9 +181,9 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                 if (matchInterior)
                     uv = (floor(uv * _MainTex_TexelSize.zw / 2.0) * 2.0 + 1.5) * _MainTex_TexelSize.xy;
                 float4 c = SampleSpriteTexture(uv);
-                // Match the broad panel base to the border's #0F2332 inward
-                // face; otherwise the source's softer lighting picks #193041.
-                if (matchInterior) c.rgb = foundryInteriorPalette(c.rgb * 0.90);
+                // Use the same flat steel base and local detail for both the
+                // sliced-interior and continuous-panel presentation paths.
+                if (matchInterior) c.rgb = foundryInteriorSurface(_MainTex, uv, _MainTex_TexelSize.xy);
                 // Only the authored foundry cap/interior atlases use world-space
                 // steel infill. Other RuleTiles (warning wall panels) keep their art.
                 bool foundryAtlas = (abs(_MainTex_TexelSize.z-128.0) < 0.5 && abs(_MainTex_TexelSize.w-128.0) < 0.5) ||
@@ -197,7 +196,7 @@ Shader "MagneticSpear/Foundry Sprite Tone"
                     // joints through border cells without a one-cell art swap.
                     float2 panelPixel = floor(IN.world * 16.0) * 2.0 + 1.5;
                     float2 panelUV = (panelPixel - floor(panelPixel / 256.0) * 256.0) / 256.0;
-                    float3 panel = foundryInteriorPalette(tex2D(_FoundryPanelTex, panelUV).rgb * 0.90);
+                    float3 panel = foundryInteriorSurface(_FoundryPanelTex, panelUV, _FoundryPanelTex_TexelSize.xy);
                     // The 128px atlas now contains only caps for actual exposed
                     // edges. FullRect sprites retain the plate underneath their
                     // transparent area; 256px interior slices have no cap.

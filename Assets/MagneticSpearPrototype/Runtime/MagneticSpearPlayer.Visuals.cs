@@ -54,7 +54,7 @@ namespace MagneticSpearPrototype
             {
                 visualRoot.localPosition = Vector3.zero;
                 visualRoot.localRotation = Quaternion.identity;
-                visualRoot.localScale = new Vector3(aimDirection.x < 0f ? -1f : 1f, 1f, 1f);
+                visualRoot.localScale = new Vector3(facingDirection, 1f, 1f);
             }
             if (magneticLine != null) magneticLine.enabled = false;
         }
@@ -137,9 +137,9 @@ namespace MagneticSpearPrototype
             var direction = action ? visualActionDirection : aimDirection;
             if ((pose is FoundryPlayerVisualPose.Approach or FoundryPlayerVisualPose.Swing) && spear != null)
                 direction = (spear.AnchorPosition - CorePosition).normalized;
-            var facing = direction.x < -0.02f ? -1f : direction.x > 0.02f ? 1f : Mathf.Sign(visualRoot.localScale.x);
-            // Turn the mesh toward its actual support; aim and the spear catch
-            // point keep their gameplay direction, including when aiming away.
+            var facing = facingDirection;
+            // Wall poses follow their physical support; other body poses retain
+            // keyboard facing while the arm can still aim toward the mouse.
             if (wallPose && traversal != null && traversal.WallSide != 0) facing = traversal.WallSide;
             var localAim = new Vector2(direction.x * facing, direction.y).normalized;
             var speed = Mathf.Clamp01(Mathf.Abs(Velocity.x) / Mathf.Max(0.001f, MovementSettings.RunSpeed));

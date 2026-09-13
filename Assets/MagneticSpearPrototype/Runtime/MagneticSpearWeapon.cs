@@ -29,6 +29,7 @@ namespace MagneticSpearPrototype
         private Vector2 anchorLocalOffset;
         private Transform anchorTransform;
         private IPrototypeMagneticTarget magneticTarget;
+        private Collider2D groundAnchorCollider;
         private bool damageableAnchor;
         private MeshRenderer shaftRenderer;
         private MeshRenderer stateRenderer;
@@ -57,7 +58,9 @@ namespace MagneticSpearPrototype
         public bool CanPull => State == SpearState.Anchored;
         public bool IsDamageableAnchor => State == SpearState.Anchored && damageableAnchor;
         public bool IsAnchoredTo(Collider2D collider) => State == SpearState.Anchored && collider &&
-            PrototypeComponentLookup.FindInterfaceInParents<IPrototypeMagneticTarget>(collider) == magneticTarget;
+            (magneticTarget != null
+                ? PrototypeComponentLookup.FindInterfaceInParents<IPrototypeMagneticTarget>(collider) == magneticTarget
+                : groundAnchorCollider == collider);
         public bool IsAnchorHitLocationInRange(Vector2 attackCenter) => State == SpearState.Anchored &&
             (magneticTarget is not MagneticBoss boss ||
              Vector2.Distance(attackCenter, boss.CorePosition) <= boss.Stats.CoreHitRadius);
@@ -387,6 +390,7 @@ namespace MagneticSpearPrototype
             var nearestDistance = float.PositiveInfinity;
             Collider2D nearestCollider = null;
             IPrototypeMagneticTarget nearestTarget = null;
+            RaycastHit2D nearestHit = default;
             foreach (var hit in aimHits)
             {
                 if (hit.collider == null || hit.collider.transform.IsChildOf(owner.transform))
@@ -403,6 +407,7 @@ namespace MagneticSpearPrototype
                 nearestDistance = hit.distance;
                 nearestCollider = hit.collider;
                 nearestTarget = target;
+                nearestHit = hit;
                 anchorPoint = hit.point == Vector2.zero
                     ? hit.collider.ClosestPoint(origin + direction * Mathf.Min(
                         CombatSettings.ThrowSpeed * Time.fixedDeltaTime, CombatSettings.MaximumRange))
@@ -416,7 +421,20 @@ namespace MagneticSpearPrototype
 
             hitsDamageable =
                 PrototypeComponentLookup.FindInterfaceInParents<IPrototypeDamageable>(nearestCollider) != null;
-            return nearestTarget != null && nearestTarget.CanAnchor(direction, anchorPoint);
+            return nearestTarget != null
+                ? nearestTarget.CanAnchor(direction, anchorPoint)
+                : !hitsDamageable && CanAnchorToGround(nearestHit, direction);
+        }
+
+        private static bool CanAnchorToGround(RaycastHit2D hit, Vector2 direction)
+        {
+            // Ordinary terrain accepts a downward spear on its walkable top.
+            // Keep side/underside material rules and trigger/hazard behavior intact.
+            // Initial overlaps have a synthetic normal, so cannot identify a floor.
+            return hit.collider && !hit.collider.isTrigger && hit.distance > 0f &&
+                   direction.y < -.01f && hit.normal.y >= .5f &&
+                   hit.collider.GetComponentInParent<GroundSurface2D>() != null &&
+                   hit.collider.GetComponentInParent<PrototypeHazard>() == null;
         }
 
         private void UpdateAimGuide()
@@ -518,6 +536,12 @@ namespace MagneticSpearPrototype
                     return true;
                 }
 
+                if (target == null && damageable == null && CanAnchorToGround(hit, velocity.normalized))
+                {
+                    AnchorTo(null, point, false, hit.collider);
+                    return true;
+                }
+
                 transform.position = point - velocity.normalized * settings.CollisionPadding;
                 if (damageable != null)
                 {
@@ -532,19 +556,21 @@ namespace MagneticSpearPrototype
             return false;
         }
 
-        private void AnchorTo(IPrototypeMagneticTarget target, Vector2 hitPoint, bool isDamageable)
+        private void AnchorTo(IPrototypeMagneticTarget target, Vector2 hitPoint, bool isDamageable,
+            Collider2D groundCollider = null)
         {
             ReleaseAnchor();
             magneticTarget = target;
+            groundAnchorCollider = groundCollider;
             damageableAnchor = isDamageable;
-            anchorTransform = target.AnchorTransform;
-            fixedAnchorPosition = target.GetAnchorPosition(hitPoint);
+            anchorTransform = target != null ? target.AnchorTransform : groundCollider.transform;
+            fixedAnchorPosition = target != null ? target.GetAnchorPosition(hitPoint) : hitPoint;
             anchorLocalOffset = anchorTransform != null
                 ? (Vector2)anchorTransform.InverseTransformPoint(fixedAnchorPosition)
                 : Vector2.zero;
             transform.position = fixedAnchorPosition;
             velocity = Vector2.zero;
-            magneticTarget.OnSpearAnchored(this);
+            magneticTarget?.OnSpearAnchored(this);
             SetState(SpearState.Anchored);
             PrototypeAudio2D.Play(PrototypeSound.Anchor, transform.position);
             PrototypeCamera2D.Instance?.Shake(CombatSettings.AnchorShakeDuration,
@@ -654,6 +680,9 @@ namespace MagneticSpearPrototype
 
         private bool AnchorWasDestroyed()
         {
+            if (magneticTarget == null)
+                return !groundAnchorCollider || !groundAnchorCollider.enabled ||
+                       !groundAnchorCollider.gameObject.activeInHierarchy;
             return magneticTarget is MonoBehaviour behaviour && behaviour == null;
         }
 
@@ -665,6 +694,7 @@ namespace MagneticSpearPrototype
             }
 
             magneticTarget = null;
+            groundAnchorCollider = null;
             anchorTransform = null;
             damageableAnchor = false;
         }

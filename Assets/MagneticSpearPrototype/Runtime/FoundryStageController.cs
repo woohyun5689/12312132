@@ -122,6 +122,14 @@ namespace MagneticSpearPrototype
             InitializeContextualGuidance();
         }
 
+        private void Start()
+        {
+            // Initialize optional presentation only after Awake has created the
+            // manager, robot encounters and camera. A HUD failure must never
+            // interrupt gameplay initialization.
+            FoundryPlayerHealthHologram.Attach(player, this, stageCamera);
+        }
+
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.F1)) SetControlsVisible(!showControls);
@@ -221,37 +229,15 @@ namespace MagneticSpearPrototype
                 Quaternion.identity, new Vector3(presentation.width / 1280f, presentation.height / 720f, 1f));
             try
             {
-                float routeHintBottom = DrawContextualRoomHeader();
+                // Keep the marked corner HUD panels hidden during gameplay.
                 if (GUI.Button(new Rect(1082, 677, 176, 23),
                     showControls ? "H / F1  도움말 닫기" : "H / F1  도움 · 길 안내", mutedStyle))
                     SetControlsVisible(!showControls);
                 DrawPlayerFeedback();
 
-                if (!paused && !cleared && (showControls || routeHintRemaining > 0f) &&
-                    (showControls || GuidanceQuietAmount < .8f))
-                {
-                    string hint = showControls ? CurrentRouteHint() : activeRouteHint;
-                    if (!string.IsNullOrWhiteSpace(hint))
-                    {
-                        float hintAlpha = showControls ? 1f : Mathf.Clamp01(routeHintRemaining / .8f) * (1f - GuidanceQuietAmount);
-                        var hintColor = GUI.color;
-                        GUI.color = new Color(hintColor.r, hintColor.g, hintColor.b, hintColor.a * hintAlpha);
-                        // Preserve the authored wording, but explicitly label
-                        // it as the whole-room plan, not the immediate action.
-                        string wrapped = WrappedGuidanceText(hint, panelStyle, 448f);
-                        float height = panelStyle.CalcHeight(new GUIContent(wrapped), 448f);
-                        float top = routeHintBottom + 8f;
-                        DrawPanel(new Rect(22, top, 474, height + 39f), new Color(0.015f, 0.03f, 0.045f, 0.80f));
-                        GUI.Label(new Rect(35, top + 6f, 448, 20f), "구역 전체 동선", mutedStyle);
-                        GUI.Label(new Rect(35, top + 27f, 448, height), wrapped, panelStyle);
-                        routeHintBottom = top + height + 39f;
-                        GUI.color = hintColor;
-                    }
-                }
-
                 if (showControls && !paused && !cleared)
                 {
-                    var controls = BuildControlsHelpLayout(routeHintBottom,
+                    var controls = BuildControlsHelpLayout(22f,
                         MagneticActionAssistProfile.Current.Enabled && MagneticActionAssistProfile.Current.AutoApproach);
                     DrawPanel(controls.Panel, new Color(0.015f, 0.03f, 0.045f, 0.93f));
                     GUI.Label(controls.Title, "자기창 조작 안내", titleStyle);
@@ -300,13 +286,14 @@ namespace MagneticSpearPrototype
                 "Shift   대시     좌클릭   공격 · 공중 점프 회복\n" +
                 "Esc   일시정지     Backspace   체크포인트 재시작", panelStyle, 434f);
             bool structuralBorders = UsesStructuralBorders;
-            string surfaceText = WrappedGuidanceText(structuralBorders ? "회색 벽·천장: 창 부착 가능" : UsesWallPanelTiles ? "검은 벽·천장 타일: 창 부착 가능" : UsesYellowBlackSurfaces
-                ? "검은 표면: 창 부착 가능" : "벽·천장에 창을 부착해 이동", panelStyle, 414f);
+            string surfaceText = WrappedGuidanceText((structuralBorders ? "회색 벽·천장: 창 부착 가능" : UsesWallPanelTiles ? "검은 벽·천장 타일: 창 부착 가능" : UsesYellowBlackSurfaces
+                ? "검은 표면: 창 부착 가능" : "벽·천장에 창을 부착해 이동") +
+                "\n일반 바닥 윗면에도 창을 꽂을 수 있습니다.", panelStyle, 414f);
             string hazardText = WrappedGuidanceText(structuralBorders
                 ? "노란 벽·천장: 창 부착·벽타기 불가\n바닥 프레임: 회색     붉은 장치: 위험" : UsesWallPanelTiles
-                ? "노란 경고 패널: 창 부착 불가 · 벽타기는 가능\n일반 바닥: 비부착     붉은 장치: 위험" : UsesYellowBlackSurfaces
-                ? "노란 표면: 창 부착 불가 · 벽타기는 가능\n붉은 장치: 위험"
-                : "비부착 바닥·철판: 튕김     붉은 장치: 위험", mutedStyle, 434f);
+                ? "노란 벽·천장 패널: 창 부착 불가 · 벽타기는 가능\n붉은 장치: 위험" : UsesYellowBlackSurfaces
+                ? "노란 벽·천장: 창 부착 불가 · 벽타기는 가능\n붉은 장치: 위험"
+                : "비부착 벽·천장: 튕김     붉은 장치: 위험", mutedStyle, 434f);
             string footerText = WrappedGuidanceText(
                 "노란 화살표: 현재 구간의 다음 이동\n전체 동선은 구역 설명에서 확인하세요.", mutedStyle, 434f);
             float textHeight = panelStyle.CalcHeight(new GUIContent(controlsText), 434f) + 4f;

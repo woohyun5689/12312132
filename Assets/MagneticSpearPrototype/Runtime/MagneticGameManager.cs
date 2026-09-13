@@ -13,6 +13,8 @@ namespace MagneticSpearPrototype
 
         private readonly List<MagneticEnemy> enemies = new();
         private readonly List<FoundryRobotEnemy> robots = new();
+        // Session checkpoint progress survives retry/respawn; a new scene starts fresh.
+        private readonly HashSet<FoundryRobotEnemy> savedDefeatedRobots = new();
         private MagneticSpearPlayer player;
         private MagneticSpearWeapon spear;
         private MagneticBoss boss;
@@ -262,6 +264,34 @@ namespace MagneticSpearPrototype
             if (robot && !robots.Contains(robot)) robots.Add(robot);
         }
 
+        public bool AreStageRobotsDefeated(int stageNumber)
+        {
+            if (stageNumber <= 0) return false;
+            bool foundStageRobot = false;
+            foreach (var robot in robots)
+            {
+                if (!robot || robot.StageNumber != stageNumber) continue;
+                foundStageRobot = true;
+                // Sleeping or disabled living robots still block progression.
+                if (!robot.IsDefeated) return false;
+            }
+            // Missing/unregistered encounters must not unlock a combat gate.
+            return foundStageRobot;
+        }
+
+        public void PreserveClearedRobotStage(int stageNumber)
+        {
+            if (!AreStageRobotsDefeated(stageNumber)) return;
+            foreach (var robot in robots)
+                if (robot && robot.StageNumber == stageNumber) savedDefeatedRobots.Add(robot);
+        }
+
+        private void SaveDefeatedRobots()
+        {
+            foreach (var robot in robots)
+                if (robot && robot.IsDefeated) savedDefeatedRobots.Add(robot);
+        }
+
         public void ActivateCheckpoint(string displayName, Vector2 position)
         {
             ActivateCheckpoint(string.Empty, displayName, position);
@@ -269,10 +299,12 @@ namespace MagneticSpearPrototype
 
         public void ActivateCheckpoint(string dialogueId, string displayName, Vector2 position)
         {
-            robotGraceUntil = Time.time + 2f;
             checkpointName = displayName;
             checkpointPosition = position;
-            player?.RecoverAt(position);
+            SaveDefeatedRobots();
+            // Crossing a checkpoint records the next respawn location without
+            // teleporting or interrupting the player's current traversal.
+            player?.RestoreHealthAtCheckpoint();
             RefreshPlayerInputState();
             if (!string.IsNullOrWhiteSpace(dialogueId) && TryGetDialogue(dialogueId, out _))
             {
@@ -453,7 +485,8 @@ namespace MagneticSpearPrototype
         private void ResetEncounterState()
         {
             robotGraceUntil = Time.time + 2f;
-            foreach (var robot in robots) if (robot) robot.ResetRobot();
+            foreach (var robot in robots)
+                if (robot && !savedDefeatedRobots.Contains(robot)) robot.ResetRobot();
             foreach (var enemy in enemies)
             {
                 enemy?.ResetEnemy();

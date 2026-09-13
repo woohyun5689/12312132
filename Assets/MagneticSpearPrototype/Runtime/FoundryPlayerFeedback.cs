@@ -7,10 +7,7 @@ namespace MagneticSpearPrototype
     public sealed partial class FoundryStageController
     {
         private int feedbackPreviousHealth = -1;
-        private string feedbackCheckpointName;
-        private Vector2 feedbackCheckpointPosition;
         private bool feedbackInitialized;
-        private float checkpointNoticeRemaining;
         private float hurtFeedbackRemaining;
         private GUIStyle feedbackTitleStyle;
         private GUIStyle feedbackSmallStyle;
@@ -40,7 +37,8 @@ namespace MagneticSpearPrototype
         }
 
         public string FeedbackHealthText => player ? "체력  " + player.Health + " / " + player.MaxHealth : "체력  —";
-        public bool CheckpointNoticeVisible => checkpointNoticeRemaining > 0f && !paused && !cleared;
+        // Save confirmation is shown on the terminal screen, without a HUD banner.
+        public bool CheckpointNoticeVisible => false;
         public string FeedbackCheckpointText
         {
             get
@@ -55,27 +53,16 @@ namespace MagneticSpearPrototype
         private void UpdatePlayerFeedback()
         {
             if (!player) return;
-            var manager = MagneticGameManager.Instance;
             if (!feedbackInitialized)
             {
                 feedbackInitialized = true;
                 feedbackPreviousHealth = player.Health;
-                feedbackCheckpointName = manager ? manager.CurrentCheckpointName : null;
-                feedbackCheckpointPosition = manager ? manager.CurrentCheckpointPosition : Vector2.zero;
             }
             if (player.Health < feedbackPreviousHealth) hurtFeedbackRemaining = .24f;
             feedbackPreviousHealth = player.Health;
-            if (manager && (feedbackCheckpointName != manager.CurrentCheckpointName ||
-                            feedbackCheckpointPosition != manager.CurrentCheckpointPosition))
-            {
-                feedbackCheckpointName = manager.CurrentCheckpointName;
-                feedbackCheckpointPosition = manager.CurrentCheckpointPosition;
-                checkpointNoticeRemaining = 2.5f;
-            }
             if (!paused && !cleared)
             {
                 hurtFeedbackRemaining = Mathf.Max(0f, hurtFeedbackRemaining - Time.unscaledDeltaTime);
-                checkpointNoticeRemaining = Mathf.Max(0f, checkpointNoticeRemaining - Time.unscaledDeltaTime);
             }
         }
 
@@ -83,9 +70,6 @@ namespace MagneticSpearPrototype
         {
             if (!player || paused || cleared) return;
             EnsureFeedbackStyles();
-            var cyan = new Color(.30f, .88f, .80f);
-            var amber = new Color(1f, .73f, .34f);
-            var dim = new Color(.43f, .52f, .54f);
             bool hurt = hurtFeedbackRemaining > 0f;
             if (hurt)
             {
@@ -96,61 +80,6 @@ namespace MagneticSpearPrototype
                 DrawPanel(new Rect(0, 716, 1280, 4), color);
                 DrawPanel(new Rect(0, 4, 4, 712), color);
                 DrawPanel(new Rect(1276, 4, 4, 712), color);
-            }
-            DrawPanel(new Rect(1098, 22, 160, 44), new Color(.015f, .03f, .045f, .70f));
-            GUI.Label(new Rect(1110, 27, 138, 20), FeedbackHealthText, feedbackTitleStyle);
-            int maximum = Mathf.Max(1, player.MaxHealth);
-            int health = Mathf.Clamp(player.Health, 0, maximum);
-            var healthColor = hurt || health <= 1 ? new Color(.98f, .43f, .35f) : cyan;
-            if (maximum <= 8)
-            {
-                float width = (136f - (maximum - 1) * 3f) / maximum;
-                for (int i = 0; i < maximum; i++)
-                    DrawPanel(new Rect(1110 + i * (width + 3f), 54, width, 5), i < health ? healthColor : new Color(.15f, .20f, .22f));
-            }
-            else
-            {
-                DrawPanel(new Rect(1110, 54, 136, 5), new Color(.15f, .20f, .22f));
-                DrawPanel(new Rect(1110, 54, 136f * health / maximum, 5), healthColor);
-            }
-            if (CheckpointNoticeVisible)
-            {
-                var noticeColor = GUI.color;
-                GUI.color = new Color(noticeColor.r, noticeColor.g, noticeColor.b,
-                    noticeColor.a * Mathf.Clamp01(checkpointNoticeRemaining / .5f));
-                DrawPanel(new Rect(502, 22, 276, 48), new Color(.015f, .045f, .044f, .83f));
-                DrawPanel(new Rect(502, 22, 2, 48), cyan);
-                GUI.Label(new Rect(515, 27, 250, 20), "저장 지점 갱신", feedbackTitleStyle);
-                GUI.Label(new Rect(515, 48, 250, 18), FeedbackCheckpointText, feedbackSmallStyle);
-                GUI.color = noticeColor;
-            }
-
-            // Essential state never disappears during action or expanded help.
-            // Only the explanatory sentence is first-time / contextual.
-            bool attached = player.Spear && player.Spear.State == SpearState.Anchored;
-            DrawPanel(new Rect(22, 644, 348, 54), new Color(.015f, .03f, .045f, .70f));
-            DrawPanel(new Rect(22, 644, 2, 54), attached ? cyan : amber);
-            GUI.Label(new Rect(34, 649, 324, 21), FeedbackSpearStatus, feedbackTitleStyle);
-            DrawActionSlot(new Rect(34, 676, 152, 18), "공중 점프", player.AirJumpAvailable, cyan, dim);
-            DrawActionSlot(new Rect(206, 676, 154, 18), "공중 대시", player.AirDashAvailable, cyan, dim);
-            if (ContextActionHintVisible)
-            {
-                string hint = SpearActionHint();
-                float height = feedbackHintStyle.CalcHeight(new GUIContent(hint), 436f);
-                var hintColor = GUI.color;
-                float fade = guidanceIdleSeconds >= 6f ? 1f : Mathf.Clamp01(guidanceActionRemaining / .6f);
-                GUI.color = new Color(hintColor.r, hintColor.g, hintColor.b,
-                    hintColor.a * fade * (1f - GuidanceQuietAmount));
-                DrawPanel(new Rect(22, 634 - height - 14, 460, height + 14), new Color(.015f, .03f, .045f, .70f));
-                GUI.Label(new Rect(34, 634 - height - 7, 436, height), hint, feedbackHintStyle);
-                GUI.color = hintColor;
-            }
-            if (MagneticGameManager.Instance && MagneticGameManager.Instance.IsRespawning)
-            {
-                float noticeX = showControls ? 490f : 430f;
-                DrawPanel(new Rect(noticeX, 513, 420, 62), new Color(.015f, .03f, .045f, .93f));
-                GUI.Label(new Rect(noticeX + 18, 521, 384, 24), "마지막 저장 지점으로 복귀 중", feedbackTitleStyle);
-                GUI.Label(new Rect(noticeX + 18, 548, 384, 20), FeedbackCheckpointText, feedbackSmallStyle);
             }
         }
 

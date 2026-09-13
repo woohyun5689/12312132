@@ -30,6 +30,7 @@ namespace MagneticSpearPrototype
         private LineRenderer magneticLine;
         private TrailRenderer movementTrail;
         private Vector2 moveInput;
+        private float facingDirection = 1f;
         private Vector2 aimDirection = Vector2.right;
         private float coyoteTimer;
         private float jumpBufferTimer;
@@ -68,7 +69,8 @@ namespace MagneticSpearPrototype
         public bool CanShowThrowAim => inputEnabled && isActiveAndEnabled &&
                                        Time.timeScale > 0f && Application.isFocused;
         public Vector2 AimDirection => aimDirection;
-        public Vector2 CatchPoint => (Vector2)transform.position + new Vector2(aimDirection.x >= 0f ? 0.48f : -0.48f, 1.08f);
+        public float FacingDirection => facingDirection;
+        public Vector2 CatchPoint => (Vector2)transform.position + new Vector2(facingDirection * 0.48f, 1.08f);
         public Vector2 CorePosition => (Vector2)transform.position + new Vector2(0f, 0.88f);
         public Vector2 AttackCenterFor(Vector2 direction) => (body != null ? body.position : (Vector2)transform.position) + new Vector2(
             direction.x * CombatSettings.AttackCenterX,
@@ -138,6 +140,15 @@ namespace MagneticSpearPrototype
                 if (throwBufferTimer <= 0f) ClearBufferedThrow();
             }
 
+            // Read movement before aim/presentation so A/D turns the body this
+            // frame. Releasing movement retains the last facing, independently of aim.
+            moveInput = inputEnabled && Time.timeScale > 0f
+                ? debugMoveOverride ? debugMoveInput
+                    : new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
+                : Vector2.zero;
+            if (Health > 0 && Mathf.Abs(moveInput.x) > 0.1f)
+                facingDirection = Mathf.Sign(moveInput.x);
+
             UpdateAim();
             UpdateTether();
             AnimateProceduralVisuals();
@@ -155,11 +166,6 @@ namespace MagneticSpearPrototype
                 return;
             }
 
-            moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            if (debugMoveOverride)
-            {
-                moveInput = debugMoveInput;
-            }
             if (JumpPressed())
             {
                 jumpBufferTimer = MovementSettings.JumpBufferTime;
@@ -281,6 +287,14 @@ namespace MagneticSpearPrototype
             }
 
             return true;
+        }
+
+        public void RestoreHealthAtCheckpoint()
+        {
+            // Checkpoint activation is not a respawn. Keep position, velocity,
+            // attacks, dash state and spear/tether connections intact.
+            if (Health <= 0) return;
+            Health = MaxHealth;
         }
 
         public void RecoverAt(Vector2 position)
@@ -457,11 +471,7 @@ namespace MagneticSpearPrototype
                 return;
             }
 
-            var direction = Mathf.Abs(moveInput.x) > 0.1f ? Mathf.Sign(moveInput.x) : Mathf.Sign(aimDirection.x);
-            if (Mathf.Approximately(direction, 0f))
-            {
-                direction = 1f;
-            }
+            var direction = Mathf.Abs(moveInput.x) > 0.1f ? Mathf.Sign(moveInput.x) : facingDirection;
 
             var settings = MovementSettings;
             if (traversal != null && (traversal.HasRope || traversal.IsActionReady)) traversal.ReleaseTether();

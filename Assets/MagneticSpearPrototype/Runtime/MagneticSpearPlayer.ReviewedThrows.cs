@@ -6,7 +6,6 @@ namespace MagneticSpearPrototype
     {
         private ReviewedCharacterLibrary.Clip[] reviewedThrowClips;
         private string reviewedThrowClipId;
-        private Vector2 reviewedThrowDirection = Vector2.right;
 
         private void BuildReviewedThrowClips()
         {
@@ -44,9 +43,8 @@ namespace MagneticSpearPrototype
 
         private void SelectReviewedThrow(Vector2 direction)
         {
-            reviewedThrowDirection = direction;
-            // Lock the pose to the actual released spear, including aim assistance.
-            // Moving the mouse afterwards cannot change an in-progress throw.
+            // Choose elevation from the released spear, including aim assistance.
+            // Left/right body facing remains controlled by keyboard movement.
             float elevation = Mathf.Atan2(direction.y, Mathf.Abs(direction.x)) * Mathf.Rad2Deg;
             reviewedThrowClipId = elevation >= 67.5f ? "spear_throw_up" :
                 elevation >= 30f ? "spear_throw_diagonal" :

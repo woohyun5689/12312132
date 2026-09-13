@@ -18,6 +18,10 @@ namespace MagneticSpearPrototype
         public string requiredPreviousStageId = "STAGE_01";
         [Tooltip("비워 두면 부모의 진행 상태를 사용합니다. 독립 문은 OnStageCleared(ID)를 연결하세요.")]
         public FoundryStageProgress2D progress;
+        [Tooltip("연결된 저장 포인트의 저장 완료가 필요합니다. 독립 문은 비워 두세요.")]
+        public FoundryStageMarker requiredCheckpoint;
+        [Min(0), Tooltip("전원 처치가 필요한 몬스터 스테이지 번호입니다. 다음 구역 입구 문에는 이전 구역 번호를 넣습니다. 0은 전투 조건 없음입니다.")]
+        public int requiredRobotStage;
 
         [Header("같은 크기와 피벗의 닫힘 / 열림 이미지")]
         public SpriteRenderer closedRenderer;
@@ -29,6 +33,7 @@ namespace MagneticSpearPrototype
         private enum GateState { Locked, Opening, Open }
         private GateState state;
         private float openingElapsed;
+        private bool openingRequested;
         private bool visualsInitialized;
         private FoundryStageProgress2D boundProgress;
         private SpriteMask retractMask;
@@ -104,7 +109,12 @@ namespace MagneticSpearPrototype
             if (!boundProgress) return;
             if (boundProgress.IsStageCleared(requiredPreviousStageId))
             {
-                if (state == GateState.Locked && EnsureVisuals()) CompleteOpening();
+                openingRequested = true;
+                if (state == GateState.Locked && RequirementsMet() && EnsureVisuals())
+                {
+                    PreserveClearedRobots();
+                    CompleteOpening();
+                }
             }
             else if (state != GateState.Locked) Relock();
         }
@@ -126,7 +136,12 @@ namespace MagneticSpearPrototype
             if (string.IsNullOrWhiteSpace(requiredPreviousStageId) ||
                 !string.Equals(stageId, requiredPreviousStageId, System.StringComparison.Ordinal)) return false;
             if (state != GateState.Locked) return true;
+            openingRequested = true;
+            if (!RequirementsMet()) return false;
             if (!EnsureVisuals()) return false;
+            // Commit before the animation so dying while the door opens cannot
+            // resurrect the cleared room, even when saving preceded its last kill.
+            PreserveClearedRobots();
             EnsureBlocker();
             blocker.enabled = true;
             CreateRetractMask();
@@ -135,6 +150,20 @@ namespace MagneticSpearPrototype
             openRenderer.enabled = true;
             ApplyRetraction(0f);
             return true;
+        }
+
+        private bool RequirementsMet()
+        {
+            if (requiredCheckpoint && !requiredCheckpoint.IsActivated) return false;
+            if (requiredRobotStage <= 0) return true;
+            var manager = MagneticGameManager.Instance;
+            return manager && manager.AreStageRobotsDefeated(requiredRobotStage);
+        }
+
+        private void PreserveClearedRobots()
+        {
+            if (requiredRobotStage > 0)
+                MagneticGameManager.Instance?.PreserveClearedRobotStage(requiredRobotStage);
         }
 
         private void CreateRetractMask()
@@ -164,6 +193,10 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
+            // A saved checkpoint need not be entered again after the final kill.
+            // Only gates with a pending request inspect their remaining requirements.
+            if (state == GateState.Locked && openingRequested)
+                TryOpenForStage(requiredPreviousStageId);
             if (state != GateState.Opening) return;
             openingElapsed += Time.deltaTime;
             float amount = OpeningProgress;
@@ -201,6 +234,7 @@ namespace MagneticSpearPrototype
         {
             state = GateState.Locked;
             openingElapsed = 0f;
+            openingRequested = false;
             EnsureBlocker();
             blocker.enabled = true;
             if (retractMask) retractMask.enabled = false;

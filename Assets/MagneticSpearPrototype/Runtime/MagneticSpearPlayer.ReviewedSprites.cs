@@ -62,7 +62,7 @@ namespace MagneticSpearPrototype
             reviewedAirJumpAge = airJump ? 0f : -1f;
             if (airJump)
             {
-                ReviewedDoubleJumpImpact.Spawn(transform.position, aimDirection.x < 0f);
+                ReviewedDoubleJumpImpact.Spawn(transform.position, facingDirection < 0f);
                 ReviewedAirJumpEffectCount++;
             }
             // Render the first pose on the impulse frame, including a short frame
@@ -177,12 +177,10 @@ namespace MagneticSpearPrototype
             if (unarmedMovement && ReviewedTraversalSpriteGeometry.Supports(reviewedRenderer.sprite))
                 reviewedRenderer.sprite = ReviewedTraversalSpriteGeometry.WithoutSpear(reviewedRenderer.sprite);
             reviewedBodyContainsSpear = !suppliedHang && !unarmedMovement;
-            float facing = visualAttackTimer > 0f ? visualActionDirection.x : aimDirection.x;
+            float facing = facingDirection;
             if (motionSupported)
             {
-                if (IsReviewedThrowClip(clipId))
-                    facing = reviewedThrowDirection.x;
-                else if (clipId == "magnetic_travel" && spear != null)
+                if (clipId == "magnetic_travel" && spear != null)
                     facing = ReviewedTravelDirection().x;
                 else if (clipId == "wall_kick") facing = reviewedWallKickFacing;
                 else if (clipId.StartsWith("wall_", System.StringComparison.Ordinal) && traversal.WallSide != 0)

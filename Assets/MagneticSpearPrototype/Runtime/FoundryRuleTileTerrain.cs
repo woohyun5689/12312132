@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -99,7 +100,10 @@ namespace MagneticSpearPrototype
         private void OnEnable()
         {
             RefreshPresentation();
-            RefreshWallPanelSprites();
+            // The loaded Tilemap already evaluates its saved tile data. Sprite
+            // repair is an authoring operation, not another full refresh before
+            // the first Play frame.
+            if (!Application.isPlaying) RefreshWallPanelSprites();
         }
 
         public void RefreshWallPanelSprites()
@@ -118,6 +122,7 @@ namespace MagneticSpearPrototype
             var positions = new Vector3Int[count];
             var tiles = new TileBase[count];
             count = normalSource.GetTilesRangeNonAlloc(bounds.min, end, positions, tiles);
+            var refreshCells = new HashSet<Vector3Int>();
             for (int i = 0; i < count; i++)
             {
                 if (tiles[i] != wallPanel) continue;
@@ -127,8 +132,11 @@ namespace MagneticSpearPrototype
                 if (visualMap.GetTile(cell) != wallPanel) visualMap.SetTile(cell, wallPanel);
                 for (int y = -1; y <= 1; y++)
                 for (int x = -1; x <= 1; x++)
-                    visualMap.RefreshTile(cell + new Vector3Int(x, y, 0));
+                    refreshCells.Add(cell + new Vector3Int(x, y, 0));
             }
+            // Adjacent panels share most neighbors. Finish repairs first, then
+            // request each affected cell once instead of once per nearby panel.
+            foreach (var cell in refreshCells) visualMap.RefreshTile(cell);
         }
         private void OnValidate() => RefreshPresentation();
         private void Update() => RefreshPresentation();

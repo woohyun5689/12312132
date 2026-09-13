@@ -17,6 +17,17 @@ namespace MagneticSpearPrototype
         public int CurrentFrame { get; private set; }
         public SpriteRenderer Renderer => spriteRenderer;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetClipCache() => Clips.Clear();
+
+        internal static bool HasLiveFrames(Sprite[] frames)
+        {
+            if (frames == null || frames.Length == 0) return false;
+            foreach (var frame in frames)
+                if (!frame) return false;
+            return true;
+        }
+
         public void Initialize(FoundryRobotKind value, float h)
         {
             kind=value;
@@ -30,7 +41,9 @@ namespace MagneticSpearPrototype
         public static Sprite[] Load(FoundryRobotKind kind, string motion, float ppu)
         {
             string key=kind+"_"+motion;
-            if (Clips.TryGetValue(key, out var cached)) return cached;
+            // With domain reload disabled, the dictionary can survive while
+            // Unity destroys the runtime sprites when leaving Play mode.
+            if (Clips.TryGetValue(key, out var cached) && HasLiveFrames(cached)) return cached;
             var texture=Resources.Load<Texture2D>("FoundryRobots/"+key);
             if (!texture) { Debug.LogError("Missing robot animation: "+key); return new Sprite[1]; }
             var frames=new Sprite[texture.width/64];

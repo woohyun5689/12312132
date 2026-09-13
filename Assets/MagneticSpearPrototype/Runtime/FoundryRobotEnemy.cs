@@ -5,6 +5,7 @@ namespace MagneticSpearPrototype
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public sealed class FoundryRobotEnemy : MonoBehaviour, IPrototypeDirectionalDamageable, IPrototypeMagneticTarget
     {
+        private const float GroundGravityScale = 4f;
         private FoundryRobotSpawn spawn;
         private FoundryRobotProfile profile;
         private MagneticSpearPlayer player;
@@ -23,6 +24,7 @@ namespace MagneticSpearPrototype
         public FoundryRobotKind Kind => spawn.kind;
         public FoundryRobotState State { get; private set; }
         public bool IsAlive => health>0 && gameObject.activeInHierarchy;
+        public bool IsDefeated => spawn!=null && health<=0 && State==FoundryRobotState.Dead;
         public Transform AnchorTransform => transform;
         public float Health => health;
         public float Facing => facing;
@@ -30,6 +32,8 @@ namespace MagneticSpearPrototype
         public Vector2 Center => body.position+hitbox.offset;
         public Vector2 LockedTarget => lockedTarget;
         public FoundryRobotProfile Profile => profile;
+        public float AttackSpeed => profile != null ? Mathf.Max(.1f,profile.attackSpeedMultiplier) : 1f;
+        public float AttackWindupProgress => profile != null ? Mathf.Clamp01(clock/Mathf.Max(.01f,profile.windup)) : 0f;
         public float HeightUnit => height;
         public Vector2 SpawnPosition => spawn.position;
         public bool IsSleeping => sleeping;
@@ -38,8 +42,7 @@ namespace MagneticSpearPrototype
         private Vector2 PlayerCenter => playerCollider ? (Vector2)playerCollider.bounds.center : (Vector2)player.transform.position;
         private bool BlockedByGameState => !player || player.Health<=0 ||
             (MagneticGameManager.Instance && (MagneticGameManager.Instance.Completed ||
-             MagneticGameManager.Instance.TitleScreenActive || MagneticGameManager.Instance.IsRespawning ||
-             (MagneticGameManager.Instance.Player==player && MagneticGameManager.Instance.RobotGraceActive)));
+             MagneticGameManager.Instance.TitleScreenActive || MagneticGameManager.Instance.IsRespawning));
 
         public void Initialize(FoundryRobotSpawn definition, FoundryRobotProfile settings, MagneticSpearPlayer target, float h)
         {
@@ -69,11 +72,11 @@ namespace MagneticSpearPrototype
             attachedSpear?.BeginReturn(); attachedSpear=null;
             FoundryRobotProjectile.ClearFor(this);
             gameObject.SetActive(true); health=profile.health; State=FoundryRobotState.Idle;
-            clock=0; cooldown=1.2f+(spawn.stage%3)*.2f; dealtDamage=false; sleeping=false; shieldTurnElapsed=0;
+            clock=0; cooldown=0; dealtDamage=false; sleeping=false; shieldTurnElapsed=0;
             hitbox.enabled=true; hurtbox.enabled=true; visual.ResetVisual();
             if(playerCollider) Physics2D.IgnoreCollision(hitbox,playerCollider);
             body.simulated=true; body.position=spawn.position; transform.position=spawn.position;
-            body.linearVelocity=Vector2.zero; body.gravityScale=Kind==FoundryRobotKind.Flyer?0:4;
+            body.linearVelocity=Vector2.zero; body.gravityScale=Kind==FoundryRobotKind.Flyer?0:GroundGravityScale;
             SetFacing(player && player.transform.position.x>spawn.position.x?1:-1);
             telegraph.Hide(); visual.Tick(0,facing,State,0);
         }
@@ -105,12 +108,16 @@ namespace MagneticSpearPrototype
             if (spawn==null || !IsAlive || sleeping) return;
             if (BlockedByGameState)
             {
-                State=FoundryRobotState.Idle; clock=0; cooldown=Mathf.Max(cooldown,1f);
+                State=FoundryRobotState.Idle; clock=0; cooldown=0;
+                body.gravityScale=Kind==FoundryRobotKind.Flyer?0:GroundGravityScale;
                 body.linearVelocity=new Vector2(0,Kind==FoundryRobotKind.Flyer?0:body.linearVelocity.y); return;
             }
             if (Kind!=FoundryRobotKind.Flyer && body.position.y<spawn.position.y-6*height) { ResetRobot(); return; }
             float dt=Time.fixedDeltaTime;
-            clock+=dt; cooldown=Mathf.Max(0,cooldown-dt);
+            // Keep attack clocks in their original animation-time units. Only
+            // combat is accelerated; walking and death animation use real time.
+            float attackDelta=dt*AttackSpeed;
+            clock+=attackDelta; cooldown=Mathf.Max(0,cooldown-attackDelta);
             switch(State)
             {
                 case FoundryRobotState.Idle: IdleStep(dt); break;
@@ -157,7 +164,10 @@ namespace MagneticSpearPrototype
                     // Approach at melee height; the spawn altitude must not keep the robot out of reach.
                     goal.y=PlayerCenter.y+.45f*height-hitbox.offset.y;
                 }
-                var velocity=Vector2.ClampMagnitude((goal-body.position)*2,profile.moveSpeedH*height);
+                // Scale the approach response as well as the speed cap, so the
+                // increase also applies near the player. 1.65H/s is the prior pace.
+                float followResponse=2f*profile.moveSpeedH/1.65f;
+                var velocity=Vector2.ClampMagnitude((goal-body.position)*followResponse,profile.moveSpeedH*height);
                 if (FoundryRobotPhysics.WorldRay(Center,velocity.normalized,hitbox.size.x*.7f+.15f,out _)) velocity=Vector2.zero;
                 body.linearVelocity=velocity;
             }
@@ -188,6 +198,9 @@ namespace MagneticSpearPrototype
 
         public bool CanStartAttack()
         {
+            // Respawn grace delays attacks only; detection and pursuit stay responsive.
+            var manager=MagneticGameManager.Instance;
+            if (manager && manager.Player==player && manager.RobotGraceActive) return false;
             if (!player || !playerCollider || !FoundryRobotPhysics.ClearLine(Center,PlayerCenter)) return false;
             var delta=PlayerCenter-Center;
             if (Kind==FoundryRobotKind.Flyer)
@@ -235,13 +248,16 @@ namespace MagneticSpearPrototype
                     // Stop just beyond the locked target so the recovery leaves a counterattack opportunity.
                     float diveDistance=Mathf.Min(profile.reachH*height,Vector2.Distance(Center,PlayerCenter)+.35f*height);
                     lockedTarget=Center+lockedDirection*diveDistance;
-                    body.linearVelocity=lockedDirection*(7.5f*height); break;
+                    body.linearVelocity=lockedDirection*(7.5f*height*AttackSpeed); break;
                 case FoundryRobotKind.Gunner:
                     FoundryRobotProjectile.Fire(this,player,Center+lockedDirection*.22f*height,lockedDirection,
-                        profile.reachH*height,10*height,profile.damage); break;
+                        profile.reachH*height,Mathf.Max(.1f,profile.projectileSpeedH)*height*AttackSpeed,profile.damage); break;
                 case FoundryRobotKind.Shield: body.linearVelocity=Vector2.zero; TryMelee(); break;
                 case FoundryRobotKind.Leaper:
-                    float flight=.7f;
+                    float flight=.7f/AttackSpeed;
+                    // Scale gravity with speed squared to preserve the authored
+                    // jump arc and landing point while traversing it faster.
+                    body.gravityScale=GroundGravityScale*AttackSpeed*AttackSpeed;
                     var delta=lockedTarget-body.position;
                     body.linearVelocity=new Vector2(delta.x/flight,(delta.y-.5f*Physics2D.gravity.y*body.gravityScale*flight*flight)/flight);
                     break;
@@ -280,6 +296,7 @@ namespace MagneticSpearPrototype
         private void Recover()
         {
             State=FoundryRobotState.Recovery; clock=0; cooldown=profile.cooldown;
+            body.gravityScale=Kind==FoundryRobotKind.Flyer?0:GroundGravityScale;
             body.linearVelocity=new Vector2(0,Kind==FoundryRobotKind.Flyer?0:body.linearVelocity.y);
             telegraph.Hide();
         }

@@ -10,8 +10,12 @@ namespace MagneticSpearPrototype
     public sealed class FoundryRobotProfile
     {
         public FoundryRobotKind kind;
-        public float health = 1, moveSpeedH = 1.1f, detectionH = 8;
+        public float health = 1, moveSpeedH = 1.65f, detectionH = 12;
         public float triggerH, reachH, windup, recovery = .5f, cooldown = 1.8f;
+        [Min(.1f), Tooltip("총병의 초당 탄환 이동 거리입니다. 1H는 플레이어 높이입니다.")]
+        public float projectileSpeedH = 16f;
+        [Min(.1f), Tooltip("공격 준비·회복·재공격과 탄환·돌진·도약에 적용할 배속입니다. 기본 이동 속도는 별도입니다.")]
+        public float attackSpeedMultiplier = 2f;
         public int damage = 1;
         [Tooltip("방패병이 등 뒤의 플레이어 쪽으로 돌아서는 데 필요한 시간입니다.")]
         public float shieldTurnDelay = .4f;
@@ -21,18 +25,20 @@ namespace MagneticSpearPrototype
             switch (kind)
             {
                 case FoundryRobotKind.Flyer:
+                    p.moveSpeedH=16.5f;
+                    p.attackSpeedMultiplier=4f;
                     p.triggerH=3.9f; p.reachH=3.9f; p.windup=.6f; p.recovery=1.2f; p.cooldown=2.2f; break;
                 case FoundryRobotKind.Gunner:
-                    p.triggerH=7.8f; p.reachH=10.4f; p.windup=.5f; p.cooldown=1.8f; break;
+                    p.triggerH=7.8f; p.reachH=10.4f; p.windup=.35f; p.cooldown=1.3f; break;
                 case FoundryRobotKind.Shield:
-                    p.moveSpeedH=.65f; p.triggerH=1.3f; p.reachH=1.56f;
+                    p.moveSpeedH=.975f; p.triggerH=1.3f; p.reachH=1.56f;
                     p.windup=.4f; p.cooldown=1.6f; break;
                 case FoundryRobotKind.Leaper:
                     p.triggerH=3.9f; p.reachH=1.04f; p.windup=.6f; p.cooldown=2.4f;
-                    p.moveSpeedH=1.35f; break;
+                    p.moveSpeedH=2.025f; break;
                 case FoundryRobotKind.Reactor:
                     p.health=1; p.triggerH=1.56f; p.reachH=2.34f; p.windup=1;
-                    p.damage=2; p.moveSpeedH=1.25f; break;
+                    p.damage=2; p.moveSpeedH=1.875f; break;
             }
             return p;
         }
