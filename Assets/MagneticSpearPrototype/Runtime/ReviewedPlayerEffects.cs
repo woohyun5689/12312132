@@ -7,6 +7,8 @@ namespace MagneticSpearPrototype
     public sealed class ReviewedPlayerEffects : MonoBehaviour
     {
         public const int Capacity = 16;
+        // Shared presentation scale for sprite effects and the double-jump burst.
+        public const float VisualScale = 1.5f;
         private enum Follow { World, Core, Spear }
         private sealed class Slot
         {
@@ -143,7 +145,7 @@ namespace MagneticSpearPrototype
                 kind is PlayerEffectKind.Dust or PlayerEffectKind.GroundWave ? 19 : 31;
             slot.renderer.flipX = flip;
             slot.renderer.transform.rotation = Quaternion.Euler(0f, 0f, rotation);
-            slot.renderer.transform.localScale = Vector3.one * scale;
+            slot.renderer.transform.localScale = Vector3.one * (scale * VisualScale);
             slot.renderer.color = Color.white;
             slot.renderer.sprite = clip.frames[0];
             slot.renderer.enabled = true;

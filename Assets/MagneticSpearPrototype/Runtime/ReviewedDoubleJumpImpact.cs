@@ -63,7 +63,7 @@ namespace MagneticSpearPrototype
         {
             var host = new GameObject("Reviewed Double Jump Impact");
             host.transform.position = footOrigin;
-            host.transform.localScale = new Vector3(facingLeft ? -1f : 1f, 1f, 1f);
+            host.transform.localScale = new Vector3(facingLeft ? -1f : 1f, 1f, 1f) * ReviewedPlayerEffects.VisualScale;
             // No parent: the wind remains at the takeoff point as the player rises.
             return host.AddComponent<ReviewedDoubleJumpImpact>();
         }

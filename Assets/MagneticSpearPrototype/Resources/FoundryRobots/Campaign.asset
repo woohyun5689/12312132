@@ -16,7 +16,7 @@ MonoBehaviour:
   profiles:
   - kind: 0
     health: 1
-    moveSpeedH: 16.5
+    moveSpeedH: 10
     detectionH: 12
     triggerH: 3.9
     reachH: 3.9
@@ -84,157 +84,262 @@ MonoBehaviour:
     stage: 1
     kind: 1
     position: {x: 17, y: 14.04}
-    patrolX: {x: 16.5, y: 25}
+    patrolX: {x: 16.75, y: 25}
   - id: Stage01_Robot02_Flyer
     stage: 1
     kind: 0
-    position: {x: 29, y: 19.225}
-    patrolX: {x: 23.75, y: 34.25}
+    position: {x: 12, y: 19.225}
+    patrolX: {x: 8.75, y: 17.25}
   - id: Stage01_Robot03_Reactor
     stage: 1
     kind: 4
-    position: {x: 41.724136, y: 6.04}
-    patrolX: {x: 40.724136, y: 49.724136}
+    position: {x: 24, y: 14.04}
+    patrolX: {x: 16.75, y: 27.25}
+  - id: Stage01_Robot04_Flyer
+    stage: 1
+    kind: 0
+    position: {x: 34, y: 18.225}
+    patrolX: {x: 28.75, y: 39.25}
+  - id: Stage01_Robot05_Flyer
+    stage: 1
+    kind: 0
+    position: {x: 38.827587, y: 10.880173}
+    patrolX: {x: 33.577587, y: 44.077587}
+  - id: Stage01_Robot06_Gunner
+    stage: 1
+    kind: 1
+    position: {x: 50.413795, y: 6.04}
+    patrolX: {x: 42.413795, y: 58.413795}
   - id: Stage02_Robot01_Gunner
     stage: 2
     kind: 1
     position: {x: 83, y: 18.04}
-    patrolX: {x: 82.5, y: 91}
+    patrolX: {x: 82.75, y: 91}
   - id: Stage02_Robot02_Shield
     stage: 2
     kind: 2
-    position: {x: 93, y: 18.04}
-    patrolX: {x: 85, y: 93.5}
+    position: {x: 87, y: 18.04}
+    patrolX: {x: 82.75, y: 93.25}
   - id: Stage02_Robot03_Flyer
     stage: 2
     kind: 0
-    position: {x: 106.70968, y: 32.644356}
-    patrolX: {x: 101.45968, y: 111.95968}
+    position: {x: 89, y: 23.225}
+    patrolX: {x: 83.75, y: 94.25}
+  - id: Stage02_Robot04_Flyer
+    stage: 2
+    kind: 0
+    position: {x: 98, y: 27.225}
+    patrolX: {x: 94.75, y: 101.25}
+  - id: Stage02_Robot05_Flyer
+    stage: 2
+    kind: 0
+    position: {x: 103.80645, y: 32.837902}
+    patrolX: {x: 98.55645, y: 109.05645}
+  - id: Stage02_Robot06_Gunner
+    stage: 2
+    kind: 1
+    position: {x: 116.3871, y: 28.04}
+    patrolX: {x: 108.3871, y: 124.3871}
   - id: Stage03_Robot01_Gunner
     stage: 3
     kind: 1
     position: {x: 160.90909, y: 30.04}
-    patrolX: {x: 160.90909, y: 165.40909}
+    patrolX: {x: 160.65909, y: 165.15909}
   - id: Stage03_Robot02_Flyer
     stage: 3
     kind: 0
-    position: {x: 157.42857, y: 34.79643}
-    patrolX: {x: 152.17857, y: 162.67857}
+    position: {x: 147.63637, y: 33.588634}
+    patrolX: {x: 145.88637, y: 152.88637}
   - id: Stage03_Robot03_Shield
     stage: 3
     kind: 2
-    position: {x: 185.57895, y: 28.04}
-    patrolX: {x: 184.57895, y: 193.57895}
+    position: {x: 164.54546, y: 30.04}
+    patrolX: {x: 160.79546, y: 165.29546}
   - id: Stage03_Robot04_Leaper
     stage: 3
     kind: 3
-    position: {x: 190.3158, y: 28.04}
-    patrolX: {x: 184.8158, y: 196.8158}
+    position: {x: 185.57895, y: 28.04}
+    patrolX: {x: 184.82895, y: 193.57895}
+  - id: Stage03_Robot05_Flyer
+    stage: 3
+    kind: 0
+    position: {x: 171.77777, y: 33.002777}
+    patrolX: {x: 166.52777, y: 177.02777}
+  - id: Stage03_Robot06_Flyer
+    stage: 3
+    kind: 0
+    position: {x: 178.94737, y: 32.172367}
+    patrolX: {x: 173.69737, y: 184.19737}
+  - id: Stage03_Robot07_Gunner
+    stage: 3
+    kind: 1
+    position: {x: 189.36842, y: 28.04}
+    patrolX: {x: 184.86842, y: 196.11842}
   - id: Stage04_Robot01_Gunner
     stage: 4
     kind: 1
-    position: {x: 207, y: 28.04}
-    patrolX: {x: 199, y: 207.5}
+    position: {x: 219, y: 43.04}
+    patrolX: {x: 218.75, y: 227}
   - id: Stage04_Robot02_Flyer
     stage: 4
     kind: 0
-    position: {x: 223, y: 49.225}
-    patrolX: {x: 217.75, y: 228.25}
+    position: {x: 213, y: 44.225}
+    patrolX: {x: 208.75, y: 218.25}
   - id: Stage04_Robot03_Shield
     stage: 4
     kind: 2
-    position: {x: 231, y: 43.04}
-    patrolX: {x: 223, y: 231.5}
+    position: {x: 223, y: 43.04}
+    patrolX: {x: 218.75, y: 231}
   - id: Stage04_Robot04_Leaper
     stage: 4
     kind: 3
-    position: {x: 251.67741, y: 32.04}
-    patrolX: {x: 248.67741, y: 259.67743}
+    position: {x: 231, y: 43.04}
+    patrolX: {x: 223, y: 231.25}
+  - id: Stage04_Robot05_Flyer
+    stage: 4
+    kind: 0
+    position: {x: 242, y: 45.225}
+    patrolX: {x: 236.75, y: 247.25}
+  - id: Stage04_Robot06_Flyer
+    stage: 4
+    kind: 0
+    position: {x: 246.83871, y: 36.902416}
+    patrolX: {x: 241.58871, y: 252.08871}
+  - id: Stage04_Robot07_Gunner
+    stage: 4
+    kind: 1
+    position: {x: 259.41934, y: 32.04}
+    patrolX: {x: 251.41934, y: 267.41934}
   - id: Stage05_Robot01_Gunner
     stage: 5
     kind: 1
-    position: {x: 297, y: 44.04}
-    patrolX: {x: 290.5, y: 305}
+    position: {x: 291, y: 44.04}
+    patrolX: {x: 290.75, y: 299}
   - id: Stage05_Robot02_Flyer
     stage: 5
     kind: 0
-    position: {x: 318, y: 63.225}
-    patrolX: {x: 312.75, y: 323.25}
+    position: {x: 306, y: 49.225}
+    patrolX: {x: 300.75, y: 311.25}
   - id: Stage05_Robot03_Shield
     stage: 5
     kind: 2
-    position: {x: 291, y: 63.04}
-    patrolX: {x: 290.5, y: 299}
+    position: {x: 313, y: 63.04}
+    patrolX: {x: 308.75, y: 313.25}
   - id: Stage05_Robot04_Leaper
     stage: 5
     kind: 3
-    position: {x: 302, y: 80.04}
-    patrolX: {x: 294, y: 310}
+    position: {x: 309, y: 63.04}
+    patrolX: {x: 308.75, y: 313.25}
+  - id: Stage05_Robot05_Flyer
+    stage: 5
+    kind: 0
+    position: {x: 286, y: 70.225}
+    patrolX: {x: 282.75, y: 290.25}
+  - id: Stage05_Robot06_Flyer
+    stage: 5
+    kind: 0
+    position: {x: 293, y: 85.225}
+    patrolX: {x: 287.75, y: 298.25}
+  - id: Stage05_Robot07_Gunner
+    stage: 5
+    kind: 1
+    position: {x: 315, y: 80.04}
+    patrolX: {x: 307, y: 323}
   - id: Stage06_Robot01_Gunner
     stage: 6
     kind: 1
-    position: {x: 347, y: 80.04}
-    patrolX: {x: 339, y: 347.5}
+    position: {x: 379, y: 46.04}
+    patrolX: {x: 378.75, y: 387}
   - id: Stage06_Robot02_Flyer
     stage: 6
     kind: 0
-    position: {x: 352, y: 63.225}
-    patrolX: {x: 346.75, y: 357.25}
+    position: {x: 352, y: 74.225}
+    patrolX: {x: 348.75, y: 355.25}
   - id: Stage06_Robot03_Shield
     stage: 6
     kind: 2
-    position: {x: 379, y: 46.04}
-    patrolX: {x: 378.5, y: 387}
+    position: {x: 382.89655, y: 46.04}
+    patrolX: {x: 378.89655, y: 390.89655}
   - id: Stage06_Robot04_Leaper
     stage: 6
     kind: 3
-    position: {x: 383.86206, y: 46.04}
-    patrolX: {x: 378.86206, y: 391.86206}
+    position: {x: 386.7586, y: 46.04}
+    patrolX: {x: 378.7586, y: 394.7586}
   - id: Stage06_Robot05_Reactor
     stage: 6
     kind: 4
-    position: {x: 392.55173, y: 46.04}
-    patrolX: {x: 384.55173, y: 400.55173}
+    position: {x: 390.6207, y: 46.04}
+    patrolX: {x: 382.6207, y: 398.6207}
+  - id: Stage06_Robot06_Flyer
+    stage: 6
+    kind: 0
+    position: {x: 378.5, y: 53.725}
+    patrolX: {x: 373.25, y: 383.75}
+  - id: Stage06_Robot07_Flyer
+    stage: 6
+    kind: 0
+    position: {x: 387.72415, y: 50.673275}
+    patrolX: {x: 382.47415, y: 392.97415}
+  - id: Stage06_Robot08_Gunner
+    stage: 6
+    kind: 1
+    position: {x: 397.3793, y: 46.04}
+    patrolX: {x: 389.3793, y: 405.3793}
   - id: Stage07_Robot01_Gunner
     stage: 7
     kind: 1
-    position: {x: 419, y: 46.04}
-    patrolX: {x: 411, y: 419.5}
+    position: {x: 429, y: 56.04}
+    patrolX: {x: 428.75, y: 437}
   - id: Stage07_Robot02_Flyer
     stage: 7
     kind: 0
-    position: {x: 430, y: 61.225}
-    patrolX: {x: 424.75, y: 435.25}
+    position: {x: 424, y: 57.225}
+    patrolX: {x: 420.75, y: 429.25}
   - id: Stage07_Robot03_Shield
     stage: 7
     kind: 2
-    position: {x: 439, y: 56.04}
-    patrolX: {x: 431, y: 439.5}
+    position: {x: 433, y: 56.04}
+    patrolX: {x: 428.75, y: 439.25}
   - id: Stage07_Robot04_Leaper
     stage: 7
     kind: 3
-    position: {x: 459.84616, y: 57.04}
-    patrolX: {x: 452.84616, y: 463.34616}
+    position: {x: 439, y: 56.04}
+    patrolX: {x: 431, y: 439.25}
   - id: Stage07_Robot05_Reactor
     stage: 7
     kind: 4
-    position: {x: 477.57895, y: 54.04}
-    patrolX: {x: 476.57895, y: 485.57895}
+    position: {x: 453, y: 57.04}
+    patrolX: {x: 452.75, y: 461}
+  - id: Stage07_Robot06_Flyer
+    stage: 7
+    kind: 0
+    position: {x: 459.84616, y: 60.917305}
+    patrolX: {x: 454.59616, y: 465.09616}
+  - id: Stage07_Robot07_Flyer
+    stage: 7
+    kind: 0
+    position: {x: 469.07693, y: 59.378845}
+    patrolX: {x: 463.82693, y: 474.32693}
+  - id: Stage07_Robot08_Gunner
+    stage: 7
+    kind: 1
+    position: {x: 478.5263, y: 54.04}
+    patrolX: {x: 476.7763, y: 486.5263}
   - id: Stage08_Robot01_Gunner
     stage: 8
     kind: 1
-    position: {x: 499, y: 54.04}
-    patrolX: {x: 491, y: 499.5}
+    position: {x: 522, y: 59.04}
+    patrolX: {x: 521.75, y: 526.25}
   - id: Stage08_Robot02_Flyer
     stage: 8
     kind: 0
-    position: {x: 513, y: 65.225}
-    patrolX: {x: 507.75, y: 518.25}
+    position: {x: 504, y: 64.225}
+    patrolX: {x: 500.75, y: 509.25}
   - id: Stage08_Robot03_Shield
     stage: 8
     kind: 2
     position: {x: 526, y: 59.04}
-    patrolX: {x: 521.5, y: 526.5}
+    patrolX: {x: 521.75, y: 526.25}
   - id: Stage08_Robot04_Leaper
     stage: 8
     kind: 3
@@ -243,208 +348,313 @@ MonoBehaviour:
   - id: Stage08_Robot05_Reactor
     stage: 8
     kind: 4
-    position: {x: 553.41174, y: 70.04}
-    patrolX: {x: 548.91174, y: 560.91174}
+    position: {x: 552.4706, y: 70.04}
+    patrolX: {x: 548.7206, y: 559.9706}
+  - id: Stage08_Robot06_Flyer
+    stage: 8
+    kind: 0
+    position: {x: 542, y: 65.225}
+    patrolX: {x: 536.75, y: 547.25}
+  - id: Stage08_Robot07_Flyer
+    stage: 8
+    kind: 0
+    position: {x: 544, y: 73.225}
+    patrolX: {x: 540.75, y: 549.25}
+  - id: Stage08_Robot08_Gunner
+    stage: 8
+    kind: 1
+    position: {x: 556.2353, y: 70.04}
+    patrolX: {x: 548.7353, y: 559.9853}
   - id: Stage09_Robot01_Gunner
     stage: 9
     kind: 1
-    position: {x: 571, y: 70.04}
-    patrolX: {x: 563, y: 571.5}
+    position: {x: 581, y: 81.04}
+    patrolX: {x: 580.75, y: 589}
   - id: Stage09_Robot02_Flyer
     stage: 9
     kind: 0
-    position: {x: 587, y: 86.225}
-    patrolX: {x: 581.75, y: 592.25}
+    position: {x: 576, y: 85.225}
+    patrolX: {x: 572.75, y: 581.25}
   - id: Stage09_Robot03_Shield
     stage: 9
     kind: 2
-    position: {x: 601, y: 92.04}
-    patrolX: {x: 600.5, y: 609}
+    position: {x: 587, y: 81.04}
+    patrolX: {x: 580.75, y: 591.25}
   - id: Stage09_Robot04_Leaper
     stage: 9
     kind: 3
-    position: {x: 611, y: 92.04}
-    patrolX: {x: 603, y: 611.5}
+    position: {x: 591, y: 81.04}
+    patrolX: {x: 583, y: 591.25}
   - id: Stage09_Robot05_Reactor
     stage: 9
     kind: 4
-    position: {x: 630.5455, y: 92.04}
-    patrolX: {x: 622.5455, y: 638.5455}
+    position: {x: 601, y: 92.04}
+    patrolX: {x: 600.75, y: 609}
+  - id: Stage09_Robot06_Flyer
+    stage: 9
+    kind: 0
+    position: {x: 613, y: 97.225}
+    patrolX: {x: 607.75, y: 618.25}
+  - id: Stage09_Robot07_Flyer
+    stage: 9
+    kind: 0
+    position: {x: 624.7273, y: 96.67954}
+    patrolX: {x: 619.4773, y: 629.9773}
+  - id: Stage09_Robot08_Gunner
+    stage: 9
+    kind: 1
+    position: {x: 636.36365, y: 92.04}
+    patrolX: {x: 628.36365, y: 643.11365}
   - id: Stage10_Robot01_Gunner
     stage: 10
     kind: 1
-    position: {x: 659, y: 92.04}
-    patrolX: {x: 651, y: 659.5}
+    position: {x: 675.2308, y: 91.04}
+    patrolX: {x: 674.7308, y: 683.2308}
   - id: Stage10_Robot02_Flyer
     stage: 10
     kind: 0
-    position: {x: 678, y: 96.225}
-    patrolX: {x: 672.75, y: 683.25}
+    position: {x: 669.6923, y: 92.76346}
+    patrolX: {x: 664.4423, y: 674.9423}
   - id: Stage10_Robot03_Shield
     stage: 10
     kind: 2
-    position: {x: 683, y: 91.04}
-    patrolX: {x: 675, y: 683.5}
+    position: {x: 679, y: 91.04}
+    patrolX: {x: 674.75, y: 683.25}
   - id: Stage10_Robot04_Leaper
     stage: 10
     kind: 3
-    position: {x: 704.8, y: 92.04}
-    patrolX: {x: 698.8, y: 707.3}
+    position: {x: 683, y: 91.04}
+    patrolX: {x: 675, y: 683.25}
   - id: Stage10_Robot05_Reactor
     stage: 10
     kind: 4
     position: {x: 723.38464, y: 90.04}
-    patrolX: {x: 722.88464, y: 731.38464}
+    patrolX: {x: 722.88464, y: 731.13464}
   - id: Stage10_Robot06_Gunner
     stage: 10
     kind: 1
-    position: {x: 730.6667, y: 90.04}
-    patrolX: {x: 722.6667, y: 731.1667}
+    position: {x: 727.0769, y: 90.04}
+    patrolX: {x: 722.8269, y: 731.3269}
+  - id: Stage10_Robot07_Flyer
+    stage: 10
+    kind: 0
+    position: {x: 716.9231, y: 96.378845}
+    patrolX: {x: 711.6731, y: 722.1731}
+  - id: Stage10_Robot08_Flyer
+    stage: 10
+    kind: 0
+    position: {x: 728.8889, y: 98.113884}
+    patrolX: {x: 728.6389, y: 734.1389}
+  - id: Stage10_Robot09_Gunner
+    stage: 10
+    kind: 1
+    position: {x: 738.6667, y: 92.04}
+    patrolX: {x: 738.6667, y: 744.1667}
   - id: Stage11_Robot01_Gunner
     stage: 11
     kind: 1
-    position: {x: 774, y: 100.04}
-    patrolX: {x: 766, y: 782}
+    position: {x: 765, y: 100.04}
+    patrolX: {x: 764.75, y: 773}
   - id: Stage11_Robot02_Flyer
     stage: 11
     kind: 0
-    position: {x: 794, y: 121.225}
-    patrolX: {x: 788.75, y: 799.25}
+    position: {x: 788, y: 105.225}
+    patrolX: {x: 782.75, y: 793.25}
   - id: Stage11_Robot03_Shield
     stage: 11
     kind: 2
-    position: {x: 765, y: 120.04}
-    patrolX: {x: 764.5, y: 773}
+    position: {x: 789, y: 120.04}
+    patrolX: {x: 781, y: 789.25}
   - id: Stage11_Robot04_Leaper
     stage: 11
     kind: 3
-    position: {x: 777, y: 140.04}
-    patrolX: {x: 769, y: 785}
+    position: {x: 770, y: 120.04}
+    patrolX: {x: 764.75, y: 778}
   - id: Stage11_Robot05_Reactor
     stage: 11
     kind: 4
-    position: {x: 809, y: 140.04}
-    patrolX: {x: 801, y: 809.5}
+    position: {x: 765, y: 140.04}
+    patrolX: {x: 764.75, y: 765.5}
   - id: Stage11_Robot06_Gunner
     stage: 11
     kind: 1
-    position: {x: 822.7879, y: 108.04}
-    patrolX: {x: 822.7879, y: 830.7879}
+    position: {x: 784, y: 140.04}
+    patrolX: {x: 783.5, y: 792}
+  - id: Stage11_Robot07_Flyer
+    stage: 11
+    kind: 0
+    position: {x: 806, y: 145.225}
+    patrolX: {x: 800.75, y: 811.25}
+  - id: Stage11_Robot08_Flyer
+    stage: 11
+    kind: 0
+    position: {x: 816, y: 130.225}
+    patrolX: {x: 810.75, y: 821.25}
+  - id: Stage11_Robot09_Gunner
+    stage: 11
+    kind: 1
+    position: {x: 823.75757, y: 108.04}
+    patrolX: {x: 822.75757, y: 831.75757}
   - id: Stage12_Robot01_Gunner
     stage: 12
     kind: 1
     position: {x: 869, y: 116.04}
-    patrolX: {x: 868.5, y: 877}
+    patrolX: {x: 868.75, y: 877}
   - id: Stage12_Robot02_Flyer
     stage: 12
     kind: 0
-    position: {x: 876, y: 121.225}
-    patrolX: {x: 870.75, y: 881.25}
+    position: {x: 866, y: 121.225}
+    patrolX: {x: 860.75, y: 871.25}
   - id: Stage12_Robot03_Shield
     stage: 12
     kind: 2
-    position: {x: 893, y: 126.04}
-    patrolX: {x: 892.5, y: 901}
+    position: {x: 878, y: 116.04}
+    patrolX: {x: 870, y: 879.25}
   - id: Stage12_Robot04_Leaper
     stage: 12
     kind: 3
-    position: {x: 900, y: 126.04}
-    patrolX: {x: 892.5, y: 905.5}
+    position: {x: 893, y: 126.04}
+    patrolX: {x: 892.75, y: 901}
   - id: Stage12_Robot05_Reactor
     stage: 12
     kind: 4
-    position: {x: 918.7879, y: 120.04}
-    patrolX: {x: 918.7879, y: 926.7879}
+    position: {x: 897, y: 126.04}
+    patrolX: {x: 892.75, y: 905}
   - id: Stage12_Robot06_Gunner
     stage: 12
     kind: 1
-    position: {x: 927.51514, y: 120.04}
-    patrolX: {x: 919.51514, y: 935.51514}
+    position: {x: 903, y: 126.04}
+    patrolX: {x: 895, y: 905.25}
+  - id: Stage12_Robot07_Flyer
+    stage: 12
+    kind: 0
+    position: {x: 912, y: 128.225}
+    patrolX: {x: 906.75, y: 917.25}
+  - id: Stage12_Robot08_Flyer
+    stage: 12
+    kind: 0
+    position: {x: 920.7273, y: 124.67954}
+    patrolX: {x: 915.4773, y: 925.9773}
+  - id: Stage12_Robot09_Gunner
+    stage: 12
+    kind: 1
+    position: {x: 932.36365, y: 120.04}
+    patrolX: {x: 924.36365, y: 940.36365}
   - id: Stage13_Robot01_Gunner
     stage: 13
     kind: 1
-    position: {x: 955, y: 120.04}
-    patrolX: {x: 947, y: 955.5}
+    position: {x: 965, y: 134.04}
+    patrolX: {x: 964.75, y: 973}
   - id: Stage13_Robot02_Flyer
     stage: 13
     kind: 0
-    position: {x: 971, y: 139.225}
-    patrolX: {x: 965.75, y: 976.25}
+    position: {x: 960, y: 138.225}
+    patrolX: {x: 956.75, y: 965.25}
   - id: Stage13_Robot03_Shield
     stage: 13
     kind: 2
-    position: {x: 975, y: 134.04}
-    patrolX: {x: 967, y: 975.5}
+    position: {x: 973, y: 134.04}
+    patrolX: {x: 965, y: 975.25}
   - id: Stage13_Robot04_Leaper
     stage: 13
     kind: 3
-    position: {x: 994, y: 118.04}
-    patrolX: {x: 986, y: 995.5}
+    position: {x: 969, y: 134.04}
+    patrolX: {x: 964.75, y: 975.25}
   - id: Stage13_Robot05_Reactor
     stage: 13
     kind: 4
     position: {x: 1005, y: 130.04}
-    patrolX: {x: 1004.5, y: 1013}
+    patrolX: {x: 1004.75, y: 1013}
   - id: Stage13_Robot06_Gunner
     stage: 13
     kind: 1
-    position: {x: 1024.762, y: 130.04}
-    patrolX: {x: 1024.762, y: 1032.762}
+    position: {x: 1009, y: 130.04}
+    patrolX: {x: 1004.75, y: 1015.25}
+  - id: Stage13_Robot07_Flyer
+    stage: 13
+    kind: 0
+    position: {x: 1000, y: 135.225}
+    patrolX: {x: 996.75, y: 1005.25}
+  - id: Stage13_Robot08_Flyer
+    stage: 13
+    kind: 0
+    position: {x: 1014, y: 135.225}
+    patrolX: {x: 1008.75, y: 1019.25}
+  - id: Stage13_Robot09_Gunner
+    stage: 13
+    kind: 1
+    position: {x: 1026.6666, y: 130.04}
+    patrolX: {x: 1024.6666, y: 1034.6666}
   - id: Stage14_Robot01_Gunner
     stage: 14
     kind: 1
-    position: {x: 1051, y: 130.04}
-    patrolX: {x: 1043, y: 1051.5}
+    position: {x: 1061, y: 140.04}
+    patrolX: {x: 1060.75, y: 1069}
   - id: Stage14_Robot02_Flyer
     stage: 14
     kind: 0
-    position: {x: 1068, y: 145.225}
-    patrolX: {x: 1062.75, y: 1073.25}
+    position: {x: 1058, y: 145.225}
+    patrolX: {x: 1052.75, y: 1063.25}
   - id: Stage14_Robot03_Shield
     stage: 14
     kind: 2
-    position: {x: 1081, y: 152.04}
-    patrolX: {x: 1080.5, y: 1089}
+    position: {x: 1071, y: 140.04}
+    patrolX: {x: 1063, y: 1071.25}
   - id: Stage14_Robot04_Leaper
     stage: 14
     kind: 3
-    position: {x: 1091, y: 152.04}
-    patrolX: {x: 1083, y: 1091.5}
+    position: {x: 1081, y: 152.04}
+    patrolX: {x: 1080.75, y: 1089}
   - id: Stage14_Robot05_Reactor
     stage: 14
     kind: 4
-    position: {x: 1103, y: 134.04}
-    patrolX: {x: 1102.5, y: 1111}
+    position: {x: 1085, y: 152.04}
+    patrolX: {x: 1080.75, y: 1091.25}
   - id: Stage14_Robot06_Gunner
     stage: 14
     kind: 1
-    position: {x: 1109, y: 134.04}
-    patrolX: {x: 1102.5, y: 1113.5}
+    position: {x: 1091, y: 152.04}
+    patrolX: {x: 1083, y: 1091.25}
   - id: Stage14_Robot07_Flyer
     stage: 14
     kind: 0
-    position: {x: 1126.6666, y: 137.89168}
-    patrolX: {x: 1121.4166, y: 1131.9166}
+    position: {x: 1096, y: 142.225}
+    patrolX: {x: 1092.75, y: 1101.25}
+  - id: Stage14_Robot08_Flyer
+    stage: 14
+    kind: 0
+    position: {x: 1106, y: 139.225}
+    patrolX: {x: 1100.75, y: 1111.25}
+  - id: Stage14_Robot09_Flyer
+    stage: 14
+    kind: 0
+    position: {x: 1118.963, y: 139.07686}
+    patrolX: {x: 1113.713, y: 1124.213}
+  - id: Stage14_Robot10_Gunner
+    stage: 14
+    kind: 1
+    position: {x: 1131.4814, y: 132.04}
+    patrolX: {x: 1123.4814, y: 1139.4814}
   - id: Stage15_Robot01_Gunner
     stage: 15
     kind: 1
     position: {x: 1165, y: 140.04}
-    patrolX: {x: 1164.5, y: 1173}
+    patrolX: {x: 1164.75, y: 1173}
   - id: Stage15_Robot02_Flyer
     stage: 15
     kind: 0
-    position: {x: 1178, y: 145.225}
-    patrolX: {x: 1172.75, y: 1183.25}
+    position: {x: 1167, y: 145.225}
+    patrolX: {x: 1161.75, y: 1172.25}
   - id: Stage15_Robot03_Shield
     stage: 15
     kind: 2
     position: {x: 1175, y: 140.04}
-    patrolX: {x: 1167, y: 1175.5}
+    patrolX: {x: 1167, y: 1175.25}
   - id: Stage15_Robot04_Leaper
     stage: 15
     kind: 3
-    position: {x: 1197, y: 170.04}
-    patrolX: {x: 1189, y: 1199.5}
+    position: {x: 1171, y: 140.04}
+    patrolX: {x: 1164.75, y: 1175.25}
   - id: Stage15_Robot05_Reactor
     stage: 15
     kind: 4
@@ -453,45 +663,75 @@ MonoBehaviour:
   - id: Stage15_Robot06_Gunner
     stage: 15
     kind: 1
-    position: {x: 1217.721, y: 152.04}
-    patrolX: {x: 1212.721, y: 1225.721}
+    position: {x: 1216.7441, y: 152.04}
+    patrolX: {x: 1212.7441, y: 1224.7441}
   - id: Stage15_Robot07_Flyer
     stage: 15
     kind: 0
-    position: {x: 1228.4651, y: 156.15524}
-    patrolX: {x: 1223.2151, y: 1233.7151}
+    position: {x: 1206, y: 172.225}
+    patrolX: {x: 1203.25, y: 1211.25}
+  - id: Stage15_Robot08_Flyer
+    stage: 15
+    kind: 0
+    position: {x: 1206, y: 157.225}
+    patrolX: {x: 1200.75, y: 1211.25}
+  - id: Stage15_Robot09_Flyer
+    stage: 15
+    kind: 0
+    position: {x: 1219.6744, y: 156.57384}
+    patrolX: {x: 1214.4244, y: 1224.9244}
+  - id: Stage15_Robot10_Gunner
+    stage: 15
+    kind: 1
+    position: {x: 1234.3256, y: 152.04}
+    patrolX: {x: 1226.3256, y: 1242.3256}
   - id: Stage16_Robot01_Gunner
     stage: 16
     kind: 1
     position: {x: 1269, y: 164.04}
-    patrolX: {x: 1268.5, y: 1277}
+    patrolX: {x: 1268.75, y: 1277}
   - id: Stage16_Robot02_Flyer
     stage: 16
     kind: 0
-    position: {x: 1278, y: 169.225}
-    patrolX: {x: 1272.75, y: 1283.25}
+    position: {x: 1267, y: 169.225}
+    patrolX: {x: 1261.75, y: 1272.25}
   - id: Stage16_Robot03_Shield
     stage: 16
     kind: 2
-    position: {x: 1301, y: 154.04}
-    patrolX: {x: 1293, y: 1303.5}
+    position: {x: 1279, y: 164.04}
+    patrolX: {x: 1271, y: 1279.25}
   - id: Stage16_Robot04_Leaper
     stage: 16
     kind: 3
-    position: {x: 1314.9153, y: 174.04}
-    patrolX: {x: 1314.9153, y: 1322.9153}
+    position: {x: 1275, y: 164.04}
+    patrolX: {x: 1268.75, y: 1279.25}
   - id: Stage16_Robot05_Reactor
     stage: 16
     kind: 4
-    position: {x: 1319.8306, y: 174.04}
-    patrolX: {x: 1314.8306, y: 1325.3306}
+    position: {x: 1314.9153, y: 174.04}
+    patrolX: {x: 1314.6653, y: 1322.9153}
   - id: Stage16_Robot06_Gunner
     stage: 16
     kind: 1
-    position: {x: 1324.7457, y: 174.04}
-    patrolX: {x: 1316.7457, y: 1325.2457}
+    position: {x: 1318.8474, y: 174.04}
+    patrolX: {x: 1314.8474, y: 1325.3474}
   - id: Stage16_Robot07_Flyer
     stage: 16
     kind: 0
-    position: {x: 1348.339, y: 177.90297}
-    patrolX: {x: 1343.089, y: 1353.589}
+    position: {x: 1310, y: 179.225}
+    patrolX: {x: 1306.75, y: 1315.25}
+  - id: Stage16_Robot08_Flyer
+    stage: 16
+    kind: 0
+    position: {x: 1324.7457, y: 178.71654}
+    patrolX: {x: 1319.4957, y: 1329.9957}
+  - id: Stage16_Robot09_Flyer
+    stage: 16
+    kind: 0
+    position: {x: 1339.4916, y: 178.20805}
+    patrolX: {x: 1334.2416, y: 1344.7416}
+  - id: Stage16_Robot10_Gunner
+    stage: 16
+    kind: 1
+    position: {x: 1353.2543, y: 174.04}
+    patrolX: {x: 1348.7543, y: 1361.2543}
