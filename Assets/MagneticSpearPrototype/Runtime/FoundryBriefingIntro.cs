@@ -13,7 +13,7 @@ namespace MagneticSpearPrototype
         [Serializable] public sealed class Page { public string kind, speaker, text; }
         [Serializable] private sealed class Sequence { public Page[] pages; }
         private MagneticGameManager manager;
-        private Texture2D cabin, robot, controls, bubbleBody, bubbleTail;
+        private Texture2D cabin, robot, controls, surfaces, bubbleBody, bubbleTail;
         private Font pixelFont;
         private Sprite[] playerFrames;
         private Page[] pages;
@@ -36,9 +36,10 @@ namespace MagneticSpearPrototype
         public float SkipProgress => Mathf.Clamp01(skipHeld / SkipHoldDuration);
         public Page CurrentPage => pages != null && PageIndex < pages.Length ? pages[PageIndex] : null;
         public bool ShowingControls => CurrentPage?.kind == "controls";
+        public bool ShowingSurfaces => CurrentPage?.kind == "surfaces";
         public string CurrentText => CurrentPage?.speaker == "player" ? "..." : CurrentPage?.text ?? "";
         public string CompletionReason { get; private set; }
-        public bool AssetsReady => cabin && robot && controls && bubbleBody && bubbleTail && pixelFont &&
+        public bool AssetsReady => cabin && robot && controls && surfaces && bubbleBody && bubbleTail && pixelFont &&
             playerFrames != null && playerFrames.Length == 4 && Array.TrueForAll(playerFrames, s => s) && PageCount > 0;
 
         public void Initialize(MagneticGameManager owner)
@@ -47,6 +48,7 @@ namespace MagneticSpearPrototype
             cabin = Resources.Load<Texture2D>("FoundryIntro/Cabin");
             robot = Resources.Load<Texture2D>("FoundryIntro/Robot");
             controls = Resources.Load<Texture2D>("FoundryIntro/Controls");
+            surfaces = Resources.Load<Texture2D>("FoundryIntro/Surfaces");
             bubbleBody = Resources.Load<Texture2D>("FoundryIntro/BubbleBody");
             bubbleTail = Resources.Load<Texture2D>("FoundryIntro/BubbleTail");
             pixelFont = Resources.Load<Font>("FoundryIntro/PixelFont");
@@ -58,7 +60,7 @@ namespace MagneticSpearPrototype
             try { pages = data ? JsonUtility.FromJson<Sequence>(data.text)?.pages : null; }
             catch (Exception ex) { Debug.LogError("Could not read intro dialogue: " + ex.Message, this); }
             if (pages != null) pages = Array.FindAll(pages, p => p != null &&
-                (p.kind == "controls" || (p.kind == "dialogue" && !string.IsNullOrWhiteSpace(p.text))));
+                (p.kind == "controls" || p.kind == "surfaces" || (p.kind == "dialogue" && !string.IsNullOrWhiteSpace(p.text))));
             manager.SetBriefingIntro(this);
         }
 
@@ -171,8 +173,11 @@ namespace MagneticSpearPrototype
                 var viewport = PrototypeCamera2D.GetPresentationRect();
                 GUI.matrix = Matrix4x4.TRS(new Vector3(viewport.x,viewport.y,0), Quaternion.identity,
                     new Vector3(viewport.width/Width,viewport.height/Height,1));
-                if (ShowingControls)
-                    GUI.DrawTexture(Fit(controls,new Rect(70,24,Width-140,Height-145)), controls, ScaleMode.StretchToFill);
+                if (ShowingControls || ShowingSurfaces)
+                {
+                    Texture2D guide = ShowingSurfaces ? surfaces : controls;
+                    GUI.DrawTexture(Fit(guide,new Rect(70,24,Width-140,Height-145)), guide, ScaleMode.StretchToFill);
+                }
                 else
                 {
                     float bob = Mathf.Round(Mathf.Sin(animationAge*17));

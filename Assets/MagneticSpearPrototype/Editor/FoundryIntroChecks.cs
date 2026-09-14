@@ -144,7 +144,8 @@ namespace MagneticSpearPrototype.Editor
             else
             {
                 intro.ProcessInput(true,false,0);
-                Require(intro.PageIndex==4 && !intro.ShowingControls,"Clicking controls resumes the robot briefing.");
+                Require(intro.PageIndex==4 && intro.ShowingSurfaces,"Clicking controls opens the surface guide image.");
+                while(intro.PageIndex < intro.PageCount-2) intro.ProcessInput(true,false,0);
                 intro.ProcessInput(true,false,0);
                 Require(intro.CurrentText=="...","Final player response remains ellipsis only.");
                 intro.ProcessInput(true,false,0);

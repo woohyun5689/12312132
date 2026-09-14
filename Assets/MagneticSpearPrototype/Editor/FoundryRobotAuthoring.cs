@@ -14,15 +14,15 @@ namespace MagneticSpearPrototype.Editor
     {
         public const string Root="Assets/MagneticSpearPrototype/Resources/FoundryRobots";
         public const string CampaignPath=Root+"/Campaign.asset";
-        private static readonly int[] Counts={6,6,7,7,7,8,8,8,8,9,9,9,9,10,10,10};
+        private static readonly int[] Counts={3,3,4,4,4,5,5,5,5,6,6,6,6,7,7,7};
         public const float DoorClearanceH=3f;
         public const float SpawnSeparationH=2f;
         private sealed class Candidate { public Vector2 p,patrol; public float progress; }
 
-        [CliCommand("foundry_robot_prepare","Import reviewed robot atlases and save 6-10 door-safe enemy placements per stage, preserving existing combat profiles. Does not save the scene.")]
+        [CliCommand("foundry_robot_prepare","Import reviewed robot atlases and save 3-7 door-safe enemy placements per stage, preserving existing combat profiles. Does not save the scene.")]
         public static object Prepare() => PrepareEncounters(true);
 
-        [CliCommand("foundry_robot_relayout","Save 131 geometry-checked enemies including 51 flyers, keeping door artwork and both approaches clear. Preserves combat settings and backs up the campaign; does not save the scene.")]
+        [CliCommand("foundry_robot_relayout","Save 83 geometry-checked enemies including 19 flyers, keeping door artwork and both approaches clear. Preserves combat settings and backs up the campaign; does not save the scene.")]
         public static object Relayout() => PrepareEncounters(false);
 
         private static object PrepareEncounters(bool importAtlases)
@@ -135,8 +135,8 @@ namespace MagneticSpearPrototype.Editor
             var order=new[]{FoundryRobotKind.Gunner,FoundryRobotKind.Flyer,FoundryRobotKind.Shield,
                 FoundryRobotKind.Leaper,FoundryRobotKind.Reactor,FoundryRobotKind.Gunner,FoundryRobotKind.Flyer};
             var original=stage==1?new[]{FoundryRobotKind.Gunner,FoundryRobotKind.Flyer,FoundryRobotKind.Reactor}:
-                stage==2?new[]{FoundryRobotKind.Gunner,FoundryRobotKind.Shield,FoundryRobotKind.Flyer}:order.Take(count-3).ToArray();
-            return original.Concat(new[]{FoundryRobotKind.Flyer,FoundryRobotKind.Flyer,FoundryRobotKind.Gunner}).ToArray();
+                stage==2?new[]{FoundryRobotKind.Gunner,FoundryRobotKind.Shield,FoundryRobotKind.Flyer}:order.Take(count).ToArray();
+            return original;
         }
 
         // Check the full body against artwork, not just the narrower blocker.
@@ -214,7 +214,7 @@ namespace MagneticSpearPrototype.Editor
             var failures=new List<string>();
             if(gates.Length==0) failures.Add("No active doors were found.");
             if(campaign.spawns.Length!=Counts.Sum()) failures.Add("Unexpected total encounter count.");
-            if(campaign.spawns.Count(s=>s.kind==FoundryRobotKind.Flyer)!=51) failures.Add("Expected 51 flyers.");
+            if(campaign.spawns.Count(s=>s.kind==FoundryRobotKind.Flyer)!=19) failures.Add("Expected 19 flyers.");
             if(campaign.spawns.Select(s=>s.id).Distinct().Count()!=campaign.spawns.Length) failures.Add("Duplicate spawn IDs.");
             for(int i=0;i<Counts.Length;i++)
                 if(campaign.spawns.Count(s=>s.stage==i+1)!=Counts[i]) failures.Add("Unexpected count for stage "+(i+1));

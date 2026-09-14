@@ -62,6 +62,7 @@ namespace MagneticSpearPrototype
             reviewedAirJumpAge = airJump ? 0f : -1f;
             if (airJump)
             {
+                ReviewedDoubleJumpImpact.Spawn(transform.position, facingDirection < 0f);
                 Effects?.AirJump();
                 ReviewedAirJumpEffectCount++;
             }

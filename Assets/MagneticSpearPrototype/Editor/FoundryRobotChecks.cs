@@ -76,9 +76,9 @@ namespace MagneticSpearPrototype.Editor
         private static IEnumerator Sequence()
         {
             var data=Resources.Load<FoundryRobotCampaign>(FoundryRobotCampaign.ResourcePath);
-            Require(data && data.spawns.Length==131,"131 authored enemies load from the campaign asset.");
-            Require(data.spawns.GroupBy(s=>s.stage).Count()==16 && data.spawns.GroupBy(s=>s.stage).All(g=>g.Count()>=6&&g.Count()<=10),"All 16 stages contain 6-10 enemies.");
-            Require(data.spawns.Count(s=>s.kind==FoundryRobotKind.Flyer)==51,"The campaign includes 51 flyers.");
+            Require(data && data.spawns.Length==83,"83 authored enemies load from the campaign asset.");
+            Require(data.spawns.GroupBy(s=>s.stage).Count()==16 && data.spawns.GroupBy(s=>s.stage).All(g=>g.Count()>=3&&g.Count()<=7),"All 16 stages contain 3-7 enemies.");
+            Require(data.spawns.Count(s=>s.kind==FoundryRobotKind.Flyer)==19,"The campaign includes 19 flyers.");
             Require(data.spawns.Select(s=>s.id).Distinct().Count()==data.spawns.Length,"Every enemy has a unique saved identity.");
             var runtime=Object.FindObjectsByType<FoundryRobotEnemy>(FindObjectsInactive.Include,FindObjectsSortMode.None);
             Require(runtime.Length==data.spawns.Length,"The active foundry instantiates every saved enemy.");
