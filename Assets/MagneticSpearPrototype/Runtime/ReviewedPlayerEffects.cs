@@ -2,34 +2,57 @@ using UnityEngine;
 
 namespace MagneticSpearPrototype
 {
-    // Presentation only. A bounded pool per player; no collision, damage or movement writes.
+    // One surface effect on the existing sprite; no particle or sprite pool.
     [DisallowMultipleComponent, DefaultExecutionOrder(1000)]
     public sealed class ReviewedPlayerEffects : MonoBehaviour
     {
-        public const int Capacity = 16;
-        private enum Follow { World, Core, Spear }
-        private sealed class Slot
-        {
-            public SpriteRenderer renderer;
-            public ReviewedPlayerEffectLibrary.Clip clip;
-            public Follow follow;
-            public Vector2 origin, offset;
-            public float age, duration;
-        }
+        public const int Capacity = 1;
         private MagneticSpearPlayer owner;
-        private ReviewedPlayerEffectLibrary library;
-        private readonly Slot[] slots = new Slot[Capacity];
+        private SpriteRenderer target;
+        private Material material, originalMaterial;
+        private MaterialPropertyBlock block, originalBlock;
+        private Sprite lastSprite;
+        private float age, duration, strength, mode;
+        private int priority;
+        private bool attackPulse;
+        private Color accent;
         private readonly int[] emissions = new int[10];
-        public int ActiveCount { get { int n = 0; foreach (var slot in slots) if (slot?.clip != null) n++; return n; } }
-        public int CreatedSlots { get; private set; }
+        public int ActiveCount => duration > age || (owner && owner.EffectCharge > 0f) ? 1 : 0;
+        public int CreatedSlots => 0;
         public PlayerEffectKind LastAttackEffect { get; private set; }
         public int Emissions(PlayerEffectKind kind) => emissions[(int)kind];
-        public bool Ready => library;
+        public bool Ready => material && target;
+        private static readonly Color Warm = new(.95f, .57f, .28f, 1f);
+        private static readonly Color Cool = new(.40f, .75f, .82f, 1f);
+        private static readonly int PulseId = Shader.PropertyToID("_Pulse");
+        private static readonly int AccentId = Shader.PropertyToID("_Accent");
+        private static readonly int RectId = Shader.PropertyToID("_UVRect");
+        private static readonly int BoundsId = Shader.PropertyToID("_LocalBounds");
 
-        private void Awake()
+        private void Awake() => owner = GetComponent<MagneticSpearPlayer>();
+        public void Bind(SpriteRenderer renderer)
         {
-            owner = GetComponent<MagneticSpearPlayer>();
-            library = Resources.Load<ReviewedPlayerEffectLibrary>("ReviewedPlayerEffects/Library");
+            if (target == renderer && material)
+            {
+                if (target.sharedMaterial != material) target.sharedMaterial = material;
+                return;
+            }
+            Restore();
+            if (!renderer) return;
+            var source = Resources.Load<Material>("PlayerActionSurface");
+            if (!source || !source.shader || !source.shader.isSupported)
+            {
+                Debug.LogError("캐릭터 액션 셰이더 재질을 불러오지 못했습니다: Resources/PlayerActionSurface", this);
+                return;
+            }
+            material = new Material(source) { name = "PlayerActionSurface (Runtime)", hideFlags = HideFlags.DontSave };
+            target = renderer;
+            originalMaterial = target.sharedMaterial;
+            originalBlock = new MaterialPropertyBlock();
+            target.GetPropertyBlock(originalBlock);
+            block = new MaterialPropertyBlock();
+            target.sharedMaterial = material;
+            lastSprite = null;
         }
 
         public static PlayerEffectKind AttackKind(bool grounded, DamageKind kind, Vector2 direction) =>
@@ -40,147 +63,87 @@ namespace MagneticSpearPrototype
         public void Attack(DamageKind kind, Vector2 direction, bool grounded)
         {
             StopAttack();
-            // Normal ground strikes keep their original animation and painted
-            // slash. Air attacks still receive the requested rotation effect.
-            if (grounded && (kind is DamageKind.Melee or DamageKind.CatchStrike)) return;
+            // Give every accepted strike a surface sweep, including ground melee.
             LastAttackEffect = AttackKind(grounded, kind, direction);
-            bool left = direction.x < 0f;
-            float rotation = 0f;
-            if (LastAttackEffect == PlayerEffectKind.Diagonal)
-                rotation = Mathf.Atan2(direction.y, Mathf.Abs(direction.x)) * Mathf.Rad2Deg + 40f;
-            if (LastAttackEffect == PlayerEffectKind.Vertical && direction.y < 0f) rotation = 180f;
-            float scale = LastAttackEffect == PlayerEffectKind.Diagonal ? 1.85f :
-                LastAttackEffect == PlayerEffectKind.Spin ? 1.2f : 1f;
-            Spawn(LastAttackEffect, owner.CorePosition, .24f, scale, left, left ? -rotation : rotation,
-                Follow.Core, new Vector2(left ? -.24f : .24f, .04f));
-            if (grounded && kind == DamageKind.ChargedMelee)
-                Spawn(PlayerEffectKind.GroundWave, owner.transform.position, .28f, .85f);
+            if (Pulse(Warm, .22f, .62f, 1f, 2, true)) emissions[(int)LastAttackEffect]++;
         }
-
         public void Dash(float direction, bool grounded)
         {
             StopAttack();
-            StopKind(PlayerEffectKind.Dash);
-            // The source's leading-edge pivot belongs behind the torso. Keep
-            // the streak clear of the dash pose and visible through its ghosts.
-            Spawn(PlayerEffectKind.Dash, owner.CorePosition, .28f, 1.85f, direction < 0f,
-                follow: Follow.Core, offset: new Vector2(-Mathf.Sign(direction) * .6f, -.05f));
-            if (grounded) Spawn(PlayerEffectKind.Dust, owner.transform.position, .30f, .55f, direction < 0f);
+            if (Pulse(Cool, .24f, .58f, 0f, 2)) emissions[(int)PlayerEffectKind.Dash]++;
         }
-
         public void Landing(float speed, bool afterAttack)
         {
-            if (speed < 2f) return;
-            Spawn(PlayerEffectKind.Dust, owner.transform.position, .34f, speed >= 12f ? .85f : .55f);
-            if (speed >= 12f || (afterAttack && speed >= 4f))
-                Spawn(PlayerEffectKind.GroundWave, owner.transform.position, .28f, speed >= 12f ? 1f : .8f);
+            if (speed >= 9f) Pulse(Warm, .16f, .46f, 3f, 1);
         }
-
+        public void AirJump() => Pulse(Cool, .22f, .58f, 1f, 2);
+        public void Hurt() => Pulse(new Color(.95f, .35f, .28f), .20f, .60f, 2f, 4);
         public void SpearState(SpearState state)
         {
-            StopKind(PlayerEffectKind.Launch); StopKind(PlayerEffectKind.Recall);
-            if (!owner.Spear) return;
-            if (state == MagneticSpearPrototype.SpearState.Anchored)
-            {
-                Impact(owner.Spear.AnchorPosition, .5f);
-                return;
-            }
-            if (state != MagneticSpearPrototype.SpearState.Flying && state != MagneticSpearPrototype.SpearState.Returning) return;
-            bool returning = state == MagneticSpearPrototype.SpearState.Returning;
-            Vector2 direction = returning ? owner.CatchPoint - owner.Spear.Position : owner.Spear.transform.right;
-            if (direction.sqrMagnitude < .001f) direction = Vector2.right;
-            Spawn(returning ? PlayerEffectKind.Recall : PlayerEffectKind.Launch, owner.Spear.VisualTipPosition,
-                returning ? .22f : .18f, .65f, returning, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg, Follow.Spear);
+            // The spear artwork and aiming markers convey state without bursts.
         }
-
-        public void Impact(Vector2 point, float scale = .7f) => Spawn(PlayerEffectKind.Hit, point, .22f, scale);
-
-        public void StopAttack()
+        public void Impact(Vector2 point, float scale = .7f)
         {
-            StopKind(PlayerEffectKind.Vertical); StopKind(PlayerEffectKind.Horizontal);
-            StopKind(PlayerEffectKind.Spin); StopKind(PlayerEffectKind.Diagonal);
+            if (Pulse(Warm, .14f, .52f, 1f, 3)) emissions[(int)PlayerEffectKind.Hit]++;
         }
-
+        private bool Pulse(Color color, float seconds, float amount, float style, int importance, bool attack = false)
+        {
+            if (!isActiveAndEnabled || !owner || !owner.isActiveAndEnabled || owner.Health <= 0) return false;
+            if (age < duration && priority > importance) return false;
+            accent = color; duration = seconds; age = 0f; strength = amount;
+            mode = style; priority = importance; attackPulse = attack;
+            return true;
+        }
+        public void StopAttack() { if (attackPulse) Clear(); }
         public void Clear()
         {
-            foreach (var slot in slots) if (slot != null) { slot.clip = null; slot.renderer.enabled = false; }
+            age = duration = strength = 0f; priority = 0; attackPulse = false;
+            if (!target || block == null) return;
+            target.GetPropertyBlock(block);
+            block.SetVector(PulseId, Vector4.zero);
+            target.SetPropertyBlock(block);
         }
-        private void OnDisable() => Clear();
-        private void StopKind(PlayerEffectKind kind)
+        private void LateUpdate()
         {
-            foreach (var slot in slots) if (slot?.clip != null && slot.clip.kind == kind)
-            { slot.clip = null; slot.renderer.enabled = false; }
+            if (!owner || !owner.isActiveAndEnabled || owner.Health <= 0) { Clear(); return; }
+            Bind(owner.EffectRenderer);
+            if (!Ready || !target.sprite) return;
+            age += Time.deltaTime;
+            float progress = duration > 0f ? Mathf.Clamp01(age / duration) : 1f;
+            float amount = strength * (1f - Mathf.SmoothStep(0f, 1f, progress));
+            float style = mode;
+            var color = accent;
+            if (age >= duration && owner.EffectCharge > 0f)
+            {
+                // Steady charge intensity without a flashing aura.
+                amount = Mathf.Lerp(.20f, .58f, owner.EffectCharge);
+                style = 0f; color = Warm;
+            }
+            target.GetPropertyBlock(block);
+            if (lastSprite != target.sprite)
+            {
+                lastSprite = target.sprite;
+                var min = Vector2.one; var max = Vector2.zero;
+                foreach (var uv in lastSprite.uv) { min = Vector2.Min(min, uv); max = Vector2.Max(max, uv); }
+                block.SetVector(RectId, new Vector4(min.x, min.y, max.x, max.y));
+                var bounds = lastSprite.bounds;
+                block.SetVector(BoundsId, new Vector4(bounds.min.x, bounds.min.y, bounds.size.x, bounds.size.y));
+            }
+            block.SetColor(AccentId, color);
+            block.SetVector(PulseId, new Vector4(amount, style, progress, owner.EffectInvulnerable ? .12f : 0f));
+            target.SetPropertyBlock(block);
         }
-
-        private void Spawn(PlayerEffectKind kind, Vector2 position, float duration, float scale,
-            bool flip = false, float rotation = 0f, Follow follow = Follow.World, Vector2 offset = default)
+        private void OnDisable() { Clear(); Restore(); }
+        private void OnDestroy() => Restore();
+        private void Restore()
         {
-            if (!isActiveAndEnabled || !owner || !owner.isActiveAndEnabled || !library || !Application.isPlaying) return;
-            var clip = library.Find(kind);
-            if (clip?.frames == null || clip.frames.Length == 0) return;
-            int selected = 0; float oldest = -1f;
-            for (int i = 0; i < Capacity; i++)
+            if (target && target.sharedMaterial == material)
             {
-                if (slots[i]?.clip == null) { selected = i; break; }
-                float age = slots[i].age / slots[i].duration;
-                if (age > oldest) { oldest = age; selected = i; }
+                target.sharedMaterial = originalMaterial;
+                target.SetPropertyBlock(originalBlock);
             }
-            var slot = slots[selected];
-            if (slot == null)
-            {
-                var host = new GameObject("Player effect " + selected);
-                host.layer = gameObject.layer;
-                host.transform.SetParent(transform, false);
-                var renderer = host.AddComponent<SpriteRenderer>();
-                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                renderer.receiveShadows = false;
-                slots[selected] = slot = new Slot { renderer = renderer };
-                CreatedSlots++;
-            }
-            slot.clip = clip; slot.age = 0f; slot.duration = duration;
-            slot.follow = follow; slot.origin = position; slot.offset = offset;
-            slot.renderer.sortingOrder = kind == PlayerEffectKind.Dash ? 25 :
-                kind is PlayerEffectKind.Dust or PlayerEffectKind.GroundWave ? 19 : 31;
-            slot.renderer.flipX = flip;
-            slot.renderer.transform.rotation = Quaternion.Euler(0f, 0f, rotation);
-            slot.renderer.transform.localScale = Vector3.one * scale;
-            slot.renderer.color = Color.white;
-            slot.renderer.sprite = clip.frames[0];
-            slot.renderer.enabled = true;
-            Place(slot);
-            emissions[(int)kind]++;
-        }
-
-        private void Place(Slot slot)
-        {
-            Vector2 position = slot.origin;
-            if (slot.follow == Follow.Core) position = owner.CorePosition;
-            else if (slot.follow == Follow.Spear && owner.Spear)
-            {
-                position = owner.Spear.VisualTipPosition;
-                Vector2 direction = slot.clip.kind == PlayerEffectKind.Recall
-                    ? owner.CatchPoint - owner.Spear.Position : owner.Spear.transform.right;
-                if (direction.sqrMagnitude > .001f)
-                    slot.renderer.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-            }
-            slot.renderer.transform.position = new Vector3(position.x + slot.offset.x, position.y + slot.offset.y, 0f);
-        }
-
-        private void LateUpdate() => Advance(Time.deltaTime);
-
-        private void Advance(float delta)
-        {
-            if (!owner || !owner.isActiveAndEnabled) { Clear(); return; }
-            foreach (var slot in slots)
-            {
-                if (slot?.clip == null) continue;
-                slot.age += delta;
-                if (slot.age >= slot.duration) { slot.clip = null; slot.renderer.enabled = false; continue; }
-                float t = slot.age / slot.duration;
-                slot.renderer.sprite = slot.clip.At(t);
-                slot.renderer.color = new Color(1f, 1f, 1f, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.70f, 1f, t)));
-                Place(slot);
-            }
+            if (material) Destroy(material);
+            target = null; material = null; lastSprite = null;
         }
     }
 }

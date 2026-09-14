@@ -40,15 +40,13 @@ namespace MagneticSpearPrototype
             // Once sprite art is available, no action transition may reveal the
             // obsolete geometric body. Tether and effects live outside this root.
             visualRoot.gameObject.SetActive(false);
-            BuildDashAfterimages();
+            Effects?.Bind(reviewedRenderer);
             UpdateReviewedSprites(0f);
         }
 
         private void LateUpdate()
         {
             if (reviewedRenderer) UpdateReviewedSprites(Time.deltaTime);
-            // Capture after selection, mirroring and rotation of the actual frame.
-            UpdateDashAfterimages(Time.deltaTime);
         }
 
         private void NotifyReviewedJump(bool airJump)
@@ -62,7 +60,7 @@ namespace MagneticSpearPrototype
             reviewedAirJumpAge = airJump ? 0f : -1f;
             if (airJump)
             {
-                ReviewedDoubleJumpImpact.Spawn(transform.position, facingDirection < 0f);
+                Effects?.AirJump();
                 ReviewedAirJumpEffectCount++;
             }
             // Render the first pose on the impulse frame, including a short frame
@@ -197,9 +195,7 @@ namespace MagneticSpearPrototype
                 ? ReviewedTravelRotation() : Quaternion.identity;
             reviewedRenderer.transform.localScale = Vector3.one;
             spear?.SetReviewedBodyVisible(ReviewedSpriteContainsSpear);
-            reviewedRenderer.color = !dead && invulnerabilityTimer > 0f &&
-                Mathf.FloorToInt(invulnerabilityTimer / .08f) % 2 == 0
-                ? new Color(1f, .55f, .45f, 1f) : Color.white;
+            reviewedRenderer.color = Color.white;
 
             float runRate = clipId == "run" ? Mathf.Clamp(Mathf.Abs(Velocity.x) /
                 Mathf.Max(.01f, MovementSettings.RunSpeed), .25f, 1.6f) : 1f;

@@ -279,7 +279,7 @@ namespace MagneticSpearPrototype
             body.linearVelocity = new Vector2(away.x * CombatSettings.HurtKnockbackX,
                 Mathf.Max(CombatSettings.HurtKnockbackYMin, away.y * CombatSettings.HurtKnockbackX));
             PrototypeAudio2D.Play(PrototypeSound.Hurt, transform.position);
-            StartCoroutine(DamageFlash());
+            Effects?.Hurt();
             NotifyReviewedDamage();
             if (Health <= 0)
             {
@@ -865,26 +865,12 @@ namespace MagneticSpearPrototype
             magneticLine = PrototypeShapeFactory.Line(gameObject, "Core To Spear Magnetic Line",
                 new Color(0.24f, 0.77f, 1f, 0.62f), new Color(0.24f, 0.77f, 1f, 0.38f), 0.045f, 0.03f, 16);
             magneticLine.enabled = false;
-            movementTrail = PrototypeShapeFactory.Trail(gameObject, "Magnetic Acceleration Trail",
-                new Color(0.25f, 1f, 0.88f, 0.65f), new Color(0.25f, 1f, 0.88f, 0f), 0.16f, 0.3f, 18);
             BuildReviewedSprites();
         }
 
         private void AnimateProceduralVisuals()
         {
             AnimateActionPoseVisuals();
-        }
-
-        private IEnumerator DamageFlash()
-        {
-            for (var index = 0; index < 4; index++)
-            {
-                PrototypeShapeFactory.SetColor(torsoRenderer,
-                    index % 2 == 0 ? new Color(1f, 0.35f, 0.24f) : new Color(0.85f, 0.87f, 0.91f));
-                yield return new WaitForSeconds(0.08f);
-            }
-
-            PrototypeShapeFactory.SetColor(torsoRenderer, new Color(0.85f, 0.87f, 0.91f));
         }
 
         private void ReloadSettings()

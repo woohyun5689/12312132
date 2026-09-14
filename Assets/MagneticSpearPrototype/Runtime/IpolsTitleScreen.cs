@@ -19,7 +19,8 @@ namespace MagneticSpearPrototype
         private Texture2D background, logo, menu;
         private Material menuMaterial;
         private Font font;
-        private GUIStyle bodyStyle, headingStyle, buttonStyle;
+        private GUIStyle bodyStyle;
+        private IpolsDialogView dialogs;
         private float styleScale = -1f;
         private int selection, settingSelection;
         private bool settingsOpen;
@@ -31,6 +32,9 @@ namespace MagneticSpearPrototype
         public bool IsVisible => owner && owner.TitleScreenActive;
         public bool SettingsOpen => settingsOpen;
         public int SelectedIndex => selection;
+        public int SettingsSelectedIndex => settingSelection;
+        public float MasterVolume => volume;
+        public bool DialogAssetsReady => dialogs != null && dialogs.AssetsReady;
         // Checkpoints are currently session-only. Never advertise a nonexistent disk save.
         public bool CanContinue => false;
         public bool AssetsReady => background && logo && menu && menuMaterial;
@@ -38,6 +42,7 @@ namespace MagneticSpearPrototype
         public void Initialize(MagneticGameManager manager)
         {
             owner = manager;
+            dialogs = new IpolsDialogView();
             background = Resources.Load<Texture2D>("IpolsTitle/Background");
             logo = Resources.Load<Texture2D>("IpolsTitle/Logo");
             menu = Resources.Load<Texture2D>("IpolsTitle/Menu");
@@ -66,6 +71,15 @@ namespace MagneticSpearPrototype
             bool back = Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.JoystickButton1);
             if (settingsOpen)
             {
+                Vector2 settingsMouse = Input.mousePosition;
+                if ((settingsMouse - previousMouse).sqrMagnitude > .5f)
+                {
+                    Vector2 point = new(settingsMouse.x, Screen.height - settingsMouse.y);
+                    if (IpolsDialogView.ScreenRect(IpolsDialogView.VolumeRect).Contains(point)) settingSelection = 0;
+                    else if (!Application.isEditor && IpolsDialogView.ScreenRect(IpolsDialogView.ScreenModeRect).Contains(point)) settingSelection = 1;
+                    else if (IpolsDialogView.ScreenRect(IpolsDialogView.BackRect).Contains(point)) settingSelection = 2;
+                }
+                previousMouse = settingsMouse;
                 if (back) { CloseSettings(); return; }
                 if (direction != 0) settingSelection = (settingSelection + direction + 3) % 3;
                 if (settingSelection == 0)
@@ -144,7 +158,7 @@ namespace MagneticSpearPrototype
             {
                 GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
                 if (background) GUI.DrawTexture(ScreenRect(new Rect(0, 0, 1280, 720)), background);
-                if (logo) GUI.DrawTexture(ScreenRect(new Rect(294, 72, 692, 230.667f)), logo);
+                if (logo && !settingsOpen) GUI.DrawTexture(ScreenRect(new Rect(294, 72, 692, 230.667f)), logo);
                 EnsureStyles();
                 if (settingsOpen) DrawSettings();
                 else DrawMenu();
@@ -203,23 +217,26 @@ namespace MagneticSpearPrototype
 
         private void DrawSettings()
         {
-            Fill(new Rect(414, 337, 452, 322), new Color(.018f, .032f, .052f, .97f));
-            Fill(new Rect(414, 337, 452, 2), Accent);
-            GUI.Label(ScreenRect(new Rect(442, 355, 396, 40)), "설정", headingStyle);
-            GUI.Label(ScreenRect(new Rect(444, 409, 392, 27)), "음량  " + Mathf.RoundToInt(volume * 100) + "%", bodyStyle);
-            if (settingSelection == 0) Fill(new Rect(437, 413, 3, 20), Accent);
-            float value = GUI.HorizontalSlider(ScreenRect(new Rect(466, 454, 348, 20)), volume, 0f, 1f);
-            if (!Mathf.Approximately(value, volume)) SetVolume(value);
-            if (settingSelection == 1) Fill(new Rect(437, 496, 3, 26), Accent);
-            bool previousEnabled = GUI.enabled;
-            GUI.enabled = !Application.isEditor;
-            if (GUI.Button(ScreenRect(new Rect(456, 488, 368, 42)),
-                Screen.fullScreen ? "화면 모드  ·  전체 화면" : "화면 모드  ·  창 모드", buttonStyle))
-                ToggleFullscreen();
-            GUI.enabled = previousEnabled;
-            GUI.Label(ScreenRect(new Rect(438, 545, 404, 24)), "← → 음량 조절     Esc 돌아가기", bodyStyle);
-            if (settingSelection == 2) Fill(new Rect(437, 592, 3, 26), Accent);
-            if (GUI.Button(ScreenRect(new Rect(456, 582, 368, 44)), "돌아가기", buttonStyle)) CloseSettings();
+            var previousMatrix = GUI.matrix;
+            var viewport = PrototypeCamera2D.GetPresentationRect();
+            GUI.matrix = Matrix4x4.TRS(new Vector3(viewport.x, viewport.y, 0), Quaternion.identity,
+                new Vector3(viewport.width / 1280f, viewport.height / 720f, 1));
+            dialogs.Begin(IpolsDialogView.Window.Settings);
+            try
+            {
+                dialogs.Text(new Rect(245, 308, 400, 74), "음량", 43, alignment: TextAnchor.MiddleLeft);
+                dialogs.Text(new Rect(996, 308, 298, 74), Mathf.RoundToInt(volume * 100) + "%", 43,
+                    alignment: TextAnchor.MiddleRight);
+                float value = dialogs.Slider(volume, settingSelection == 0);
+                if (!Mathf.Approximately(value, volume)) { settingSelection = 0; SetVolume(value); }
+                if (dialogs.Button(IpolsDialogView.ScreenModeRect,
+                    Screen.fullScreen ? "화면 모드  ·  전체 화면" : "화면 모드  ·  창 모드",
+                    settingSelection == 1, enabled: !Application.isEditor)) ToggleFullscreen();
+                if (dialogs.Button(IpolsDialogView.BackRect, "돌아가기", settingSelection == 2, "Esc")) CloseSettings();
+                dialogs.Text(new Rect(244, 831, 1048, 36), "← → 음량 조절     Esc 돌아가기", 25,
+                    new Color(.55f, .64f, .75f));
+            }
+            finally { dialogs.End(); GUI.matrix = previousMatrix; }
         }
 
         private void EnsureStyles()
@@ -230,9 +247,6 @@ namespace MagneticSpearPrototype
             styleScale = scale;
             bodyStyle = new GUIStyle(GUI.skin.label) { font = font, fontSize = Mathf.RoundToInt(15 * scale),
                 alignment = TextAnchor.MiddleCenter, normal = { textColor = new Color(.84f, .89f, .94f) } };
-            headingStyle = new GUIStyle(bodyStyle) { fontSize = Mathf.RoundToInt(25 * scale), fontStyle = FontStyle.Bold };
-            buttonStyle = new GUIStyle(GUI.skin.button) { font = font, fontSize = Mathf.RoundToInt(17 * scale),
-                normal = { textColor = Color.white }, hover = { textColor = new Color(1f, .4f, .4f) } };
         }
 
         private static Rect ScreenRect(Rect rect)
@@ -243,16 +257,9 @@ namespace MagneticSpearPrototype
                 rect.width * scale, rect.height * scale);
         }
 
-        private static void Fill(Rect rect, Color color)
-        {
-            var previous = GUI.color;
-            GUI.color = color;
-            GUI.DrawTexture(ScreenRect(rect), Texture2D.whiteTexture);
-            GUI.color = previous;
-        }
-
         private void OnDestroy()
         {
+            dialogs?.Dispose();
             if (Application.isEditor) AudioListener.volume = originalEditorVolume;
             if (menuMaterial) Destroy(menuMaterial);
             if (font) Destroy(font);

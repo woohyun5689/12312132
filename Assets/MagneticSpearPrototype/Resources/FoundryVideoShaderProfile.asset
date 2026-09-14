@@ -20,11 +20,11 @@ MonoBehaviour:
   BloomStrength: 0.55
   WideBloomStrength: 0.24
   BloomLimit: 0.2
-  AttachmentFlash: 1
+  AttachmentFlash: 0
   FlashDuration: 0.18
   FlashStrength: 0.85
   FlashRadius: 14
   FlashColor: {r: 0.28, g: 1, b: 0.88, a: 1}
-  MotionStrength: 0.12
+  MotionStrength: 0
   MotionRadius: 24
   MotionStartSpeed: 12

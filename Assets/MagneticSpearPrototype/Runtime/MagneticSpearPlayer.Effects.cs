@@ -5,6 +5,9 @@ namespace MagneticSpearPrototype
     public sealed partial class MagneticSpearPlayer
     {
         private ReviewedPlayerEffects playerEffects;
+        internal SpriteRenderer EffectRenderer => reviewedRenderer;
+        internal float EffectCharge => chargingAttack ? Mathf.Clamp01(chargeTimer / Mathf.Max(.01f, CombatSettings.ChargeTime)) : 0f;
+        internal bool EffectInvulnerable => invulnerabilityTimer > 0f;
         internal ReviewedPlayerEffects Effects
         {
             get

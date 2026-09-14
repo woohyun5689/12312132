@@ -304,7 +304,7 @@ namespace MagneticSpearPrototype
             visualFrontBoot.localPosition = Vector3.Lerp(visualFrontBoot.localPosition, frontFoot + Vector2.right * 0.05f, blend);
             visualBackBoot.localPosition = Vector3.Lerp(visualBackBoot.localPosition, backFoot + Vector2.right * 0.05f, blend);
             var accelerated = IsPulling || (traversal != null && traversal.IsAutoApproaching);
-            movementTrail.emitting = accelerated || dashTimer > 0f || Velocity.magnitude > 11f;
+            if (movementTrail) movementTrail.emitting = false;
             PrototypeShapeFactory.SetColor(coreRenderer, accelerated
                 ? new Color(0.25f, 1f, 0.88f) : new Color(0.24f, 0.77f, 1f));
             visualPoseInitialized = true;

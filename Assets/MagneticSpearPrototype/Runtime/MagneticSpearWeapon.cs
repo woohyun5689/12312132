@@ -731,8 +731,6 @@ namespace MagneticSpearPrototype
             spearVisualRoot.SetParent(transform, false);
             if (!BuildSuppliedSpearVisual()) BuildFallbackSpearVisual();
             spearVisualTipOffset = transform.InverseTransformPoint(spearTipVisual.position);
-            trail = PrototypeShapeFactory.Trail(gameObject, "Spear State Trail",
-                new Color(0.24f, 0.77f, 1f, 0.9f), new Color(0.24f, 0.77f, 1f, 0f), 0.18f, 0.14f, 29);
 
             aimGuide = PrototypeShapeFactory.Line(gameObject, "Assisted Throw Path",
                 new Color(0.57f, 0.79f, 0.85f, 0.08f), new Color(0.57f, 0.79f, 0.85f, 0.28f),
@@ -816,13 +814,9 @@ namespace MagneticSpearPrototype
                 spearVisualRoot.gameObject.SetActive(!(visible && State == SpearState.Held));
             if (trail != null)
             {
-                bool hideHeldTrail = visible && State == SpearState.Held;
-                trail.enabled = !hideHeldTrail;
-                if (hideHeldTrail)
-                {
-                    trail.emitting = false;
-                    trail.Clear();
-                }
+                trail.enabled = false;
+                trail.emitting = false;
+                trail.Clear();
             }
             // The player calls this again after selecting and positioning its
             // LateUpdate sprite, keeping the visible grip on that frame's hand.

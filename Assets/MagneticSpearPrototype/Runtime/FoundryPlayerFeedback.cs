@@ -13,7 +13,12 @@ namespace MagneticSpearPrototype
         private GUIStyle feedbackSmallStyle;
         private GUIStyle feedbackHintStyle;
         private GUIStyle feedbackCenteredStyle;
-        private GUIStyle sessionButtonStyle;
+        private IpolsDialogView sessionDialog;
+        private int sessionSelection;
+        private Vector2 sessionMouse;
+
+        public int SessionSelectedIndex => sessionSelection;
+        public bool DialogAssetsReady => sessionDialog != null && sessionDialog.AssetsReady;
 
         public string FeedbackSpearStatus
         {
@@ -113,33 +118,47 @@ namespace MagneticSpearPrototype
 
         private void DrawSessionMenu()
         {
-            EnsureFeedbackStyles();
-            DrawPanel(new Rect(0, 0, 1280, 720), new Color(.005f, .015f, .025f, .68f));
-            DrawPanel(new Rect(410, 219, 460, 292), new Color(.018f, .035f, .05f, .97f));
-            GUI.Label(new Rect(434, 242, 412, 36), cleared ? "스테이지 클리어" : "일시정지", centeredStyle);
-            GUI.Label(new Rect(434, 289, 412, 27),
-                cleared ? "완주 기록  " + FormatElapsed() : "마지막 저장  ·  " + FeedbackCheckpointText,
-                feedbackCenteredStyle);
-            if (cleared)
+            sessionDialog ??= new IpolsDialogView();
+            sessionDialog.Begin(cleared ? IpolsDialogView.Window.Results : IpolsDialogView.Window.Pause);
+            try
             {
-                if (SessionButton(new Rect(448, 352, 384, 48), "처음부터 다시 시작  ·  Enter")) RestartStage();
-                GUI.Label(new Rect(448, 423, 384, 44), "수고하셨습니다. 모든 구역을 통과했습니다.",
-                    feedbackCenteredStyle);
+                if (cleared)
+                {
+                    sessionDialog.Record(ElapsedText);
+                    sessionDialog.Text(new Rect(230, 565, 1076, 58), "수고하셨습니다.", 36);
+                    sessionDialog.Text(new Rect(230, 623, 1076, 58), "모든 구역을 통과했습니다.", 36);
+                    if (sessionDialog.Button(IpolsDialogView.ReplayRect, "처음부터 다시 시작", true, "Enter")) RestartStage();
+                }
+                else
+                {
+                    sessionDialog.Text(new Rect(246, 286, 1044, 78), "마지막 저장  ·  " + FeedbackCheckpointText, 38);
+                    if (sessionDialog.Button(IpolsDialogView.ResumeRect, "계속하기", sessionSelection == 0, "Esc")) ResumePlay();
+                    if (sessionDialog.Button(IpolsDialogView.RetryRect, "저장 지점에서 재시작", sessionSelection == 1, "Backspace")) RestartFromCheckpoint();
+                    sessionDialog.Text(new Rect(240, 749, 1056, 59), "재시작하면 마지막 저장 지점으로 돌아갑니다.", 28,
+                        new Color(.59f, .69f, .81f));
+                }
             }
-            else
-            {
-                if (SessionButton(new Rect(448, 345, 384, 46), "계속하기  ·  Esc")) ResumePlay();
-                if (SessionButton(new Rect(448, 408, 384, 46), "저장 지점에서 재시작  ·  Backspace")) RestartFromCheckpoint();
-                GUI.Label(new Rect(448, 472, 384, 22), "재시작하면 마지막 저장 지점으로 돌아갑니다.", feedbackSmallStyle);
-            }
+            finally { sessionDialog.End(); }
         }
 
-        private bool SessionButton(Rect rect, string text)
+        private void UpdateSessionSelection()
         {
-            bool hovered = rect.Contains(Event.current.mousePosition);
-            DrawPanel(rect, hovered ? new Color(.12f, .28f, .29f) : new Color(.065f, .12f, .15f));
-            DrawPanel(new Rect(rect.x, rect.y, 3, rect.height), new Color(.30f, .88f, .80f));
-            return GUI.Button(rect, text, sessionButtonStyle);
+            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) ||
+                Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+                sessionSelection = 1 - sessionSelection;
+            Vector2 mouse = Input.mousePosition;
+            if ((mouse - sessionMouse).sqrMagnitude > .5f)
+            {
+                Vector2 point = new(mouse.x, Screen.height - mouse.y);
+                if (IpolsDialogView.ScreenRect(IpolsDialogView.ResumeRect).Contains(point)) sessionSelection = 0;
+                else if (IpolsDialogView.ScreenRect(IpolsDialogView.RetryRect).Contains(point)) sessionSelection = 1;
+            }
+            sessionMouse = mouse;
+            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0))
+            {
+                if (sessionSelection == 0) ResumePlay();
+                else RestartFromCheckpoint();
+            }
         }
 
         private void EnsureFeedbackStyles()
@@ -149,13 +168,6 @@ namespace MagneticSpearPrototype
             feedbackSmallStyle = new GUIStyle(panelStyle) { fontSize = 13, wordWrap = false };
             feedbackHintStyle = new GUIStyle(feedbackSmallStyle) { wordWrap = true };
             feedbackCenteredStyle = new GUIStyle(feedbackSmallStyle) { alignment = TextAnchor.MiddleCenter, wordWrap = true };
-            sessionButtonStyle = new GUIStyle(feedbackTitleStyle)
-            {
-                fontSize = 16,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { background = null }, hover = { background = null, textColor = Color.white },
-                active = { background = null, textColor = Color.white }, focused = { background = null, textColor = Color.white }
-            };
         }
     }
 }

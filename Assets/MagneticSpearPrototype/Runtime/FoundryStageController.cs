@@ -38,6 +38,8 @@ namespace MagneticSpearPrototype
         private bool paused;
         private bool showControls;
         private float elapsed;
+        private double clockSampleTime;
+        private bool clockWasRunning;
         private string activeRouteHint;
         private float routeHintRemaining;
         private readonly HashSet<string> shownRouteHints = new HashSet<string>();
@@ -49,9 +51,15 @@ namespace MagneticSpearPrototype
         private FoundrySurfaceReadability surfaceReadability;
         private FoundryPlacedFrameLayout placedFrames;
         private FoundryRuleTileTerrain ruleTileTerrain;
+        private static string replayScene;
 
         public bool IsPaused => paused;
         public bool IsCleared => cleared;
+        public float ElapsedSeconds => elapsed;
+        public string ElapsedText => FormatElapsed();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetReplayRequest() => replayScene = null;
         private bool UsesWallPanelTiles => ruleTileTerrain && ruleTileTerrain.isActiveAndEnabled &&
             ruleTileTerrain.IsReady && ruleTileTerrain.WallPanel;
         private bool UsesStructuralBorders => placedFrames && placedFrames.isActiveAndEnabled;
@@ -123,6 +131,11 @@ namespace MagneticSpearPrototype
 
         private void Start()
         {
+            if (replayScene == gameObject.scene.path)
+            {
+                replayScene = null;
+                MagneticGameManager.Instance?.BeginGame();
+            }
             // Initialize optional presentation only after Awake has created the
             // manager, robot encounters and camera. A HUD failure must never
             // interrupt gameplay initialization.
@@ -131,13 +144,17 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
+            double now = Time.realtimeSinceStartupAsDouble;
+            float playingDelta = clockWasRunning ? (float)System.Math.Max(0, now - clockSampleTime) : 0f;
+            clockSampleTime = now;
+            clockWasRunning = false;
             if (MagneticGameManager.Instance && MagneticGameManager.Instance.TitleScreenActive) return;
-            if (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.F1)) SetControlsVisible(!showControls);
+            if (!paused && !cleared && (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.F1))) SetControlsVisible(!showControls);
             UpdatePlayerFeedback();
             UpdateContextualGuidance();
             if (cleared)
             {
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) RestartStage();
+                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0)) RestartStage();
                 return;
             }
             if (Input.GetKeyDown(KeyCode.Escape))
@@ -146,8 +163,11 @@ namespace MagneticSpearPrototype
             }
             if (!paused)
             {
-                elapsed += Time.deltaTime;
+                // Start sampling only after gameplay begins, so scene loading is never charged to a new run.
+                elapsed += playingDelta;
+                clockWasRunning = true;
             }
+            else UpdateSessionSelection();
             if (Input.GetKeyDown(KeyCode.Backspace))
             {
                 RestartFromCheckpoint();
@@ -164,6 +184,7 @@ namespace MagneticSpearPrototype
             if (!manager) return;
             manager.SetPaused(value);
             paused = manager.IsPaused;
+            if (paused) { sessionSelection = 0; sessionMouse = Input.mousePosition; }
         }
 
         public void ResumePlay() => SetPaused(false);
@@ -179,6 +200,7 @@ namespace MagneticSpearPrototype
 
         public void RestartStage()
         {
+            replayScene = gameObject.scene.path;
             Time.timeScale = 1f;
             SceneManager.LoadScene(gameObject.scene.path);
         }
@@ -231,7 +253,7 @@ namespace MagneticSpearPrototype
             try
             {
                 // Keep the marked corner HUD panels hidden during gameplay.
-                if (GUI.Button(new Rect(1082, 677, 176, 23),
+                if (!paused && !cleared && GUI.Button(new Rect(1082, 677, 176, 23),
                     showControls ? "H / F1  도움말 닫기" : "H / F1  도움 · 길 안내", mutedStyle))
                     SetControlsVisible(!showControls);
                 DrawPlayerFeedback();
@@ -425,6 +447,7 @@ namespace MagneticSpearPrototype
 
         private void OnDestroy()
         {
+            sessionDialog?.Dispose();
             RestoreContextualGuidanceArrows();
             Time.timeScale = 1f;
             if (hudFont) Destroy(hudFont);
