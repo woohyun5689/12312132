@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Unity.Pipeline.Commands;
 using UnityEditor;
 using UnityEngine;
@@ -25,7 +27,18 @@ namespace MagneticSpearPrototype.Editor
         [CliCommand("foundry_robot_relayout","Save 83 geometry-checked enemies including 19 flyers, keeping door artwork and both approaches clear. Preserves combat settings and backs up the campaign; does not save the scene.")]
         public static object Relayout() => PrepareEncounters(false);
 
-        private static object PrepareEncounters(bool importAtlases)
+        public static object RestorePreviousLayout(string backupPath)
+        {
+            var previous=new Dictionary<string,Vector2>();
+            var pattern=@"(?m)^  - id: ([^\r\n]+)\r?\n    stage: \d+\r?\n    kind: \d+\r?\n    position: \{x: ([^,]+), y: ([^}]+)\}";
+            foreach(Match match in Regex.Matches(File.ReadAllText(backupPath),pattern))
+                previous.Add(match.Groups[1].Value,new Vector2(float.Parse(match.Groups[2].Value,CultureInfo.InvariantCulture),
+                    float.Parse(match.Groups[3].Value,CultureInfo.InvariantCulture)));
+            if(previous.Count!=Counts.Sum()) throw new InvalidOperationException("The position backup must contain the original 83 robots.");
+            return PrepareEncounters(false,previous);
+        }
+
+        private static object PrepareEncounters(bool importAtlases,Dictionary<string,Vector2> previous=null)
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play before preparing robot encounters.");
             var stage=Object.FindFirstObjectByType<FoundryStageController>();
@@ -102,12 +115,30 @@ namespace MagneticSpearPrototype.Editor
                 foreach(int i in Enumerable.Range(0,kinds.Length).OrderBy(i=>kinds[i]==FoundryRobotKind.Flyer?1:0))
                 {
                     var kind=kinds[i];
+                    string id=$"Stage{room.roomNumber:00}_Robot{i+1:00}_{kind}";
                     var pool=kind==FoundryRobotKind.Flyer?air:ground;
                     float wanted=(i+1f)/(kinds.Length+1);
-                    var chosen=pool.Where(c=>planned.All(p=>Vector2.Distance(p.position,c.p)>SpawnSeparationH*h))
-                        .OrderBy(c=>Mathf.Abs(c.progress-wanted)).FirstOrDefault();
+                    Vector2 preferred=default;
+                    bool restore=previous!=null && previous.TryGetValue(id,out preferred);
+                    if(previous!=null && !restore) throw new InvalidOperationException("Missing original robot: "+id);
+                    if(restore)
+                    {
+                        bool flying=kind==FoundryRobotKind.Flyer;
+                        var size=flying?airSize:groundSize;
+                        var foot=flying?preferred-Vector2.up*.12f*h:preferred;
+                        if(preferred.x>=minX && preferred.x<=maxX && Clear(maps,foot,size) &&
+                            FoundryRobotPhysics.BodyFits(foot,size) && (flying || Supported(maps,foot,.65f)) &&
+                            DoorSafe(foot,size,room.roomNumber,gates,h))
+                            pool.Add(new Candidate{p=preferred,patrol=Patrol(preferred,size,!flying,flying?3*h:8f),progress=wanted});
+                    }
+                    // Restoring an old layout should not impose the later crowd-spacing preference.
+                    // Keep enough room to avoid overlapping bodies; still enforce all door boundaries.
+                    float separation=(restore?.8f:SpawnSeparationH)*h;
+                    var eligible=pool.Where(c=>planned.All(p=>Vector2.Distance(p.position,c.p)>separation));
+                    var chosen=restore?eligible.OrderBy(c=>(c.p-preferred).sqrMagnitude).FirstOrDefault():
+                        eligible.OrderBy(c=>Mathf.Abs(c.progress-wanted)).FirstOrDefault();
                     if(chosen==null) throw new InvalidOperationException("Stage "+room.roomNumber+" lacks a safe "+kind+" position. No campaign changes were saved.");
-                    planned.Add(new FoundryRobotSpawn{id=$"Stage{room.roomNumber:00}_Robot{i+1:00}_{kind}",stage=room.roomNumber,
+                    planned.Add(new FoundryRobotSpawn{id=id,stage=room.roomNumber,
                         kind=kind,position=chosen.p,patrolX=chosen.patrol});
                 }
             }
@@ -127,6 +158,14 @@ namespace MagneticSpearPrototype.Editor
             Directory.CreateDirectory("output/RobotEncounters");
             File.WriteAllLines("output/RobotEncounters/placements.csv",new[]{"stage,id,type,x,y,patrolMin,patrolMax"}.Concat(planned.Select(p=>
                 FormattableString.Invariant($"{p.stage},{p.id},{p.kind},{p.position.x:F2},{p.position.y:F2},{p.patrolX.x:F2},{p.patrolX.y:F2}"))));
+            if(previous!=null)
+            {
+                int exact=planned.Count(p=>(p.position-previous[p.id]).sqrMagnitude<.000001f);
+                File.WriteAllLines("output/RobotEncounters/position-restore.txt",new[]{
+                    "Saved: "+planned.Count,"Original positions kept: "+exact,"Adjusted for current placement constraints: "+(planned.Count-exact),
+                    "Door and patrol boundaries enforced during placement; no tests run."}.Concat(planned.Where(p=>(p.position-previous[p.id]).sqrMagnitude>=.000001f)
+                    .Select(p=>FormattableString.Invariant($"{p.id}: {previous[p.id]} -> {p.position}"))));
+            }
             return Status();
         }
 
