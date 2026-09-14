@@ -6,7 +6,9 @@ Unity `6000.3.15f1`용 단일 씬 2D 프로토타입입니다. 기획서의 투�
 
 - Unity에서 `Assets/MagneticSpearPrototype/Scenes/MagneticSpearPrototype.unity`를 열고 Play
 - 또는 `Builds/MagneticSpearPrototype/MagneticSpearPrototype.exe` 실행
-- 타이틀 화면에서 `Enter`, `Space` 또는 마우스 왼쪽 버튼으로 시작
+- ‘이폴스’ 타이틀 화면에서 `↑ / ↓` 또는 `W / S`로 선택하고 `Enter / Space`로 확인합니다. 각 메뉴는 마우스로도 누를 수 있습니다. 현재 `IronFoundry.unity`에서도 플레이 전에 이 타이틀이 표시됩니다.
+- 타이틀은 승인된 파란 산업 도시 배경과 빨간 제목·선택 표시를 사용합니다. `새 게임`은 플레이 시작, `설정`은 음량과 화면 모드, `게임 종료`는 실행 종료입니다. 에디터에서는 종료가 Play를 멈추며 화면 모드 전환은 빌드에서 사용합니다.
+- 체크포인트는 현재 실행 세션 안에서만 유지되므로 `이어하기`는 비활성 상태입니다. 타이틀·설정에서는 게임 시간과 플레이어 입력이 잠기며, 메뉴 클릭이 게임 공격으로 전달되지 않게 전환 프레임을 둡니다.
 
 씬에는 `[SCENE AUTHORING - EDIT THIS LAYOUT]` 루트 아래에 지형, 스폰, 체크포인트, 튜토리얼 트리거와 패럴랙스 배경 앵커가 저장됩니다. Edit Mode의 Scene 뷰에서 이 오브젝트를 이동·회전·스케일하고 저장하면 Play가 그 배치를 그대로 읽습니다. `02 ACTORS AND CAMERA - MOVE THESE`의 Player는 `Rigidbody2D`, `CapsuleCollider2D`, `MagneticSpearPlayer`가 붙은 실제 씬 GameObject이므로, Transform을 옮기면 Play 시작 위치도 같이 바뀍니다. Player의 Scene용 `SpriteRenderer` 프리뷰는 Play에서 꺼지고 런타임 절차형 visual이 동일한 Player에 붙습니다. 창, 적, 보스, 매니저 등 동적 오브젝트는 여전히 Play 시 생성·초기화됩니다.
 
@@ -101,12 +103,14 @@ CLI와 Pipeline은 아직 실험 단계이므로 `Packages/manifest.json`과 `Pa
 - 지하철·재개발·변전 시설을 우상승/좌회전/고저차 하강으로 접어 배치한 다층 지그재그 동선
 - 보스 처치 후 기록 코어 `E` 상호작용과 종료 화면
 - 코드 생성 단음 효과음, 카메라 선행/제한 줌아웃, HUD, 일시정지
-- 이미지 에셋 없이 구성한 `자기창 / MAGNETIC SPEAR` 타이틀 화면과 시작 전 입력 잠금
+- 배경·제목·메뉴 이미지가 분리된 `이폴스` 타이틀 화면과 시작 전 입력 잠금
 - 절차형 하늘 + 이미지 Far/Mid/Near + 절차형 전경의 5단 패럴랙스, 스테이지 고정 배경, 7.2 PPU 픽셀 스냅
 - Edit/Play 공용으로 씬에 저장되는 3 테마 × Far/Mid/Near × 중앙/좌/우 반복본 27개 패럴랙스 `SpriteRenderer`
 - 씬에 저장되는 지형 39개, Player 1개, 스폰·트리거, 패럴랙스 배경 앵커 3개의 Edit Mode 저작 레이아웃
 
 ## 이미지 에셋 정책
+
+승인된 타이틀 이미지 3장은 `Resources/IpolsTitle`에 원본 PNG로 보관합니다. `IpolsTitleScreen`이 배경과 로고를 표시하고, 메뉴 이미지를 행별로 읽어 `IpolsTitleMenu` 셰이더로 선택·비활성 상태를 표현합니다. 새 이미지 파일을 런타임에 생성하지 않습니다. 타이틀은 게임 월드의 픽셀 버퍼 바깥에서 같은 16:9 영역에 표시되며, 별도 씬이나 맵 재배치는 필요하지 않습니다. 가져오기 설정은 Point, Clamp, 미맵 없음, 비압축, 원본 크기 유지입니다.
 
 기존 `D:\2D_RPG` 프로젝트에서 가져온 배경·오브젝트·타일 PNG는 `Assets/MagneticSpearPrototype/Art/ImportedBackgrounds` 아래에 원본 그대로 보관합니다. 이 가운데 패럴랙스 카탈로그 12장은 기본 3개 스테이지 세트용 9장과 선택 보관된 `SeoulRain` 3장으로 구성합니다. 기본 플레이에는 `SeoulRain`과 `PrototypeRainField`를 사용하지 않습니다. 11개 원본 블록 시트에서 만든 기존 64×64 도트 파생 시트 11개는 `Tiles/PixelRoadTiles`, 새 16×16 compact atlas와 검토 preview 38개는 `Tiles/CompactRoadTiles`에 서로의 GUID를 건드리지 않는 별도 시스템으로 보관합니다. `RoadVisualTilemap`은 시각 전용 저작 레이어이며 게임플레이 충돌체를 생성하지 않습니다.
 

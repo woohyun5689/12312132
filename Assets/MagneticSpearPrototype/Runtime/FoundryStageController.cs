@@ -99,7 +99,6 @@ namespace MagneticSpearPrototype
             managerObject.transform.SetParent(actors.transform);
             var manager = managerObject.AddComponent<MagneticGameManager>();
             manager.Initialize(player, spear, null, null, playerStart.position);
-            manager.BeginGame();
             var robotCampaign = Resources.Load<FoundryRobotCampaign>(FoundryRobotCampaign.ResourcePath);
             if (robotCampaign) robotCampaign.Spawn(transform, player, manager);
             // Reuse damage/respawn coroutines, with a traversal-specific HUD below.
@@ -132,6 +131,7 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.TitleScreenActive) return;
             if (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.F1)) SetControlsVisible(!showControls);
             UpdatePlayerFeedback();
             UpdateContextualGuidance();
@@ -214,6 +214,7 @@ namespace MagneticSpearPrototype
 
         private void OnGUI()
         {
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.TitleScreenActive) return;
             // PrototypeCamera2D renders into a pixel buffer normally presented by
             // MagneticGameManager.OnGUI. This scene owns that presentation instead.
             var presentation = PrototypeCamera2D.GetPresentationRect();

@@ -38,11 +38,6 @@ namespace MagneticSpearPrototype
         private GUIStyle smallStyle;
         private GUIStyle mediumStyle;
         private GUIStyle largeStyle;
-        private GUIStyle titleStyle;
-        private GUIStyle subtitleStyle;
-        private GUIStyle startStyle;
-        private GUIStyle captionStyle;
-        private string outputResolutionLabel = "1920 x 1080";
 
         public static MagneticGameManager Instance { get; private set; }
         public MagneticSpearPlayer Player => player;
@@ -81,7 +76,6 @@ namespace MagneticSpearPrototype
             recordCoreItem = PrototypeGameplaySettings.GetItem(PrototypeGameDatabase.ItemRecordCoreId);
             checkpointPosition = initialCheckpoint;
             ApplyInitialDialogue();
-            RefreshOutputResolutionLabel();
             if (recordCore != null)
             {
                 recordCore.SetActive(false);
@@ -95,6 +89,8 @@ namespace MagneticSpearPrototype
             if (titleScreenActive)
             {
                 spear?.ForceHeld();
+                var title = GetComponent<IpolsTitleScreen>() ?? gameObject.AddComponent<IpolsTitleScreen>();
+                title.Initialize(this);
             }
         }
 
@@ -114,13 +110,6 @@ namespace MagneticSpearPrototype
             if (titleScreenActive)
             {
                 player?.SetInputEnabled(false);
-                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) ||
-                    Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.JoystickButton0) ||
-                    Input.GetMouseButtonDown(0))
-                {
-                    BeginGame();
-                }
-
                 return;
             }
 
@@ -167,6 +156,8 @@ namespace MagneticSpearPrototype
 
         private void OnGUI()
         {
+            // The image title owns presentation and input until a menu action starts play.
+            if (titleScreenActive) return;
             var viewport = PrototypeCamera2D.GetPresentationRect();
             if (PrototypeCamera2D.PresentationTexture != null)
             {
@@ -182,25 +173,18 @@ namespace MagneticSpearPrototype
             try
             {
                 EnsureStyles();
-                if (titleScreenActive)
+                DrawHud();
+                if (paused)
                 {
-                    DrawTitleScreen();
+                    DrawCenteredPanel(DialogueText("HUD_PAUSED_TITLE", "PAUSED"),
+                        DialogueText("HUD_PAUSED_CONTENT",
+                            "ENTER  RETRY CHECKPOINT\nESC  RESUME\nBACKSPACE  QUIT"), 420f, 205f);
                 }
-                else
+                else if (completed)
                 {
-                    DrawHud();
-                    if (paused)
-                    {
-                        DrawCenteredPanel(DialogueText("HUD_PAUSED_TITLE", "PAUSED"),
-                            DialogueText("HUD_PAUSED_CONTENT",
-                                "ENTER  RETRY CHECKPOINT\nESC  RESUME\nBACKSPACE  QUIT"), 420f, 205f);
-                    }
-                    else if (completed)
-                    {
-                        DrawCenteredPanel(DialogueText("HUD_COMPLETE_TITLE", "RECORD CORE RECOVERED"),
-                            DialogueText("HUD_COMPLETE_CONTENT", "PROTOTYPE COMPLETE\n\nENTER  RESTART"),
-                            520f, 220f);
-                    }
+                    DrawCenteredPanel(DialogueText("HUD_COMPLETE_TITLE", "RECORD CORE RECOVERED"),
+                        DialogueText("HUD_COMPLETE_CONTENT", "PROTOTYPE COMPLETE\n\nENTER  RESTART"),
+                        520f, 220f);
                 }
             }
             finally
@@ -549,48 +533,6 @@ namespace MagneticSpearPrototype
             DrawOffscreenSpearIndicator();
         }
 
-        private void DrawTitleScreen()
-        {
-            DrawRect(new Rect(0f, 0f, HudReferenceWidth, HudReferenceHeight),
-                new Color(0.004f, 0.009f, 0.014f, 0.88f));
-
-            var panel = new Rect(190f, 82f, 900f, 556f);
-            DrawRect(panel, new Color(0.018f, 0.03f, 0.042f, 0.94f));
-            DrawOutline(panel, 2f, new Color(0.24f, 0.77f, 1f, 0.46f));
-            DrawRect(new Rect(panel.x, panel.y, 9f, panel.height), new Color(0.24f, 0.77f, 1f, 0.88f));
-            DrawRect(new Rect(panel.x + panel.width - 9f, panel.y, 9f, panel.height),
-                new Color(1f, 0.35f, 0.24f, 0.82f));
-
-            GUI.Label(new Rect(panel.x + 34f, panel.y + 24f, panel.width - 68f, 24f),
-                DialogueText("TITLE_PROJECT", "PROJECT IRON VEIN  //  MAGNETIC PROTOCOL 001"), captionStyle);
-            DrawRect(new Rect(panel.x + 54f, panel.y + 76f, panel.width - 108f, 2f),
-                new Color(0.24f, 0.77f, 1f, 0.52f));
-
-            GUI.Label(new Rect(panel.x + 40f, panel.y + 100f, panel.width - 80f, 80f),
-                DialogueText("TITLE_MAIN", "MAGNETIC SPEAR"), titleStyle);
-            GUI.Label(new Rect(panel.x + 40f, panel.y + 174f, panel.width - 80f, 42f),
-                DialogueText("TITLE_KOREAN", "자기창"), subtitleStyle);
-            GUI.Label(new Rect(panel.x + 40f, panel.y + 232f, panel.width - 80f, 28f),
-                DialogueText("TITLE_TAGLINE", "THROW  /  ANCHOR  /  PULL  /  RECALL"), mediumStyle);
-
-            var prompt = new Rect(panel.x + 168f, panel.y + 304f, panel.width - 336f, 68f);
-            DrawRect(prompt, new Color(0.03f, 0.065f, 0.086f, 0.96f));
-            DrawOutline(prompt, 2f, new Color(0.24f, 0.77f, 1f, 0.72f));
-            var pulse = 0.68f + Mathf.PingPong(Time.unscaledTime * 0.65f, 0.32f);
-            var previousColor = GUI.color;
-            GUI.color = new Color(1f, 1f, 1f, pulse);
-            GUI.Label(prompt, DialogueText("TITLE_START", "ENTER / SPACE / LEFT CLICK   START"), startStyle);
-            GUI.color = previousColor;
-
-            GUI.Label(new Rect(panel.x + 48f, panel.y + 404f, panel.width - 96f, 56f),
-                DialogueText("TITLE_CONTROLS",
-                    "A / D  MOVE     SPACE  JUMP     SHIFT  DASH\nMOUSE  AIM & ATTACK     Q  PULL     R  RECALL"),
-                mediumStyle);
-            GUI.Label(new Rect(panel.x + 48f, panel.y + 500f, panel.width - 96f, 24f),
-                DialogueText("TITLE_VERSION", "UNITY 2D PROTOTYPE  /  {0}  /  VERSION 0.1",
-                    outputResolutionLabel), captionStyle);
-        }
-
         private bool RecordCoreEnabled => recordCoreItem == null || recordCoreItem.Enabled;
         private float RecordCoreDistance => recordCoreItem != null
             ? recordCoreItem.InteractionDistance
@@ -651,38 +593,6 @@ namespace MagneticSpearPrototype
             {
                 return source;
             }
-        }
-
-        private void RefreshOutputResolutionLabel()
-        {
-            var database = Resources.Load<PrototypeGameDatabase>(PrototypeGameDatabase.ResourceName);
-            if (database == null)
-            {
-                outputResolutionLabel = $"{Mathf.Max(1, Screen.width)} x {Mathf.Max(1, Screen.height)}";
-                return;
-            }
-
-            var activeScenePath = (SceneManager.GetActiveScene().path ?? string.Empty).Replace('\\', '/');
-            PrototypeStageDefinition configuredStage = null;
-            foreach (var stage in database.Stages)
-            {
-                if (stage != null && stage.Enabled &&
-                    string.Equals((stage.ScenePath ?? string.Empty).Replace('\\', '/'), activeScenePath,
-                        System.StringComparison.OrdinalIgnoreCase))
-                {
-                    configuredStage = stage;
-                    break;
-                }
-            }
-
-            if (configuredStage == null)
-            {
-                database.TryGetStage(PrototypeGameDatabase.DefaultStageId, out configuredStage);
-            }
-
-            outputResolutionLabel = configuredStage != null
-                ? $"{configuredStage.OutputWidth} x {configuredStage.OutputHeight}"
-                : $"{Mathf.Max(1, Screen.width)} x {Mathf.Max(1, Screen.height)}";
         }
 
         private void DrawOffscreenSpearIndicator()
@@ -754,38 +664,6 @@ namespace MagneticSpearPrototype
                 fontSize = 24,
                 fontStyle = FontStyle.Bold
             };
-            titleStyle = new GUIStyle(largeStyle)
-            {
-                fontSize = 52,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.88f, 0.94f, 0.98f) }
-            };
-            subtitleStyle = new GUIStyle(largeStyle)
-            {
-                fontSize = 25,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.24f, 0.77f, 1f) }
-            };
-            startStyle = new GUIStyle(largeStyle)
-            {
-                fontSize = 18,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = Color.white }
-            };
-            captionStyle = new GUIStyle(smallStyle)
-            {
-                fontSize = 12,
-                alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color(0.48f, 0.61f, 0.7f) }
-            };
-        }
-
-        private static void DrawOutline(Rect rect, float thickness, Color color)
-        {
-            DrawRect(new Rect(rect.x, rect.y, rect.width, thickness), color);
-            DrawRect(new Rect(rect.x, rect.yMax - thickness, rect.width, thickness), color);
-            DrawRect(new Rect(rect.x, rect.y, thickness, rect.height), color);
-            DrawRect(new Rect(rect.xMax - thickness, rect.y, thickness, rect.height), color);
         }
 
         private static void DrawRect(Rect rect, Color color)
