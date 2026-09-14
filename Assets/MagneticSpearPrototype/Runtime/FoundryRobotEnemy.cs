@@ -42,7 +42,7 @@ namespace MagneticSpearPrototype
         private Vector2 PlayerCenter => playerCollider ? (Vector2)playerCollider.bounds.center : (Vector2)player.transform.position;
         private bool BlockedByGameState => !player || player.Health<=0 ||
             (MagneticGameManager.Instance && (MagneticGameManager.Instance.Completed ||
-             MagneticGameManager.Instance.TitleScreenActive || MagneticGameManager.Instance.IsRespawning));
+             MagneticGameManager.Instance.TitleScreenActive || MagneticGameManager.Instance.OpeningOverlayActive || MagneticGameManager.Instance.IsRespawning));
 
         public void Initialize(FoundryRobotSpawn definition, FoundryRobotProfile settings, MagneticSpearPlayer target, float h)
         {

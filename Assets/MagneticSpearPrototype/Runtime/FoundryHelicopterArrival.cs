@@ -78,7 +78,7 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
-            if (!aircraft || !manager || manager.TitleScreenActive || manager.IsPaused) return;
+            if (!aircraft || !manager || manager.TitleScreenActive || manager.OpeningOverlayActive || manager.IsPaused) return;
             rotorClock += Time.deltaTime;
             // A front-facing spinning blade changes apparent span, not camera-facing angle.
             rotor.localScale = new Vector3(.7f + .3f * Mathf.Abs(Mathf.Cos(rotorClock * 39f)), 1f, 1f);

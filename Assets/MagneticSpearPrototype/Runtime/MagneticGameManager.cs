@@ -35,6 +35,8 @@ namespace MagneticSpearPrototype
         private Coroutine inputEnableRoutine;
         private bool inputEnablePending;
         private FoundryHelicopterArrival openingArrival;
+        private FoundryBriefingIntro briefingIntro;
+        private FoundryNewGameLoading newGameLoading;
         private float robotGraceUntil;
         private GUIStyle smallStyle;
         private GUIStyle mediumStyle;
@@ -46,8 +48,13 @@ namespace MagneticSpearPrototype
         public bool Completed => completed;
         public bool TitleScreenActive => titleScreenActive;
         public bool IsPaused => paused;
+        public bool SettingsInputBlocked => GetComponent<IpolsTitleScreen>() is { } title && title.SettingsInputBlocked;
         public bool IsRespawning => respawning;
         public bool OpeningArrivalActive => openingArrival && openingArrival.IsActive;
+        public bool BriefingIntroActive => briefingIntro && briefingIntro.IsActive;
+        public bool NewGameLoadingActive => newGameLoading && newGameLoading.IsActive;
+        public bool OpeningOverlayActive => NewGameLoadingActive || BriefingIntroActive;
+        public bool OpeningSequenceActive => OpeningOverlayActive || OpeningArrivalActive;
         public bool RobotGraceActive => Time.time < robotGraceUntil;
         public string CurrentCheckpointName => checkpointName;
         public Vector2 CurrentCheckpointPosition => checkpointPosition;
@@ -88,6 +95,8 @@ namespace MagneticSpearPrototype
             titleScreenActive = Application.isPlaying && !smokeMode;
             Time.timeScale = titleScreenActive ? 0f : 1f;
             player?.SetInputEnabled(!titleScreenActive);
+            var music = GetComponent<IpolsGameplayMusic>() ?? gameObject.AddComponent<IpolsGameplayMusic>();
+            music.Initialize(this);
             if (titleScreenActive)
             {
                 spear?.ForceHeld();
@@ -109,7 +118,8 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
-            if (titleScreenActive)
+            if (SettingsInputBlocked) return;
+            if (titleScreenActive || OpeningOverlayActive)
             {
                 player?.SetInputEnabled(false);
                 return;
@@ -159,7 +169,7 @@ namespace MagneticSpearPrototype
         private void OnGUI()
         {
             // The image title owns presentation and input until a menu action starts play.
-            if (titleScreenActive) return;
+            if (titleScreenActive || OpeningOverlayActive) return;
             var viewport = PrototypeCamera2D.GetPresentationRect();
             if (PrototypeCamera2D.PresentationTexture != null)
             {
@@ -176,11 +186,13 @@ namespace MagneticSpearPrototype
             {
                 EnsureStyles();
                 DrawHud();
-                if (paused)
+                if (paused && !SettingsInputBlocked)
                 {
                     DrawCenteredPanel(DialogueText("HUD_PAUSED_TITLE", "PAUSED"),
                         DialogueText("HUD_PAUSED_CONTENT",
                             "ENTER  RETRY CHECKPOINT\nESC  RESUME\nBACKSPACE  QUIT"), 420f, 205f);
+                    if (GUI.Button(new Rect(520, 445, 240, 42), "설정"))
+                        GetComponent<IpolsTitleScreen>()?.OpenGameplaySettings();
                 }
                 else if (completed)
                 {
@@ -205,7 +217,7 @@ namespace MagneticSpearPrototype
             titleScreenActive = false;
             Time.timeScale = 1f;
             ApplyInitialDialogue();
-            if (!openingArrival || !openingArrival.TryBegin()) SchedulePlayerInputEnable();
+            if (!newGameLoading || !newGameLoading.TryBegin()) FinishNewGameLoading();
             PrototypeAudio2D.Play(PrototypeSound.Checkpoint,
                 player != null ? player.transform.position : Vector3.zero);
         }
@@ -230,14 +242,29 @@ namespace MagneticSpearPrototype
         private void RefreshPlayerInputState()
         {
             player?.SetInputEnabled(!titleScreenActive && !paused && !completed &&
-                                    !respawning && !inputEnablePending && !OpeningArrivalActive);
+                                    !respawning && !inputEnablePending && !OpeningSequenceActive);
         }
 
         public void SetOpeningArrival(FoundryHelicopterArrival arrival) => openingArrival = arrival;
+        public void SetBriefingIntro(FoundryBriefingIntro intro) => briefingIntro = intro;
+        public void SetNewGameLoading(FoundryNewGameLoading loading) => newGameLoading = loading;
+
+        public void FinishNewGameLoading()
+        {
+            if (titleScreenActive || completed || OpeningOverlayActive) return;
+            Time.timeScale = 1f;
+            if (!briefingIntro || !briefingIntro.TryBegin()) FinishBriefingIntro();
+        }
+
+        public void FinishBriefingIntro()
+        {
+            if (titleScreenActive || completed || OpeningOverlayActive) return;
+            if (!openingArrival || !openingArrival.TryBegin()) SchedulePlayerInputEnable();
+        }
 
         public void FinishOpeningArrival()
         {
-            if (titleScreenActive || completed) return;
+            if (titleScreenActive || completed || OpeningOverlayActive) return;
             ApplyInitialDialogue();
             SchedulePlayerInputEnable();
         }
@@ -315,7 +342,7 @@ namespace MagneticSpearPrototype
 
         public void QueueRespawn()
         {
-            if (!respawning && !completed && !titleScreenActive && !OpeningArrivalActive)
+            if (!respawning && !completed && !titleScreenActive && !OpeningSequenceActive)
             {
                 respawnRoutine = StartCoroutine(RespawnRoutine());
             }
@@ -324,6 +351,8 @@ namespace MagneticSpearPrototype
         public void RetryCheckpoint()
         {
             if (completed || titleScreenActive) return;
+            briefingIntro?.Cancel();
+            newGameLoading?.Cancel();
             openingArrival?.Cancel();
             if (respawnRoutine != null)
             {
@@ -381,7 +410,7 @@ namespace MagneticSpearPrototype
 
         public void RequestHitStop(float duration)
         {
-            if (duration <= 0f || paused || completed || titleScreenActive || respawning || OpeningArrivalActive)
+            if (duration <= 0f || paused || completed || titleScreenActive || respawning || OpeningSequenceActive)
             {
                 return;
             }
@@ -435,7 +464,7 @@ namespace MagneticSpearPrototype
 
         public void SetPaused(bool value)
         {
-            if (completed || titleScreenActive || paused == value) return;
+            if (completed || titleScreenActive || OpeningOverlayActive || paused == value) return;
             paused = value;
             CancelHitStop();
             Time.timeScale = paused ? 0f : 1f;

@@ -117,7 +117,11 @@ namespace MagneticSpearPrototype.Editor
                 title.MoveSelection(-1);
                 Require(title.SelectedIndex == 0, "reverse navigation returns to New Game");
                 title.ActivateSelected();
-                Require(!title.IsVisible && !manager.TitleScreenActive && Time.timeScale == 1, "New Game resumes simulation");
+                Require(!title.IsVisible && !manager.TitleScreenActive, "New Game closes the title");
+                float loadingDeadline=Time.realtimeSinceStartup+5;
+                while(manager.NewGameLoadingActive && Time.realtimeSinceStartup<loadingDeadline) yield return null;
+                var intro = Object.FindFirstObjectByType<FoundryBriefingIntro>();
+                if (intro && intro.IsActive) intro.ProcessInput(false,true,FoundryBriefingIntro.SkipHoldDuration);
                 float arrivalDeadline = Time.realtimeSinceStartup + 8f;
                 while (manager.OpeningArrivalActive && Time.realtimeSinceStartup < arrivalDeadline) yield return null;
                 Require(!manager.OpeningArrivalActive, "exterior arrival hands off to gameplay within its bounded duration");

@@ -21,8 +21,10 @@ namespace MagneticSpearPrototype
         [Min(1f), Tooltip("게임 카메라에 보이는 높이의 절반입니다. 기본 7.43은 기존 1x 미리보기에서 선호한 캐릭터 크기에 맞춘 구도입니다.")]
         public float cameraOrthographicSize = DefaultGameplayCameraSize;
         [Header("시작 연출")]
-        [Tooltip("새 게임 시작 시 외부 헬리콥터에서 뛰어내립니다. 내부 브리핑은 포함하지 않습니다.")]
+        [Tooltip("새 게임 시작 시 외부 헬리콥터에서 뛰어내립니다.")]
         public bool helicopterArrivalEnabled = true;
+        [Tooltip("새 게임에서 내부 임무 설명과 조작 안내를 먼저 표시합니다. 클릭으로 진행, ESC 5초 유지로 건너뜁니다.")]
+        public bool briefingIntroEnabled = true;
         [Header("Authored Map Bounds")]
         public Vector2 cameraMinimum = new Vector2(7, 6);
         public Vector2 cameraMaximum = new Vector2(252, 104);
@@ -133,6 +135,9 @@ namespace MagneticSpearPrototype
                 var arrival = gameObject.AddComponent<FoundryHelicopterArrival>();
                 arrival.Initialize(this, player, manager, cameraController);
             }
+            if (briefingIntroEnabled)
+                gameObject.AddComponent<FoundryBriefingIntro>().Initialize(manager);
+            gameObject.AddComponent<FoundryNewGameLoading>().Initialize(manager);
             ShowRouteHint(CurrentRouteHint());
             InitializeContextualGuidance();
         }
@@ -157,6 +162,8 @@ namespace MagneticSpearPrototype
             clockSampleTime = now;
             clockWasRunning = false;
             if (MagneticGameManager.Instance && MagneticGameManager.Instance.TitleScreenActive) return;
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningOverlayActive) return;
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.SettingsInputBlocked) return;
             if (!paused && !cleared && (Input.GetKeyDown(KeyCode.H) || Input.GetKeyDown(KeyCode.F1))) SetControlsVisible(!showControls);
             UpdatePlayerFeedback();
             UpdateContextualGuidance();
@@ -251,6 +258,7 @@ namespace MagneticSpearPrototype
         private void OnGUI()
         {
             if (MagneticGameManager.Instance && MagneticGameManager.Instance.TitleScreenActive) return;
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningOverlayActive) return;
             // PrototypeCamera2D renders into a pixel buffer normally presented by
             // MagneticGameManager.OnGUI. This scene owns that presentation instead.
             var presentation = PrototypeCamera2D.GetPresentationRect();

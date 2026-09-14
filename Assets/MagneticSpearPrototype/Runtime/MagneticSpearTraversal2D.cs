@@ -277,6 +277,7 @@ namespace MagneticSpearPrototype
             {
                 arrived = true;
                 owner.NotifyTetherArrival();
+                owner.Effects?.TetherArrival();
                 pullRequested = false;
             }
             if (grounded && !pullRequested) return false;
@@ -459,6 +460,7 @@ namespace MagneticSpearPrototype
             {
                 arrived = true;
                 owner.NotifyTetherArrival();
+                owner.Effects?.TetherArrival();
             }
             spear.BeginReturn();
         }

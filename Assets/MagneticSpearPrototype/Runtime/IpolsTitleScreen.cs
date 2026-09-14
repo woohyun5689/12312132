@@ -28,9 +28,12 @@ namespace MagneticSpearPrototype
         private float previousAxis;
         private float volume;
         private float originalEditorVolume;
+        private IpolsGameplayMusic music;
+        private int settingsClosedFrame = -1;
 
-        public bool IsVisible => owner && owner.TitleScreenActive;
+        public bool IsVisible => owner && (owner.TitleScreenActive || (settingsOpen && owner.IsPaused));
         public bool SettingsOpen => settingsOpen;
+        public bool SettingsInputBlocked => settingsOpen || settingsClosedFrame == Time.frameCount;
         public int SelectedIndex => selection;
         public int SettingsSelectedIndex => settingSelection;
         public float MasterVolume => volume;
@@ -42,6 +45,7 @@ namespace MagneticSpearPrototype
         public void Initialize(MagneticGameManager manager)
         {
             owner = manager;
+            music = owner.GetComponent<IpolsGameplayMusic>();
             dialogs = new IpolsDialogView();
             background = Resources.Load<Texture2D>("IpolsTitle/Background");
             logo = Resources.Load<Texture2D>("IpolsTitle/Logo");
@@ -58,6 +62,7 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
+            if (settingsOpen && owner && !owner.TitleScreenActive && !owner.IsPaused) CloseSettings();
             if (!IsVisible) return;
             int direction = 0;
             if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) direction = -1;
@@ -76,19 +81,25 @@ namespace MagneticSpearPrototype
                 {
                     Vector2 point = new(settingsMouse.x, Screen.height - settingsMouse.y);
                     if (IpolsDialogView.ScreenRect(IpolsDialogView.VolumeRect).Contains(point)) settingSelection = 0;
-                    else if (!Application.isEditor && IpolsDialogView.ScreenRect(IpolsDialogView.ScreenModeRect).Contains(point)) settingSelection = 1;
-                    else if (IpolsDialogView.ScreenRect(IpolsDialogView.BackRect).Contains(point)) settingSelection = 2;
+                    else if (IpolsDialogView.ScreenRect(IpolsDialogView.MusicVolumeRect).Contains(point)) settingSelection = 1;
+                    else if (!Application.isEditor && IpolsDialogView.ScreenRect(IpolsDialogView.ScreenModeRect).Contains(point)) settingSelection = 2;
+                    else if (IpolsDialogView.ScreenRect(IpolsDialogView.BackRect).Contains(point)) settingSelection = 3;
                 }
                 previousMouse = settingsMouse;
                 if (back) { CloseSettings(); return; }
-                if (direction != 0) settingSelection = (settingSelection + direction + 3) % 3;
+                if (direction != 0) settingSelection = (settingSelection + direction + 4) % 4;
                 if (settingSelection == 0)
                 {
                     if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) SetVolume(volume - .05f);
                     if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) SetVolume(volume + .05f);
                 }
-                if (submit && settingSelection == 1) ToggleFullscreen();
-                else if (submit && settingSelection == 2) CloseSettings();
+                if (settingSelection == 1 && music)
+                {
+                    if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) music.SetVolume(music.Volume - .05f);
+                    if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) music.SetVolume(music.Volume + .05f);
+                }
+                if (submit && settingSelection == 2) ToggleFullscreen();
+                else if (submit && settingSelection == 3) CloseSettings();
                 return;
             }
             if (direction != 0) MoveSelection(direction);
@@ -127,7 +138,20 @@ namespace MagneticSpearPrototype
             }
         }
 
-        public void CloseSettings() { settingsOpen = false; selection = 2; }
+        public void OpenGameplaySettings()
+        {
+            if (!owner || !owner.IsPaused || owner.TitleScreenActive) return;
+            settingsOpen = true;
+            settingSelection = 0;
+            previousMouse = Input.mousePosition;
+        }
+
+        public void CloseSettings()
+        {
+            settingsOpen = false;
+            selection = 2;
+            settingsClosedFrame = Time.frameCount;
+        }
 
         public void SetVolume(float value)
         {
@@ -156,9 +180,12 @@ namespace MagneticSpearPrototype
             GUI.depth = -1000;
             try
             {
-                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
-                if (background) GUI.DrawTexture(ScreenRect(new Rect(0, 0, 1280, 720)), background);
-                if (logo && !settingsOpen) GUI.DrawTexture(ScreenRect(new Rect(294, 72, 692, 230.667f)), logo);
+                if (owner.TitleScreenActive)
+                {
+                    GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.blackTexture);
+                    if (background) GUI.DrawTexture(ScreenRect(new Rect(0, 0, 1280, 720)), background);
+                    if (logo && !settingsOpen) GUI.DrawTexture(ScreenRect(new Rect(294, 72, 692, 230.667f)), logo);
+                }
                 EnsureStyles();
                 if (settingsOpen) DrawSettings();
                 else DrawMenu();
@@ -224,15 +251,26 @@ namespace MagneticSpearPrototype
             dialogs.Begin(IpolsDialogView.Window.Settings);
             try
             {
-                dialogs.Text(new Rect(245, 308, 400, 74), "음량", 43, alignment: TextAnchor.MiddleLeft);
+                dialogs.Text(new Rect(245, 308, 400, 74), "전체 음량", 43, alignment: TextAnchor.MiddleLeft);
                 dialogs.Text(new Rect(996, 308, 298, 74), Mathf.RoundToInt(volume * 100) + "%", 43,
                     alignment: TextAnchor.MiddleRight);
                 float value = dialogs.Slider(volume, settingSelection == 0);
                 if (!Mathf.Approximately(value, volume)) { settingSelection = 0; SetVolume(value); }
+                float musicVolume = music ? music.Volume : 0f;
+                dialogs.Text(new Rect(245, 467, 600, 48), "배경음악 음량", 38, alignment: TextAnchor.MiddleLeft);
+                dialogs.Text(new Rect(996, 467, 298, 48), Mathf.RoundToInt(musicVolume * 100) + "%", 38,
+                    alignment: TextAnchor.MiddleRight);
+                float newMusicVolume = dialogs.Slider(musicVolume, settingSelection == 1,
+                    IpolsDialogView.MusicVolumeRect, "Ipols.DialogMusicVolume");
+                if (music && !Mathf.Approximately(newMusicVolume, musicVolume))
+                {
+                    settingSelection = 1;
+                    music.SetVolume(newMusicVolume);
+                }
                 if (dialogs.Button(IpolsDialogView.ScreenModeRect,
                     Screen.fullScreen ? "화면 모드  ·  전체 화면" : "화면 모드  ·  창 모드",
-                    settingSelection == 1, enabled: !Application.isEditor)) ToggleFullscreen();
-                if (dialogs.Button(IpolsDialogView.BackRect, "돌아가기", settingSelection == 2, "Esc")) CloseSettings();
+                    settingSelection == 2, enabled: !Application.isEditor)) ToggleFullscreen();
+                if (dialogs.Button(IpolsDialogView.BackRect, "돌아가기", settingSelection == 3, "Esc")) CloseSettings();
                 dialogs.Text(new Rect(244, 831, 1048, 36), "← → 음량 조절     Esc 돌아가기", 25,
                     new Color(.55f, .64f, .75f));
             }

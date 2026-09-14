@@ -97,7 +97,8 @@ namespace MagneticSpearPrototype
             bool damaged = target is IPrototypeDirectionalDamageable directional
                 ? directional.ApplyDamageFrom(contactDamage, contactKind, point, contactDirection, source)
                 : target.ApplyDamage(contactDamage, contactKind, point, contactDirection);
-            if (damaged) Effects?.Impact(point);
+            if (damaged) Effects?.Impact(point,
+                contactKind is DamageKind.ChargedMelee or DamageKind.MagneticStrike ? 1f : .7f);
             return damaged;
         }
     }

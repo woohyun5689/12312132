@@ -264,7 +264,7 @@ namespace MagneticSpearPrototype
 
         public bool TakeDamage(int amount, Vector2 sourcePosition)
         {
-            if (exteriorArrivalActive || invulnerabilityTimer > 0f || Health <= 0)
+            if (exteriorArrivalActive || (MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningOverlayActive) || invulnerabilityTimer > 0f || Health <= 0)
             {
                 return false;
             }
@@ -363,7 +363,9 @@ namespace MagneticSpearPrototype
 
         public void SetInputEnabled(bool enabled)
         {
-            inputEnabled = enabled && !exteriorArrivalActive && MovementSettings.Enabled && CombatSettings.Enabled;
+            inputEnabled = enabled && !exteriorArrivalActive &&
+                !(MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningOverlayActive) &&
+                MovementSettings.Enabled && CombatSettings.Enabled;
             if (!inputEnabled)
             {
                 CancelActiveAttack();

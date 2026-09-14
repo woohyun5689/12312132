@@ -9,8 +9,10 @@ namespace MagneticSpearPrototype
         public enum Window { Settings, Pause, Results }
         public static readonly Rect Canvas = new(145, 30, 990, 660);
         public static readonly Rect VolumeRect = new(240, 392, 1058, 78);
-        public static readonly Rect ScreenModeRect = new(244, 537, 1048, 116);
-        public static readonly Rect BackRect = new(244, 708, 1048, 108);
+        public static readonly Rect MusicVolumeRect = new(240, 520, 1058, 64);
+        public static readonly Rect ScreenModeRect = new(244, 615, 1048, 90);
+        public static readonly Rect BackRect = new(244, 735, 1048, 81);
+        public static readonly Rect PauseSettingsRect = new(244, 735, 1048, 81);
         public static readonly Rect ResumeRect = new(244, 410, 1048, 116);
         public static readonly Rect RetryRect = new(244, 576, 1048, 122);
         public static readonly Rect ReplayRect = new(244, 715, 1048, 110);
@@ -98,11 +100,14 @@ namespace MagneticSpearPrototype
         }
 
         public float Slider(float value, bool selected)
+            => Slider(value, selected, VolumeRect, "Ipols.DialogVolume");
+
+        public float Slider(float value, bool selected, Rect rect, string controlName)
         {
-            int id = GUIUtility.GetControlID("Ipols.DialogVolume".GetHashCode(), FocusType.Passive, VolumeRect);
+            int id = GUIUtility.GetControlID(controlName.GetHashCode(), FocusType.Passive, rect);
             var ev = Event.current;
-            const float start = 271, end = 1263;
-            if (ev.type == EventType.MouseDown && ev.button == 0 && VolumeRect.Contains(ev.mousePosition))
+            float start = rect.x + 31, end = rect.xMax - 35;
+            if (ev.type == EventType.MouseDown && ev.button == 0 && rect.Contains(ev.mousePosition))
             {
                 GUIUtility.hotControl = id;
                 value = Mathf.InverseLerp(start, end, ev.mousePosition.x);
@@ -119,11 +124,11 @@ namespace MagneticSpearPrototype
                 GUIUtility.hotControl = 0;
                 ev.Use();
             }
-            ButtonFrame(new Rect(240, 395, 1057, 70), selected);
+            ButtonFrame(new Rect(rect.x, rect.y + 3, rect.width - 1, rect.height - 8), selected);
             float thumb = Mathf.Lerp(start, end, Mathf.Clamp01(value));
             if (thumb > start)
-                Art(settings, new Rect(290, 420, 900, 23), new Rect(start, 420, thumb - start, 23));
-            Art(settings, new Rect(1243, 393, 57, 76), new Rect(thumb - 28, 393, 57, 76));
+                Art(settings, new Rect(290, 420, 900, 23), new Rect(start, rect.center.y - 11, thumb - start, 23));
+            Art(settings, new Rect(1243, 393, 57, 76), new Rect(thumb - 28, rect.y + 1, 57, rect.height - 2));
             return Mathf.Clamp01(value);
         }
 

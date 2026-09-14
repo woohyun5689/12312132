@@ -20,12 +20,14 @@ namespace MagneticSpearPrototype
         private ReviewedAirAttackEffect airAttack;
         private Color accent;
         private readonly int[] emissions = new int[10];
-        public int ActiveCount => (duration > age || (owner && owner.EffectCharge > 0f) ? 1 : 0) +
+        public int ActiveCount => (duration > age || TraversalGlowActive || (owner && owner.EffectCharge > 0f) ? 1 : 0) +
             (airAttack != null && airAttack.Active ? 1 : 0);
         public int CreatedSlots => airAttack != null ? 1 : 0;
         public PlayerEffectKind LastAttackEffect { get; private set; }
         public int Emissions(PlayerEffectKind kind) => emissions[(int)kind];
         public bool Ready => material && target;
+        public bool TraversalGlowActive { get; private set; }
+        public int TetherArrivalCount { get; private set; }
         private static readonly Color Warm = new(.95f, .57f, .28f, 1f);
         private static readonly Color Cool = new(.40f, .75f, .82f, 1f);
         private static readonly int PulseId = Shader.PropertyToID("_Pulse");
@@ -98,11 +100,21 @@ namespace MagneticSpearPrototype
         }
         public void SpearState(SpearState state)
         {
-            // The spear artwork and aiming markers convey state without bursts.
+            // Contact is confirmed at the actual anchor by the camera. Acceleration
+            // is read below from traversal; Flying/Returning alone never glow.
+        }
+        public void TetherArrival()
+        {
+            // One upward surface sweep confirms restored aerial actions.
+            // Existing attacks and damage take priority over this quiet signal.
+            if (Pulse(new Color(.60f, .95f, .85f), .14f, .44f, 1f, 1)) TetherArrivalCount++;
         }
         public void Impact(Vector2 point, float scale = .7f)
         {
-            if (Pulse(Warm, .14f, .52f, 1f, 3)) emissions[(int)PlayerEffectKind.Hit]++;
+            float weight = Mathf.InverseLerp(.5f, 1f, Mathf.Clamp(scale, .5f, 1f));
+            if (Pulse(Color.Lerp(Warm, new Color(1f, .82f, .56f), weight * .45f),
+                Mathf.Lerp(.10f, .16f, weight), Mathf.Lerp(.38f, .62f, weight), 1f, 3))
+                emissions[(int)PlayerEffectKind.Hit]++;
         }
         private bool Pulse(Color color, float seconds, float amount, float style, int importance, bool attack = false)
         {
@@ -116,6 +128,7 @@ namespace MagneticSpearPrototype
         public void Clear()
         {
             airAttack?.Clear();
+            TraversalGlowActive = false;
             age = duration = strength = 0f; priority = 0; attackPulse = false;
             if (!target || block == null) return;
             target.GetPropertyBlock(block);
@@ -135,11 +148,20 @@ namespace MagneticSpearPrototype
             float amount = strength * (1f - Mathf.SmoothStep(0f, 1f, progress));
             float style = mode;
             var color = accent;
+            TraversalGlowActive = false;
             if (age >= duration && owner.EffectCharge > 0f)
             {
                 // Steady charge intensity without a flashing aura.
                 amount = Mathf.Lerp(.20f, .58f, owner.EffectCharge);
                 style = 0f; color = Warm;
+            }
+            else if (age >= duration && owner.HasTraversalTether &&
+                (owner.IsPulling || (owner.Traversal && owner.Traversal.IsAutoApproaching)))
+            {
+                // A steady inner rim keeps the body readable among the red
+                // world-space afterimages, without adding geometry or a halo.
+                amount = .24f; style = 4f; color = Cool;
+                TraversalGlowActive = true;
             }
             target.GetPropertyBlock(block);
             if (lastSprite != target.sprite)

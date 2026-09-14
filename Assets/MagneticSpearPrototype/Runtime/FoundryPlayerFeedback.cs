@@ -118,6 +118,7 @@ namespace MagneticSpearPrototype
 
         private void DrawSessionMenu()
         {
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.SettingsInputBlocked) return;
             sessionDialog ??= new IpolsDialogView();
             sessionDialog.Begin(cleared ? IpolsDialogView.Window.Results : IpolsDialogView.Window.Pause);
             try
@@ -134,8 +135,8 @@ namespace MagneticSpearPrototype
                     sessionDialog.Text(new Rect(246, 286, 1044, 78), "마지막 저장  ·  " + FeedbackCheckpointText, 38);
                     if (sessionDialog.Button(IpolsDialogView.ResumeRect, "계속하기", sessionSelection == 0, "Esc")) ResumePlay();
                     if (sessionDialog.Button(IpolsDialogView.RetryRect, "저장 지점에서 재시작", sessionSelection == 1, "Backspace")) RestartFromCheckpoint();
-                    sessionDialog.Text(new Rect(240, 749, 1056, 59), "재시작하면 마지막 저장 지점으로 돌아갑니다.", 28,
-                        new Color(.59f, .69f, .81f));
+                    if (sessionDialog.Button(IpolsDialogView.PauseSettingsRect, "설정", sessionSelection == 2))
+                        OpenSessionSettings();
                 }
             }
             finally { sessionDialog.End(); }
@@ -143,22 +144,31 @@ namespace MagneticSpearPrototype
 
         private void UpdateSessionSelection()
         {
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) ||
-                Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
-                sessionSelection = 1 - sessionSelection;
+            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+                sessionSelection = (sessionSelection + 2) % 3;
+            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+                sessionSelection = (sessionSelection + 1) % 3;
             Vector2 mouse = Input.mousePosition;
             if ((mouse - sessionMouse).sqrMagnitude > .5f)
             {
                 Vector2 point = new(mouse.x, Screen.height - mouse.y);
                 if (IpolsDialogView.ScreenRect(IpolsDialogView.ResumeRect).Contains(point)) sessionSelection = 0;
                 else if (IpolsDialogView.ScreenRect(IpolsDialogView.RetryRect).Contains(point)) sessionSelection = 1;
+                else if (IpolsDialogView.ScreenRect(IpolsDialogView.PauseSettingsRect).Contains(point)) sessionSelection = 2;
             }
             sessionMouse = mouse;
             if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.JoystickButton0))
             {
                 if (sessionSelection == 0) ResumePlay();
-                else RestartFromCheckpoint();
+                else if (sessionSelection == 1) RestartFromCheckpoint();
+                else OpenSessionSettings();
             }
+        }
+
+        private void OpenSessionSettings()
+        {
+            var manager = MagneticGameManager.Instance;
+            if (manager) manager.GetComponent<IpolsTitleScreen>()?.OpenGameplaySettings();
         }
 
         private void EnsureFeedbackStyles()

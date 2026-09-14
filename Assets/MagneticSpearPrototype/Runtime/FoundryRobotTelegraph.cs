@@ -40,15 +40,18 @@ namespace MagneticSpearPrototype
         {
             line.enabled=true;
             float urgency=robot.AttackWindupProgress;
-            float pulse=.5f+.5f*Mathf.Sin(Time.time*18f);
-            float widthScale=1f+.2f*urgency+.08f*pulse;
+            float imminent=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.7f,1f,urgency));
+            float pulse=.5f+.5f*Mathf.Sin(Time.time*Mathf.Lerp(7f,18f,imminent));
+            // Only the halo accelerates in the final windup; the core never
+            // blinks or breathes in width, keeping the attack shape legible.
+            float widthScale=1f+.16f*imminent;
             line.startWidth=line.endWidth=.07f*h*widthScale;
             outline.startWidth=outline.endWidth=.14f*h*widthScale;
             glow.startWidth=glow.endWidth=.24f*h*widthScale;
             // The core stays opaque from the first warning frame. The dark rim
             // separates it from bright scenery; only the surrounding glow pulses.
-            line.startColor=line.endColor=Color.Lerp(new Color(1f,.78f,.2f,1f),new Color(1f,1f,.85f,1f),urgency);
-            glow.startColor=glow.endColor=new Color(1f,.32f,.04f,.3f+.18f*pulse);
+            line.startColor=line.endColor=Color.Lerp(new Color(1f,.78f,.2f,1f),new Color(1f,1f,.85f,1f),imminent);
+            glow.startColor=glow.endColor=new Color(1f,.32f,.04f,.22f+.14f*imminent+(.06f+.12f*imminent)*pulse);
             if(robot.Kind==FoundryRobotKind.Reactor) Circle(line,robot.Center,robot.Profile.reachH*h);
             else if(robot.Kind==FoundryRobotKind.Leaper) Circle(line,target+Vector2.up*.08f,robot.Profile.reachH*h);
             else if(robot.Kind==FoundryRobotKind.Shield)

@@ -1,0 +1,10 @@
+{
+  "pages": [
+    { "kind": "dialogue", "speaker": "robot", "text": "실험체 E-0623, 준비해." },
+    { "kind": "dialogue", "speaker": "player", "text": "..." },
+    { "kind": "dialogue", "speaker": "robot", "text": "작전 최종 승인이 떨어졌다." },
+    { "kind": "controls", "speaker": "", "text": "" },
+    { "kind": "dialogue", "speaker": "robot", "text": "작전 구역에 진입했다. 착지 후 전방 통로로 이동해." },
+    { "kind": "dialogue", "speaker": "player", "text": "..." }
+  ]
+}

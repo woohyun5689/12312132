@@ -77,6 +77,7 @@ Shader "MagneticSpear/Player Action Surface"
                     mask = max(rim * .85, band * .8);
                 }
                 else if (_Pulse.y >= 1.5 && _Pulse.y < 2.5) mask = .65 + rim * .35;
+                else if (_Pulse.y >= 3.5) mask = rim;
                 else if (_Pulse.y >= 2.5) mask = rim * (1.0 - smoothstep(.35, .65, i.local.y));
                 // Alpha stays unchanged: no outer glow or enlarged silhouette.
                 c.rgb = lerp(c.rgb, _Accent.rgb, saturate(mask * _Pulse.x * _EffectIntensity));

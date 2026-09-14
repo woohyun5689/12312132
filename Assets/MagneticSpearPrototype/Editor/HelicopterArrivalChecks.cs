@@ -83,6 +83,10 @@ namespace MagneticSpearPrototype.Editor
             var stage = Object.FindFirstObjectByType<FoundryStageController>();
             var player = manager.Player;
             manager.BeginGame();
+            float loadingDeadline=Time.realtimeSinceStartup+5;
+            while(manager.NewGameLoadingActive && Time.realtimeSinceStartup<loadingDeadline) yield return null;
+            var intro = Object.FindFirstObjectByType<FoundryBriefingIntro>();
+            if (intro && intro.IsActive) intro.ProcessInput(false,true,FoundryBriefingIntro.SkipHoldDuration);
             yield return new WaitForSecondsRealtime(.1f);
             Require(arrival.IsActive && player.ExteriorArrivalActive, "Interruption test starts during entry.");
             Require(!PlayerRenderer(player).enabled, "Interrupted player was still hidden inside the cabin.");
@@ -114,6 +118,10 @@ namespace MagneticSpearPrototype.Editor
             if (title.SettingsOpen) title.CloseSettings();
             for (int i = 0; i < 4 && title.SelectedIndex != 0; i++) title.MoveSelection(1);
             title.ActivateSelected();
+            float loadingDeadline=Time.realtimeSinceStartup+5;
+            while(manager.NewGameLoadingActive && Time.realtimeSinceStartup<loadingDeadline) yield return null;
+            var intro = Object.FindFirstObjectByType<FoundryBriefingIntro>();
+            if (intro && intro.IsActive) intro.ProcessInput(false,true,FoundryBriefingIntro.SkipHoldDuration);
             Require(arrival.IsActive && !InputEnabled(player) && !body.simulated, "New Game starts exterior arrival and disables input/physics.");
             Require(player.transform.localScale == Vector3.one, "The real player keeps scale one; no cutscene replacement character.");
             Require(!player.Spear.gameObject.activeSelf, "Spear is hidden only during the unarmed drop.");

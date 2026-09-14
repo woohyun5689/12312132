@@ -50,16 +50,27 @@ namespace MagneticSpearPrototype
             }
             // Returning from a checkpoint/title must not carry an old flash
             // across the map. Pausing simply freezes the already-rendered scene.
-            if (!manager || manager.IsRespawning || manager.TitleScreenActive || manager.Completed ||
+            if (!manager || manager.IsRespawning || manager.TitleScreenActive || manager.OpeningOverlayActive || manager.Completed ||
+                !videoPlayer || !videoPlayer.isActiveAndEnabled || videoPlayer.Health <= 0 || VideoEffectsBypassed ||
                 (videoPlayer && Vector2.Distance(videoPlayer.CorePosition, impactWorld) >
                     videoPlayer.CombatSettings.MaximumRange + 4f)) impactStartedAt = -100f;
         }
 
         private void OnVideoSpearState(SpearState state)
         {
+            // Recovery and a new throw cannot replay an old success signal.
+            if (state == SpearState.Held || state == SpearState.Flying)
+            {
+                impactStartedAt = -100f;
+                return;
+            }
             var profile = FoundryVideoShaderProfile.Current;
+            var manager = MagneticGameManager.Instance;
             if (state != SpearState.Anchored || !profile || !profile.Enabled || !profile.AttachmentFlash ||
-                !videoSpear || VideoEffectsBypassed) return;
+                !videoSpear || videoSpear.State != SpearState.Anchored || VideoEffectsBypassed ||
+                !videoPlayer || !videoPlayer.isActiveAndEnabled || videoPlayer.Health <= 0 ||
+                !manager || manager.IsRespawning || manager.TitleScreenActive || manager.OpeningOverlayActive ||
+                manager.Completed) return;
             impactWorld = videoSpear.AnchorPosition;
             impactStartedAt = Time.time;
             AttachmentFlashCount++;
@@ -161,7 +172,8 @@ namespace MagneticSpearPrototype
             videoInstance.SetFloat("_MotionTime", Application.isPlaying ? Time.time : 0f);
             if (!Application.isPlaying || !videoCamera || !videoPlayer) return;
             var manager = MagneticGameManager.Instance;
-            if (!manager || manager.IsRespawning || manager.TitleScreenActive || manager.Completed) return;
+            if (!manager || manager.IsRespawning || manager.TitleScreenActive || manager.OpeningOverlayActive ||
+                manager.Completed || !videoPlayer.isActiveAndEnabled || videoPlayer.Health <= 0) return;
             float age = AttachmentFlashAge / Mathf.Max(.01f, profile.FlashDuration);
             if (profile.AttachmentFlash && age >= 0f && age < 1f)
             {
