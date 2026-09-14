@@ -48,6 +48,23 @@ namespace MagneticSpearPrototype
         private float directionHoldTimer;
         private bool focusInitialized;
         private bool traversalFraming;
+        private bool arrivalFrameHeld;
+        private Vector2 arrivalFrame;
+
+        public void HoldArrivalFrame(Vector2 position)
+        {
+            arrivalFrameHeld = true;
+            arrivalFrame = position;
+            smoothVelocity = Vector3.zero;
+            transform.position = new Vector3(position.x, position.y, -10f);
+        }
+
+        public void ReleaseArrivalFrame()
+        {
+            arrivalFrameHeld = false;
+            focusInitialized = false;
+            smoothVelocity = Vector3.zero;
+        }
 
         public static PrototypeCamera2D Instance { get; private set; }
         public static RenderTexture PresentationTexture { get; private set; }
@@ -215,6 +232,11 @@ namespace MagneticSpearPrototype
 
         private void LateUpdate()
         {
+            if (arrivalFrameHeld)
+            {
+                transform.position = new Vector3(arrivalFrame.x, arrivalFrame.y, -10f);
+                return;
+            }
             if (player == null)
             {
                 return;

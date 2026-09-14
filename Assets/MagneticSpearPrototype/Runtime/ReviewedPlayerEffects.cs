@@ -2,12 +2,12 @@ using UnityEngine;
 
 namespace MagneticSpearPrototype
 {
-    // One surface effect on the existing sprite; no particle or sprite pool.
+    // Sprite surface feedback plus one reusable shader quad for airborne strikes.
     [DisallowMultipleComponent, DefaultExecutionOrder(1000)]
     public sealed class ReviewedPlayerEffects : MonoBehaviour
     {
-        public const int Capacity = 1;
-        // Presentation scale retained for the double-jump burst.
+        public const int Capacity = 2;
+        // Presentation scale for the air slash and double-jump burst.
         public const float VisualScale = 1.5f;
         private MagneticSpearPlayer owner;
         private SpriteRenderer target;
@@ -17,10 +17,12 @@ namespace MagneticSpearPrototype
         private float age, duration, strength, mode;
         private int priority;
         private bool attackPulse;
+        private ReviewedAirAttackEffect airAttack;
         private Color accent;
         private readonly int[] emissions = new int[10];
-        public int ActiveCount => duration > age || (owner && owner.EffectCharge > 0f) ? 1 : 0;
-        public int CreatedSlots => 0;
+        public int ActiveCount => (duration > age || (owner && owner.EffectCharge > 0f) ? 1 : 0) +
+            (airAttack != null && airAttack.Active ? 1 : 0);
+        public int CreatedSlots => airAttack != null ? 1 : 0;
         public PlayerEffectKind LastAttackEffect { get; private set; }
         public int Emissions(PlayerEffectKind kind) => emissions[(int)kind];
         public bool Ready => material && target;
@@ -68,6 +70,16 @@ namespace MagneticSpearPrototype
             // Give every accepted strike a surface sweep, including ground melee.
             LastAttackEffect = AttackKind(grounded, kind, direction);
             if (Pulse(Warm, .22f, .62f, 1f, 2, true)) emissions[(int)LastAttackEffect]++;
+            if (!grounded && isActiveAndEnabled && owner && owner.isActiveAndEnabled && owner.Health > 0)
+            {
+                if (airAttack == null)
+                {
+                    var shader = Resources.Load<Shader>("Shaders/PlayerAirAttack");
+                    if (shader && shader.isSupported) airAttack = new ReviewedAirAttackEffect(transform, shader);
+                }
+                airAttack?.Play(owner.CorePosition, direction, owner.EffectRenderer,
+                    kind is DamageKind.ChargedMelee or DamageKind.MagneticStrike);
+            }
         }
         public void Dash(float direction, bool grounded)
         {
@@ -79,7 +91,11 @@ namespace MagneticSpearPrototype
             if (speed >= 9f) Pulse(Warm, .16f, .46f, 3f, 1);
         }
         public void AirJump() => Pulse(Cool, .22f, .58f, 1f, 2);
-        public void Hurt() => Pulse(new Color(.95f, .35f, .28f), .20f, .60f, 2f, 4);
+        public void Hurt()
+        {
+            airAttack?.Clear();
+            Pulse(new Color(.95f, .35f, .28f), .20f, .60f, 2f, 4);
+        }
         public void SpearState(SpearState state)
         {
             // The spear artwork and aiming markers convey state without bursts.
@@ -96,21 +112,25 @@ namespace MagneticSpearPrototype
             mode = style; priority = importance; attackPulse = attack;
             return true;
         }
-        public void StopAttack() { if (attackPulse) Clear(); }
+        public void StopAttack() { airAttack?.Clear(); if (attackPulse) Clear(); }
         public void Clear()
         {
+            airAttack?.Clear();
             age = duration = strength = 0f; priority = 0; attackPulse = false;
             if (!target || block == null) return;
             target.GetPropertyBlock(block);
             block.SetVector(PulseId, Vector4.zero);
             target.SetPropertyBlock(block);
         }
-        private void LateUpdate()
+        private void LateUpdate() => Advance(Time.deltaTime);
+        private void Advance(float delta)
         {
             if (!owner || !owner.isActiveAndEnabled || owner.Health <= 0) { Clear(); return; }
+            if (owner.EffectAirAttack) airAttack?.Tick(delta, owner.CorePosition);
+            else airAttack?.Clear();
             Bind(owner.EffectRenderer);
             if (!Ready || !target.sprite) return;
-            age += Time.deltaTime;
+            age += delta;
             float progress = duration > 0f ? Mathf.Clamp01(age / duration) : 1f;
             float amount = strength * (1f - Mathf.SmoothStep(0f, 1f, progress));
             float style = mode;
@@ -136,7 +156,7 @@ namespace MagneticSpearPrototype
             target.SetPropertyBlock(block);
         }
         private void OnDisable() { Clear(); Restore(); }
-        private void OnDestroy() => Restore();
+        private void OnDestroy() { airAttack?.Dispose(); airAttack = null; Restore(); }
         private void Restore()
         {
             if (target && target.sharedMaterial == material)

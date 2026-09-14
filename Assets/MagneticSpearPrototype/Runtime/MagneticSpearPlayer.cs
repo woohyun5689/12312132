@@ -70,7 +70,18 @@ namespace MagneticSpearPrototype
                                        Time.timeScale > 0f && Application.isFocused;
         public Vector2 AimDirection => aimDirection;
         public float FacingDirection => facingDirection;
-        public Vector2 CatchPoint => (Vector2)transform.position + new Vector2(facingDirection * 0.48f, 1.08f);
+        public Vector2 CatchPoint
+        {
+            get
+            {
+                // Climbing faces the wall, so the ordinary hand offset can put
+                // the spear inside it. Use the free side for launch, aim and
+                // return alike; flight still collides normally with every wall.
+                int wallSide = traversal != null ? traversal.WallSide : 0;
+                float handSide = wallSide != 0 ? -wallSide : facingDirection;
+                return (Vector2)transform.position + new Vector2(handSide * 0.48f, 1.08f);
+            }
+        }
         public Vector2 CorePosition => (Vector2)transform.position + new Vector2(0f, 0.88f);
         public Vector2 AttackCenterFor(Vector2 direction) => (body != null ? body.position : (Vector2)transform.position) + new Vector2(
             direction.x * CombatSettings.AttackCenterX,
@@ -122,6 +133,7 @@ namespace MagneticSpearPrototype
 
         private void Update()
         {
+            if (exteriorArrivalActive) return;
             var delta = Time.deltaTime;
             coyoteTimer = Mathf.Max(0f, coyoteTimer - delta);
             jumpBufferTimer = Mathf.Max(0f, jumpBufferTimer - delta);
@@ -202,6 +214,7 @@ namespace MagneticSpearPrototype
 
         private void FixedUpdate()
         {
+            if (exteriorArrivalActive) return;
             RefreshGrounded();
             TickActiveAttack(Time.fixedDeltaTime);
             traversal?.BeginPhysicsStep(moveInput, grounded);
@@ -251,7 +264,7 @@ namespace MagneticSpearPrototype
 
         public bool TakeDamage(int amount, Vector2 sourcePosition)
         {
-            if (invulnerabilityTimer > 0f || Health <= 0)
+            if (exteriorArrivalActive || invulnerabilityTimer > 0f || Health <= 0)
             {
                 return false;
             }
@@ -299,6 +312,7 @@ namespace MagneticSpearPrototype
 
         public void RecoverAt(Vector2 position)
         {
+            dashAfterimages?.Clear();
             if (playerEffects) playerEffects.Clear();
             CancelActiveAttack();
             StopAllCoroutines();
@@ -349,7 +363,7 @@ namespace MagneticSpearPrototype
 
         public void SetInputEnabled(bool enabled)
         {
-            inputEnabled = enabled && MovementSettings.Enabled && CombatSettings.Enabled;
+            inputEnabled = enabled && !exteriorArrivalActive && MovementSettings.Enabled && CombatSettings.Enabled;
             if (!inputEnabled)
             {
                 CancelActiveAttack();

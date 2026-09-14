@@ -4,7 +4,7 @@ namespace MagneticSpearPrototype
 {
     public sealed partial class MagneticSpearPlayer
     {
-        [Header("대시 · 창 이동 잔상")]
+        [Header("대시 · 창 이동 · 공중 공격 잔상")]
         // Bright red sampled from the original attack slash (#FF2727).
         [SerializeField] private Color dashAfterimageColor = new(1f, 39f / 255f, 39f / 255f, .48f);
         [SerializeField, Range(.05f, .6f)] private float dashAfterimageLifetime = .28f;
@@ -32,6 +32,7 @@ namespace MagneticSpearPrototype
 
         private void BuildDashAfterimages()
         {
+            if (dashAfterimages != null) return;
             UpgradeDashAfterimageStyle();
             // Loading from Resources keeps the shader available in player builds.
             var shader = Resources.Load<Shader>("Shaders/DashAfterimage");
@@ -50,8 +51,10 @@ namespace MagneticSpearPrototype
             // Follow actual movement toward an anchored spear, not the throw
             // itself. The captured travel sprite retains its current angle.
             bool approachingSpear = reviewedClipId == "magnetic_travel" && IsMovingTowardReviewedAnchor();
-            dashAfterimages?.Tick(reviewedRenderer, transform.position, dashing || approachingSpear,
-                delta, dashAfterimageLifetime, dashAfterimageSpacing, dashAfterimageColor);
+            bool airAttack = EffectAirAttack;
+            dashAfterimages?.Tick(reviewedRenderer, transform.position, dashing || approachingSpear || airAttack,
+                delta, airAttack ? .18f : dashAfterimageLifetime, dashAfterimageSpacing, dashAfterimageColor,
+                airAttack ? .045f : 0f);
         }
 
         private void OnDestroy()

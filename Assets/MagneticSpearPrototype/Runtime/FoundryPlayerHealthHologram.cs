@@ -115,7 +115,7 @@ namespace MagneticSpearPrototype
             }
             previousHealth = health;
             previousMaximum = maximum;
-            hologramRenderer.enabled = !stage.IsPaused && !stage.IsCleared;
+            hologramRenderer.enabled = !stage.IsPaused && !stage.IsCleared && !player.ExteriorArrivalActive;
             if (!hologramRenderer.enabled) return;
 
             // Animate through brief combat hit-stop, but freeze in the pause menu.

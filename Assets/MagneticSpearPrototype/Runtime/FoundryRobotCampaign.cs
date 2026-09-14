@@ -10,7 +10,9 @@ namespace MagneticSpearPrototype
     public sealed class FoundryRobotProfile
     {
         public FoundryRobotKind kind;
-        public float health = 1, moveSpeedH = 1.65f, detectionH = 12;
+        public float health = 1, detectionH = 12;
+        [Min(0f), Tooltip("기본 이동 속도. 비행형은 Unity 단위/초, 지상형은 H/초입니다. 비행형은 이 값이 실제 최대 이동 속도입니다.")]
+        public float moveSpeedH = 1.65f;
         public float triggerH, reachH, windup, recovery = .5f, cooldown = 1.8f;
         [Min(.1f), Tooltip("총병의 초당 탄환 이동 거리입니다. 1H는 플레이어 높이입니다.")]
         public float projectileSpeedH = 16f;
@@ -25,7 +27,7 @@ namespace MagneticSpearPrototype
             switch (kind)
             {
                 case FoundryRobotKind.Flyer:
-                    p.moveSpeedH=10f;
+                    p.moveSpeedH=4f;
                     p.attackSpeedMultiplier=4f;
                     p.triggerH=3.9f; p.reachH=3.9f; p.windup=.6f; p.recovery=1.2f; p.cooldown=2.2f; break;
                 case FoundryRobotKind.Gunner:

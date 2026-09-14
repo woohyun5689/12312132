@@ -118,6 +118,9 @@ namespace MagneticSpearPrototype.Editor
                 Require(title.SelectedIndex == 0, "reverse navigation returns to New Game");
                 title.ActivateSelected();
                 Require(!title.IsVisible && !manager.TitleScreenActive && Time.timeScale == 1, "New Game resumes simulation");
+                float arrivalDeadline = Time.realtimeSinceStartup + 8f;
+                while (manager.OpeningArrivalActive && Time.realtimeSinceStartup < arrivalDeadline) yield return null;
+                Require(!manager.OpeningArrivalActive, "exterior arrival hands off to gameplay within its bounded duration");
                 yield return null; yield return null;
                 var field = typeof(MagneticSpearPlayer).GetField("inputEnabled", BindingFlags.Instance | BindingFlags.NonPublic);
                 Require(field != null && (bool)field.GetValue(player), "player input is enabled after the transition frame");

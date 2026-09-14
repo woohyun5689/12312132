@@ -164,10 +164,10 @@ namespace MagneticSpearPrototype
                     // Approach at melee height; the spawn altitude must not keep the robot out of reach.
                     goal.y=PlayerCenter.y+.45f*height-hitbox.offset.y;
                 }
-                // Scale the approach response as well as the speed cap, so the
-                // increase also applies near the player. 1.65H/s is the prior pace.
-                float followResponse=2f*profile.moveSpeedH/1.65f;
-                var velocity=Vector2.ClampMagnitude((goal-body.position)*followResponse,profile.moveSpeedH*height);
+                // Flying movement uses world units per second directly: a setting of 4 caps speed at 4.
+                float maxMoveSpeed=Mathf.Max(0f,profile.moveSpeedH);
+                float followResponse=2f*maxMoveSpeed/(1.65f*height);
+                var velocity=Vector2.ClampMagnitude((goal-body.position)*followResponse,maxMoveSpeed);
                 if (FoundryRobotPhysics.WorldRay(Center,velocity.normalized,hitbox.size.x*.7f+.15f,out _)) velocity=Vector2.zero;
                 body.linearVelocity=velocity;
             }

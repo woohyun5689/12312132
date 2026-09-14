@@ -34,6 +34,7 @@ namespace MagneticSpearPrototype
         private Coroutine respawnRoutine;
         private Coroutine inputEnableRoutine;
         private bool inputEnablePending;
+        private FoundryHelicopterArrival openingArrival;
         private float robotGraceUntil;
         private GUIStyle smallStyle;
         private GUIStyle mediumStyle;
@@ -46,6 +47,7 @@ namespace MagneticSpearPrototype
         public bool TitleScreenActive => titleScreenActive;
         public bool IsPaused => paused;
         public bool IsRespawning => respawning;
+        public bool OpeningArrivalActive => openingArrival && openingArrival.IsActive;
         public bool RobotGraceActive => Time.time < robotGraceUntil;
         public string CurrentCheckpointName => checkpointName;
         public Vector2 CurrentCheckpointPosition => checkpointPosition;
@@ -203,7 +205,7 @@ namespace MagneticSpearPrototype
             titleScreenActive = false;
             Time.timeScale = 1f;
             ApplyInitialDialogue();
-            SchedulePlayerInputEnable();
+            if (!openingArrival || !openingArrival.TryBegin()) SchedulePlayerInputEnable();
             PrototypeAudio2D.Play(PrototypeSound.Checkpoint,
                 player != null ? player.transform.position : Vector3.zero);
         }
@@ -228,7 +230,16 @@ namespace MagneticSpearPrototype
         private void RefreshPlayerInputState()
         {
             player?.SetInputEnabled(!titleScreenActive && !paused && !completed &&
-                                    !respawning && !inputEnablePending);
+                                    !respawning && !inputEnablePending && !OpeningArrivalActive);
+        }
+
+        public void SetOpeningArrival(FoundryHelicopterArrival arrival) => openingArrival = arrival;
+
+        public void FinishOpeningArrival()
+        {
+            if (titleScreenActive || completed) return;
+            ApplyInitialDialogue();
+            SchedulePlayerInputEnable();
         }
 
         public void RegisterEnemy(MagneticEnemy enemy)
@@ -304,7 +315,7 @@ namespace MagneticSpearPrototype
 
         public void QueueRespawn()
         {
-            if (!respawning && !completed && !titleScreenActive)
+            if (!respawning && !completed && !titleScreenActive && !OpeningArrivalActive)
             {
                 respawnRoutine = StartCoroutine(RespawnRoutine());
             }
@@ -313,6 +324,7 @@ namespace MagneticSpearPrototype
         public void RetryCheckpoint()
         {
             if (completed || titleScreenActive) return;
+            openingArrival?.Cancel();
             if (respawnRoutine != null)
             {
                 StopCoroutine(respawnRoutine);
@@ -369,7 +381,7 @@ namespace MagneticSpearPrototype
 
         public void RequestHitStop(float duration)
         {
-            if (duration <= 0f || paused || completed || titleScreenActive || respawning)
+            if (duration <= 0f || paused || completed || titleScreenActive || respawning || OpeningArrivalActive)
             {
                 return;
             }

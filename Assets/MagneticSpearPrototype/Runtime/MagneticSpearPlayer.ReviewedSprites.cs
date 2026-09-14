@@ -41,12 +41,14 @@ namespace MagneticSpearPrototype
             // obsolete geometric body. Tether and effects live outside this root.
             visualRoot.gameObject.SetActive(false);
             Effects?.Bind(reviewedRenderer);
+            BuildDashAfterimages();
             UpdateReviewedSprites(0f);
         }
 
         private void LateUpdate()
         {
             if (reviewedRenderer) UpdateReviewedSprites(Time.deltaTime);
+            UpdateDashAfterimages(Time.deltaTime);
         }
 
         private void NotifyReviewedJump(bool airJump)
@@ -98,6 +100,7 @@ namespace MagneticSpearPrototype
 
         private void UpdateReviewedSprites(float delta)
         {
+            if (exteriorArrivalActive) { UpdateExteriorArrivalSprite(); return; }
             if (!reviewedLibrary || !reviewedRenderer) return;
             ObserveReviewedMotions();
             bool dead = Health <= 0;

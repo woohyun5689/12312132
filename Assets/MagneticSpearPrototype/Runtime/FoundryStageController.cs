@@ -20,6 +20,9 @@ namespace MagneticSpearPrototype
         [Header("플레이 화면")]
         [Min(1f), Tooltip("게임 카메라에 보이는 높이의 절반입니다. 기본 7.43은 기존 1x 미리보기에서 선호한 캐릭터 크기에 맞춘 구도입니다.")]
         public float cameraOrthographicSize = DefaultGameplayCameraSize;
+        [Header("시작 연출")]
+        [Tooltip("새 게임 시작 시 외부 헬리콥터에서 뛰어내립니다. 내부 브리핑은 포함하지 않습니다.")]
+        public bool helicopterArrivalEnabled = true;
         [Header("Authored Map Bounds")]
         public Vector2 cameraMinimum = new Vector2(7, 6);
         public Vector2 cameraMaximum = new Vector2(252, 104);
@@ -125,6 +128,11 @@ namespace MagneticSpearPrototype
                 cameraOrthographicSize, cameraMinimum.x, cameraMaximum.x, cameraMinimum.y, cameraMaximum.y,
                 "Swing, wall kick and tether jump traversal stage.");
             cameraController.ApplyStageDefinition(definition);
+            if (helicopterArrivalEnabled)
+            {
+                var arrival = gameObject.AddComponent<FoundryHelicopterArrival>();
+                arrival.Initialize(this, player, manager, cameraController);
+            }
             ShowRouteHint(CurrentRouteHint());
             InitializeContextualGuidance();
         }
@@ -160,6 +168,12 @@ namespace MagneticSpearPrototype
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 SetPaused(!paused);
+            }
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningArrivalActive)
+            {
+                if (paused) UpdateSessionSelection();
+                if (Input.GetKeyDown(KeyCode.Backspace)) RestartFromCheckpoint();
+                return;
             }
             if (!paused)
             {
@@ -243,6 +257,7 @@ namespace MagneticSpearPrototype
             if (PrototypeCamera2D.PresentationTexture)
                 GUI.DrawTexture(presentation, PrototypeCamera2D.PresentationTexture,
                     ScaleMode.StretchToFill, false);
+            if (MagneticGameManager.Instance && MagneticGameManager.Instance.OpeningArrivalActive && !paused) return;
             EnsureHudStyles();
             var previousMatrix = GUI.matrix;
             var previousColor = GUI.color;

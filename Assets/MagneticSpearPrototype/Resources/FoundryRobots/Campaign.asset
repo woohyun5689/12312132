@@ -16,8 +16,8 @@ MonoBehaviour:
   profiles:
   - kind: 0
     health: 1
-    moveSpeedH: 10
     detectionH: 12
+    moveSpeedH: 4
     triggerH: 3.9
     reachH: 3.9
     windup: 0.6
@@ -29,8 +29,8 @@ MonoBehaviour:
     shieldTurnDelay: 0.4
   - kind: 1
     health: 1
-    moveSpeedH: 1.65
     detectionH: 12
+    moveSpeedH: 1.65
     triggerH: 7.8
     reachH: 10.4
     windup: 0.35
@@ -42,8 +42,8 @@ MonoBehaviour:
     shieldTurnDelay: 0.4
   - kind: 2
     health: 1
-    moveSpeedH: 0.975
     detectionH: 12
+    moveSpeedH: 0.975
     triggerH: 1.3
     reachH: 1.56
     windup: 0.4
@@ -55,8 +55,8 @@ MonoBehaviour:
     shieldTurnDelay: 0.4
   - kind: 3
     health: 1
-    moveSpeedH: 2.025
     detectionH: 12
+    moveSpeedH: 2.025
     triggerH: 3.9
     reachH: 1.04
     windup: 0.6
@@ -68,8 +68,8 @@ MonoBehaviour:
     shieldTurnDelay: 0.4
   - kind: 4
     health: 1
-    moveSpeedH: 1.875
     detectionH: 12
+    moveSpeedH: 1.875
     triggerH: 1.56
     reachH: 2.34
     windup: 1

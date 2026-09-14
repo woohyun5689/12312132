@@ -20,6 +20,7 @@ namespace MagneticSpearPrototype
         private bool emitting;
         private Vector3 previousPosition;
         private float distanceSinceGhost;
+        private float timeSinceGhost;
 
         public ReviewedDashAfterimages(Shader shader)
         {
@@ -38,7 +39,7 @@ namespace MagneticSpearPrototype
         }
 
         public void Tick(SpriteRenderer source, Vector3 playerPosition, bool leaveAfterimages,
-            float delta, float lifetime, float spacing, Color color)
+            float delta, float lifetime, float spacing, Color color, float poseInterval = 0f)
         {
             // Scaled delta keeps pause and hit-stop aligned with the character.
             if (delta <= 0f) return;
@@ -55,6 +56,7 @@ namespace MagneticSpearPrototype
             {
                 emitting = false;
                 distanceSinceGhost = 0f;
+                timeSinceGhost = 0f;
                 return;
             }
             lifetime = Mathf.Clamp(lifetime, .05f, .6f);
@@ -64,6 +66,9 @@ namespace MagneticSpearPrototype
                 emitting = true;
                 previousPosition = playerPosition;
                 distanceSinceGhost = 0f;
+                timeSinceGhost = 0f;
+                if (poseInterval > 0f)
+                    Capture(source, source.transform.position, source.flipX ? Vector3.left : Vector3.right, lifetime, color);
                 return;
             }
 
@@ -75,6 +80,21 @@ namespace MagneticSpearPrototype
                 Clear();
                 return;
             }
+            // Air strikes can rotate in place, so capture poses on game time.
+            if (poseInterval > 0f)
+            {
+                timeSinceGhost += delta;
+                if (timeSinceGhost >= poseInterval)
+                {
+                    Capture(source, source.transform.position, distance > .0001f ? segment / distance :
+                        source.flipX ? Vector3.left : Vector3.right, lifetime, color);
+                    timeSinceGhost %= poseInterval;
+                }
+                previousPosition = playerPosition;
+                distanceSinceGhost = 0f;
+                return;
+            }
+            timeSinceGhost = 0f;
             if (distance > .0001f)
             {
                 Vector3 direction = segment / distance;
@@ -125,6 +145,7 @@ namespace MagneticSpearPrototype
         {
             emitting = false;
             distanceSinceGhost = 0f;
+            timeSinceGhost = 0f;
             for (int i = 0; i < Capacity; i++)
                 if (ghosts[i]) ghosts[i].enabled = false;
         }

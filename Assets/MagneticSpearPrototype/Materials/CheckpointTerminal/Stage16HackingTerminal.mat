@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Stage16HackingTerminal
+  m_Shader: {fileID: 4800000, guid: 63fd0b68e03dd5a43a8cec526cac454f, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: df171de2260eb9a45aeba5d46fd93026, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Clock: 0
+    - _Contact: 0
+    - _EnableExternalAlpha: 0
+    - _IdleGlow: 0.12
+    - _SaveAge: 10
+    - _SaveDuration: 1.4
+    - _Saved: 0
+    - _ScreenSkew: 0.04
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ContactColor: {r: 1, g: 0.035, b: 0.025, a: 1}
+    - _Flip: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 0.24, g: 1, b: 0.84, a: 1}
+    - _MastRect: {r: 0.495, g: 0.727, b: 0.065, a: 0.183}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ScreenRect: {r: 0.394, g: 0.521, b: 0.17, a: 0.147}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

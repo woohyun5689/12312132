@@ -61,6 +61,7 @@ namespace MagneticSpearPrototype
 
         private void OnDisable()
         {
+            dashAfterimages?.Clear();
             if (playerEffects) playerEffects.Clear();
             CancelActiveAttack();
             ResetActionVisuals();
