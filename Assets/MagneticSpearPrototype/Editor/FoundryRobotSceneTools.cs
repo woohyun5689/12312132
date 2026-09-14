@@ -20,7 +20,7 @@ namespace MagneticSpearPrototype.Editor
         [MenuItem("Tools/Iron Foundry/Robots/Show Robots and Ranges in Scene")]
         public static void MenuShow() => Show();
 
-        [CliCommand("foundry_robot_show_in_scene","Create or update 83 selectable EditorOnly robot markers, named hurtboxes and directional range overlays in the current foundry scene, then save that scene. No Play mode or tests.")]
+        [CliCommand("foundry_robot_show_in_scene","Synchronize selectable EditorOnly robot markers and combat overlays with the saved campaign, then save the scene. No Play mode or tests.")]
         public static object Show()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Use Edit mode to place scene markers.");
@@ -63,7 +63,9 @@ namespace MagneticSpearPrototype.Editor
             foreach(var group in campaign.spawns.GroupBy(s=>s.stage))
             {
                 string folderName=$"Stage {group.Key:00} · {group.Count()}마리";
-                var folder=display.transform.Find(folderName);
+                var folder=display.transform.Cast<Transform>().FirstOrDefault(t=>t.name.StartsWith($"Stage {group.Key:00} · "));
+                if(folder && folder.name!=folderName)
+                { Undo.RecordObject(folder.gameObject,"Update stage robot count");folder.name=folderName; }
                 if(!folder)
                 {
                     var go=new GameObject(folderName);Undo.RegisterCreatedObjectUndo(go,"Create stage robot folder");
@@ -245,8 +247,17 @@ namespace MagneticSpearPrototype.Editor
         private static void ApplyPosition(FoundryRobotSceneMarker marker,Vector2 position)
         {
             var def=marker.Definition;var campaign=marker.display.campaign;
+            float dx=position.x-def.position.x;
+            var patrol=def.patrolX+Vector2.one*dx;
+            var gates=marker.GetComponentInParent<FoundryStageController>().GetComponentsInChildren<FoundryStageGate2D>()
+                .Where(g=>g.isActiveAndEnabled).ToArray();
+            if(!FoundryRobotAuthoring.DoorSafe(def,position,patrol,gates,campaign.playerHeight))
+            {
+                Debug.LogWarning("문 주변 3H와 문 뒤에는 몬스터 또는 순찰 경로를 배치할 수 없습니다. 문을 여는 데 필요한 몬스터는 문 앞에 있어야 합니다.",marker);
+                marker.RefreshFromCampaign();return;
+            }
             Undo.RecordObject(campaign,"Move robot spawn");Undo.RecordObject(marker.transform,"Move robot marker");
-            float dx=position.x-def.position.x;def.position=position;def.patrolX+=Vector2.one*dx;
+            def.position=position;def.patrolX=patrol;
             marker.RefreshFromCampaign();EditorUtility.SetDirty(campaign);AssetDatabase.SaveAssetIfDirty(campaign);
             EditorSceneManager.MarkSceneDirty(marker.gameObject.scene);SceneView.RepaintAll();
         }

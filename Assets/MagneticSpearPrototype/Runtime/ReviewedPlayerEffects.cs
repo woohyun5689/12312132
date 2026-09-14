@@ -7,6 +7,8 @@ namespace MagneticSpearPrototype
     public sealed class ReviewedPlayerEffects : MonoBehaviour
     {
         public const int Capacity = 1;
+        // Presentation scale retained for the double-jump burst.
+        public const float VisualScale = 1.5f;
         private MagneticSpearPlayer owner;
         private SpriteRenderer target;
         private Material material, originalMaterial;

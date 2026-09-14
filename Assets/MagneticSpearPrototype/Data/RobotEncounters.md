@@ -4,7 +4,7 @@ IronFoundry 씬에서 Play를 누르면 기존 플레이어/창 생성 뒤 저�
 설정은 `Assets/MagneticSpearPrototype/Resources/FoundryRobots/Campaign.asset`에서 수정합니다.
 지형과 기존 맵 제작 자료는 변경하지 않습니다. 로봇은 플레이 중 `Runtime - Cyber Robot Encounters` 아래에 나타납니다.
 
-씬 편집 화면에서는 `MONSTERS - 씬 배치 · 히트박스 · 공격 범위` 아래의 Stage 01–16 폴더에서 83마리를 선택할 수 있습니다.
+씬 편집 화면에서는 `MONSTERS - 씬 배치 · 히트박스 · 공격 범위` 아래의 Stage 01–16 폴더에서 131마리를 선택할 수 있습니다.
 Scene 창의 **Gizmos**를 켜면 선택하지 않은 몬스터의 범위도 표시됩니다.
 
 - **청록색:** 몸체 피격 히트박스. 각 몬스터의 `Hurtbox - 피격 영역`에서 Collider 크기를 확인할 수 있습니다.
@@ -19,15 +19,19 @@ Scene 창의 **Gizmos**를 켜면 선택하지 않은 몬스터의 범위도 표
 
 | 구역 | 각 스테이지 적 수 |
 |---|---:|
-| 1–2 | 3 |
-| 3–5 | 4 |
-| 6–9 | 5 |
-| 10–13 | 6 |
-| 14–16 | 7 |
+| 1–2 | 6 |
+| 3–5 | 7 |
+| 6–9 | 8 |
+| 10–13 | 9 |
+| 14–16 | 10 |
 
-16개 스테이지 총 83마리. 정확한 종류·위치·순찰 범위는 `output/RobotEncounters/placements.csv`에 기록되어 있습니다.
+16개 스테이지 총 131마리(기존 83마리에서 48마리 증가), 이 중 비행형은 51마리(기존 19마리에서 32마리 증가)입니다. 각 스테이지에 비행형 2마리와 사격형 1마리를 추가했습니다. 정확한 종류·위치·순찰 범위는 `output/RobotEncounters/placements.csv`에 기록되어 있습니다.
 일반 로봇은 바닥 지지, 몸체와 머리 위 공간을 검사하고, 체크포인트에서 3H 이상 떨어진 곳에 배치했습니다.
 배치 데이터는 생성 후 고정되며 플레이 때 무작위로 바뀌지 않습니다.
+
+문 배치 규칙: 닫힌 문 이미지의 양옆 3H(5.25 Unity 단위), 위아래 0.5H 안에는 몬스터 몸체·피격 영역과 순찰 경로가 들어갈 수 없습니다. 왼쪽으로 나가는 문에도 동일하게 적용합니다. 문 개방에 처치가 필요한 몬스터는 해당 문 앞의 체크포인트 쪽에 배치합니다. 자동 재배치와 몬스터 Inspector의 위치 편집에 같은 규칙을 사용하며, 위치 편집이 규칙을 위반하면 기존 배치로 되돌립니다.
+
+배치 계산은 지상 발판을 먼저 확보한 뒤 비행형을 배치합니다. 몬스터 발생 지점 간 거리는 2H보다 크게 유지하고, 순찰 경로 전체의 바닥·지형·문 여유 공간을 검사합니다. 비행형은 상하 흔들림까지 포함합니다. 전투 중 추적·공격 동작은 기존 전투 설정을 따릅니다.
 
 거리 기준 **1H = 1.75 Unity 단위**, 기존 플레이어 충돌체 높이입니다.
 
@@ -59,7 +63,8 @@ Scene 창의 **Gizmos**를 켜면 선택하지 않은 몬스터의 범위도 표
 - 플레이 중 로봇을 선택하면 노란 공격 시작 거리와 빨간 피해 범위 Gizmo를 볼 수 있습니다.
 
 검증 명령: `unity command foundry_robot_checks` (Play 모드), 결과: `unity command foundry_robot_check_status`.
-배치 재생성: `unity command foundry_robot_prepare` (Edit 모드). 재생성은 Campaign.asset의 배치와 기본 수치를 다시 설정합니다.
+배치 전용 검사: `unity command foundry_robot_placement_checks` (Edit 모드), 결과 파일: `output/RobotEncounters/placement-checks.txt`.
+배치 재생성: `unity command foundry_robot_relayout` (Edit 모드). 기존 Campaign.asset을 백업하고 전투 수치를 유지한 채 배치만 갱신합니다. 이후 `unity command foundry_robot_show_in_scene`으로 씬 표시를 동기화하고 저장합니다. `foundry_robot_prepare`는 동일한 배치 생성에 원본 애니메이션 아틀라스 재임포트도 포함합니다.
 런타임/배치 요약: `unity command foundry_robot_status`.
 
 현재 값은 첫 전투 테스트용입니다. 모든 스테이지를 사람이 끝까지 플레이해 난이도를 확정한 상태는 아닙니다.

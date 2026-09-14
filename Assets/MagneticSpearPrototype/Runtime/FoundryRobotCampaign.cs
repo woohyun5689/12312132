@@ -25,7 +25,7 @@ namespace MagneticSpearPrototype
             switch (kind)
             {
                 case FoundryRobotKind.Flyer:
-                    p.moveSpeedH=16.5f;
+                    p.moveSpeedH=10f;
                     p.attackSpeedMultiplier=4f;
                     p.triggerH=3.9f; p.reachH=3.9f; p.windup=.6f; p.recovery=1.2f; p.cooldown=2.2f; break;
                 case FoundryRobotKind.Gunner:

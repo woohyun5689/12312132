@@ -6,8 +6,8 @@ var campaign = UnityEditor.AssetDatabase.LoadAssetAtPath<MagneticSpearPrototype.
 if (!campaign) throw new System.InvalidOperationException("Robot campaign asset is missing.");
 var flyer = campaign.profiles.Single(p => p != null && p.kind == MagneticSpearPrototype.FoundryRobotKind.Flyer);
 float previousMoveSpeedH = flyer.moveSpeedH;
-UnityEditor.Undo.RecordObject(campaign, "Set flyer movement to ten times its previous speed");
-flyer.moveSpeedH = 16.5f;
+UnityEditor.Undo.RecordObject(campaign, "Set flyer movement speed to 10");
+flyer.moveSpeedH = 10f;
 UnityEditor.EditorUtility.SetDirty(campaign);
 UnityEditor.AssetDatabase.SaveAssetIfDirty(campaign);
 return new {
